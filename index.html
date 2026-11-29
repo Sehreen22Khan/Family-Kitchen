@@ -496,6 +496,23 @@ button.box{cursor:pointer}
 
 /* ===== Print ===== */
 #print{display:none}
+/* ---------- Ramadan prep ---------- */
+button.stat{border:0;color:inherit;font-family:inherit;cursor:pointer;touch-action:manipulation}
+.ramtip{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:12px 14px;touch-action:manipulation;
+  background:linear-gradient(135deg,rgba(109,91,208,.18),rgba(109,91,208,.05)),var(--card);border-color:rgba(109,91,208,.38)}
+.ramtip .ri{font-size:24px;flex:none}
+.ramtip .rt{flex:1;min-width:0}
+.ramtip .rt b{display:block;font-size:15px}
+.ramtip .rt small{display:block;font-size:13.5px;color:var(--muted);font-weight:700;margin-top:1px}
+.ramtip .go{flex:none;font-size:24px;color:var(--muted)}
+.ramsteps{list-style:none;margin:0 0 6px;padding:0}
+.ramsteps li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.ramsteps li:first-child{border-top:0}
+.ramsteps .rd{flex:none;width:92px;font-weight:900;font-size:14px;color:var(--brand-text)}
+.ramsteps .rd small{display:block;font-size:11px;color:var(--herb-text);font-weight:900;text-transform:uppercase;letter-spacing:.04em}
+.ramsteps .rw{flex:1;min-width:0;font-size:15px;line-height:1.4}
+.ramsteps li.past{opacity:.55}
+
 /* ---------- Tablets: an iPad standing up, or a phone on its side ---------- */
 .daybar .dt{display:none}
 /* below the wide layout, the week and day wrappers drop out, so the day bar still sticks to the top */
@@ -1619,7 +1636,7 @@ button.box{cursor:pointer}
 
   function renderToday() {
     var el = $('view-today');
-    if ((!view.browsing && cur.ramadan) || view.ramadan) { el.className = ''; el.innerHTML = ramadanToday(); return; }
+    if (ramView()) { el.className = ''; el.innerHTML = ramadanToday(); return; }
     var n = view.w, W = PLAN.weeks[n - 1], S = instanceStart(n), M = menuFor(n, S);
     var isCur = S != null && S === curSat && !!cur.n;
     var h = '';
@@ -1659,6 +1676,7 @@ button.box{cursor:pointer}
       (S != null ? '<div class="small">' + fmt(S, true) + ' – ' + fmt(S + 6, true) + '</div>' : '') + '</div>' +
       '<button class="navbtn" data-act="nextW" aria-label="Next week">›</button></div>' +
       '<p class="lead">' + lead + '</p>' + stats + '</div>';
+    h += ramTip();
 
     if (view.browsing) {
       h += '<div class="browsing"><span>Looking at Week ' + n + '.</span><button class="linkbtn" data-act="home">Back to ' + (cur.ramadan ? 'Ramadan' : cur.before ? 'the preview' : 'this week') + '</button>' +
@@ -1674,7 +1692,13 @@ button.box{cursor:pointer}
 
     // On a wide screen (an iPad on its side) the week sits beside the day; on a phone they stack
     var m = '<div class="panel" id="daycard">' + dayHTML(n, W, view.d, S) + '</div>';
-    if (W.next && view.d === 'fri') m += '<div class="panel small" style="color:var(--text)">' + W.next + '</div>';
+    if (W.next && view.d === 'fri') {
+      // A note about Ramadan only shows in the week just before the pause, with the real dates
+      var RN = /Ramadan/.test(W.next) ? ramPlan() : null;
+      if (!/Ramadan/.test(W.next)) m += '<div class="panel small" style="color:var(--text)">' + W.next + '</div>';
+      else if (RN && S != null && S + 7 === RN.p.a) m += '<div class="panel small" style="color:var(--text)">🌙 Next: ' + fmt(RN.p.a, true) + ' is Ramadan prep day, then the weeks pause for Ramadan.' +
+        (RN.after ? ' After Eid, carry on with Week ' + RN.after + '.' : '') + ' <button class="linkbtn" data-act="ramadan">See the Ramadan plan</button></div>';
+    }
     el.className = 'split';
     el.innerHTML = '<div class="tgrid"><div class="tside">' + h + '</div><div class="tmain">' + m + '</div></div>';
     updateCounts();
@@ -1745,13 +1769,89 @@ button.box{cursor:pointer}
     return { all: all, done: done };
   }
 
+  // ---------- Ramadan: the prep before it, and the weeks paused during it ----------
+  function ramView() { return (!view.browsing && cur.ramadan) || view.ramadan; }
+  // Plan weeks that make a Ramadan freezer batch (their lead says "…Ramadan batch: chicken samosas…")
+  function ramBatches() {
+    var out = [];
+    PLAN.weeks.forEach(function (W) {
+      var m = /Ramadan batch: ([^.]+?)(?: for the freezer)?\./.exec(strip(W.lead));
+      if (m) out.push({ n: W.n, what: m[1] });
+    });
+    return out;
+  }
+  // The prep day: the list under the "… prep day" heading of the Ramadan section
+  function ramPrepAt() {
+    var B = PLAN.ramadan.blocks;
+    for (var i = 0; i < B.length - 1; i++) if (B[i].t === 'h' && /prep day/i.test(B[i].h) && B[i + 1].items) return i;
+    return -1;
+  }
+  // The run-up to the pause, from the calendar: each batch on the last Saturday its week runs before the pause, then the prep day
+  function ramPlan() {
+    var p = pauseRange(); if (!p) return null;
+    var steps = [];
+    ramBatches().forEach(function (x) {
+      for (var s = p.a - 7; s >= p.a - 56; s -= 7) if (weekAt(s).n === x.n) { steps.push({ s: s, n: x.n, what: x.what }); break; }
+    });
+    steps.sort(function (a, b) { return a.s - b.s; });
+    steps.push({ s: p.a, prep: true });
+    return { p: p, steps: steps, before: weekAt(p.a - 7).n || 0, after: p.b !== Infinity ? weekAt(p.b).n || 0 : 0 };
+  }
+  function ramBag() { var p = pauseRange(), t = state.ticks.ramadan; return p && t && t.start === isoOf(p.a) ? t.done : {}; }
+  function setRamTick(id, on) {
+    var p = pauseRange(); if (!p) return;
+    var key = isoOf(p.a), t = state.ticks.ramadan;
+    if (!t || t.start !== key) t = state.ticks.ramadan = { start: key, done: {} };
+    if (on) t.done[id] = 1; else delete t.done[id];
+    save();
+  }
+  function openRamadan() {
+    if (cur.ramadan) resetView(); else { view.ramadan = true; view.browsing = true; }
+    showTab('today'); renderToday(); window.scrollTo(0, 0);
+  }
+  function ramIcon(what) { return /samosa/i.test(what) ? '🥟' : /sham/i.test(what) ? '🥩' : '🧊'; }
+  // A reminder on Today in the weeks before the pause
+  function ramTip() {
+    var R = ramPlan(); if (!R || view.browsing || curSat >= R.p.a || R.p.a - curSat > 84) return '';
+    var next = R.steps.filter(function (x) { return x.s >= curSat; })[0];
+    var when = next.s === curSat ? (T === curSat ? 'Today' : 'This week') : fmt(next.s, true);
+    var what = next.prep ? 'Ramadan prep day' : cap(next.what) + ' for the freezer';
+    return '<button class="panel ramtip" data-act="ramadan"><span class="ri">🌙</span><span class="rt"><b>Ramadan prep</b><small>' + when + ': ' + esc(what) +
+      (next.prep ? '' : ' · prep day ' + fmt(R.p.a, true)) + '</small></span><span class="go">›</span></button>';
+  }
   function ramadanToday() {
-    var p = pauseRange(), h = '<div class="hero"><div class="kicker">Ramadan Mubarak</div><h2 style="margin:6px 0;position:relative;z-index:1">🌙 The weeks are paused</h2>';
-    var resume = p && p.b !== Infinity ? p.b : null;
-    h += '<p class="lead" style="text-align:left;margin-top:4px">Cook from the freezer and keep iftar simple.' + (resume ? ' The weeks start again on ' + fmt(resume, true) + ' with Week ' + (weekAt(resume).n || 4) + '.' : '') + '</p>' +
-      '<div class="stats" style="justify-content:flex-start"><button class="stat" style="border:0;color:inherit;font:inherit;font-weight:800;cursor:pointer" data-act="settings">Change dates</button><button class="stat" style="border:0;color:inherit;font:inherit;font-weight:800;cursor:pointer" data-act="browse">Look at the weeks</button></div></div>';
-    h += '<div class="panel">' + blocksHTML(PLAN.ramadan.blocks, null) + '</div>';
-    return h;
+    var R = ramPlan(), p = R && R.p, now = cur.ramadan && !view.browsing, past = !!p && p.b !== Infinity && p.b <= curSat;
+    var side = function (act, label, ch, on) { return on ? '<button class="navbtn" data-act="' + act + '" aria-label="' + label + '">' + ch + '</button>' : '<span style="flex:none;width:44px"></span>'; };
+    var lead = !p ? 'No Ramadan pause is set, so the weeks carry on.'
+      : past ? 'This pause has ended. When you know next year\'s dates, set them in Change dates.'
+      : 'The weeks pause and you cook from the freezer, with simple iftars and suhoors.' + (p.b !== Infinity ? ' Week ' + (R.after || 4) + ' starts again on ' + fmt(p.b, true) + '.' : '');
+    var h = '<div class="hero"><div class="wkhead">' + side('prevW', 'The week before Ramadan', '‹', R && R.before && !past) +
+      '<div class="mid"><div class="kicker">' + (now ? 'Ramadan Mubarak' : 'Ramadan and Eid') + '</div><div class="num">🌙 Ramadan</div>' +
+      (p ? '<div class="small">' + fmt(p.a, true) + (p.b === Infinity ? ' until you restart' : ' – ' + fmt(p.b - 1, true)) + '</div>' : '') + '</div>' +
+      side('nextW', 'The week after Eid', '›', R && R.after && !past) + '</div>' +
+      '<p class="lead">' + lead + '</p><div class="stats"><button class="stat" data-act="settings">' + (p ? 'Change dates' : 'Set dates') + '</button>' +
+      (now ? '<button class="stat" data-act="browse">Look at the weeks</button>' : '') + '</div></div>';
+    if (view.browsing) h += '<div class="browsing"><span>Looking at Ramadan.</span><button class="linkbtn" data-act="home">Back to this week</button></div>';
+    var B = PLAN.ramadan.blocks, k = ramPrepAt(), prep = '';
+    if (p && !past) {
+      // the freezer batches and the prep day, with their dates, and the prep day as a checklist
+      prep = '<div class="panel" data-ramprep="1"><div class="kicker">🧊 Ramadan prep</div><h3 style="margin:4px 0 10px">Fill the freezer before Ramadan</h3><ul class="ramsteps">' +
+        R.steps.map(function (x) {
+          return '<li class="' + (x.s < curSat ? 'past' : '') + '"><span class="rd">' + fmt(x.s, true) + (x.s === curSat ? '<small>This week</small>' : '') + '</span><span class="rw">' +
+            (x.prep ? '🌙 <b>Ramadan prep day</b>: the list below' : ramIcon(x.what) + ' <b>' + esc(cap(x.what)) + '</b> for the freezer, with Week ' + x.n + '\'s prep') + '</span>' +
+            (x.prep ? '' : '<button class="linkbtn" data-act="ramWeek" data-w="' + x.n + '">Open</button>') + '</li>';
+        }).join('') + '</ul>';
+      if (k >= 0) {
+        var ctx = { day: 'ram', seen: {}, done: ramBag() };
+        prep += '<h4>' + fmt(p.a, true) + ' · prep day</h4><ul class="steps">' + B[k + 1].items.map(function (it) { return tickHTML(it, '', ctx, 'li', ''); }).join('') + '</ul>';
+      }
+      prep += '</div>';
+    }
+    // the rest of the Ramadan section (its first line and the prep day are shown above)
+    var rest = B.filter(function (b, i) { return !(p && !past && k >= 0 && (i === k || i === k + 1)) && !(i === 0 && b.t === 'p' && /^Pause the weeks/.test(strip(b.h))); });
+    var body = '<div class="panel">' + blocksHTML(rest, null) + '</div>';
+    // before and on the prep day the prep comes first; after it, the daily plan does
+    return h + (p && curSat > p.a ? body + prep : prep + body);
   }
 
   // Taps inside the Today view
@@ -1768,9 +1868,15 @@ button.box{cursor:pointer}
     if (!act) return;
     var a = act.getAttribute('data-act');
     if (a === 'prevW' || a === 'nextW') {
-      var n = view.w + (a === 'nextW' ? 1 : -1);
+      // The arrows stop at Ramadan between the week before the pause and the week after Eid
+      var fwd = a === 'nextW', R = ramPlan(), soon = R && R.p.b > curSat;
+      if (ramView()) { var to = R && (fwd ? R.after : R.before); if (to) { openWeek(to, view.d || 'sat'); window.scrollTo(0, 0); } return; }
+      if (soon && view.w === (fwd ? R.before : R.after) && instanceStart(view.w) === (fwd ? R.p.a - 7 : R.p.b)) { openRamadan(); return; }
+      var n = view.w + (fwd ? 1 : -1);
       openWeek(n < 1 ? 8 : n > 8 ? 1 : n, view.d);
-    } else if (a === 'home') { resetView(); renderToday(); window.scrollTo(0, 0); }
+    }
+    else if (a === 'ramadan') openRamadan();
+    else if (a === 'ramWeek') { openWeek(+act.getAttribute('data-w'), 'sat'); window.scrollTo(0, 0); } else if (a === 'home') { resetView(); renderToday(); window.scrollTo(0, 0); }
     else if (a === 'makeCur') makeCurrent(view.w);
     else if (a === 'startSoon') {
       var s = nextSat(T);
@@ -1806,6 +1912,13 @@ button.box{cursor:pointer}
   function toggleTick(tk, quiet) {
     var on = !tk.classList.contains('done');
     tk.classList.toggle('done', on); tk.setAttribute('aria-checked', on);
+    var rp = tk.closest('[data-ramprep]');
+    if (rp) { // the Ramadan prep day's checklist
+      setRamTick(tk.getAttribute('data-id'), on);
+      if (on && navigator.vibrate) navigator.vibrate(12);
+      if (on && !rp.querySelector('.tk:not(.done)')) { celebrate(); toast('Ramadan prep done. Ramadan Mubarak! 🌙'); }
+      return null;
+    }
     setTick(view.w, instanceStart(view.w), tk.getAttribute('data-id'), on);
     if (on && navigator.vibrate) navigator.vibrate(12);
     var c = updateCounts();
@@ -1857,7 +1970,7 @@ button.box{cursor:pointer}
   $('view-today').addEventListener('touchend', function (e) {
     if (sx == null) return;
     var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
-    if (Math.abs(dx) < 70 || Math.abs(dy) > 45) return;
+    if (Math.abs(dx) < 70 || Math.abs(dy) > 45 || ramView()) return;
     var i = DAYS.indexOf(view.d) + (dx < 0 ? 1 : -1);
     if (i >= 0 && i < 7) goDay(DAYS[i]);
   }, { passive: true });
@@ -2593,7 +2706,13 @@ button.box{cursor:pointer}
   // What the AI helper knows right now: the day on screen, its steps and boxes, the family and their kitchen
   function aiContext() {
     var L = ['Today is ' + DAY_LONG[DAYS[(wdOf(T) + 1) % 7]] + ' ' + fmt(T) + '.'];
-    if ((!view.browsing && cur.ramadan) || view.ramadan) L.push('The meal plan is paused for Ramadan; the family cooks simple meals from the freezer.');
+    if (ramView()) {
+      var RA = ramPlan(), kp = ramPrepAt();
+      L.push(cur.ramadan && !view.browsing ? 'The meal plan is paused for Ramadan; the family cooks simple meals from the freezer.' : 'On screen: the Ramadan plan, looked at ahead of time.');
+      if (RA) L.push('The weeks pause from ' + fmt(RA.p.a) + (RA.p.b === Infinity ? '' : ' to ' + fmt(RA.p.b - 1)) + '. Ramadan prep: ' + RA.steps.map(function (x) {
+        return fmt(x.s) + ': ' + (x.prep ? 'Ramadan prep day' + (kp >= 0 ? ' (' + PLAN.ramadan.blocks[kp + 1].items.map(function (it) { return strip(it); }).join(' ') + ')' : '') : x.what + ' for the freezer, with Week ' + x.n + '\'s Saturday prep');
+      }).join('; ') + '.');
+    }
     else if (view.w) {
       var n = view.w, W = PLAN.weeks[n - 1], d = view.d, S = instanceStart(n), q = nightPick(n, d, S).q, g = W.glance[d] || {};
       L.push('On screen: Week ' + n + ', ' + DAY_LONG[d] + (S != null ? ' ' + fmt(S + DAYS.indexOf(d)) : '') + '. ' +
@@ -2772,7 +2891,7 @@ button.box{cursor:pointer}
     var ramCard = function () {
       var t = p ? fmt(p.a, true) + ' – ' + (p.b === Infinity ? 'Eid' : fmt(p.b - 1, true)) : '';
       return '<button class="wcard ram" data-ram="1"><div class="top"><span class="wnum">🌙</span><strong>Ramadan and Eid</strong>' + (p && cur.ramadan ? '<span class="badge">Now</span>' : '') + '<span class="when">' + t + '</span></div>' +
-        '<div class="small">The weeks pause. Cook from the freezer, with simple iftars and suhoors.</div></button>';
+        '<div class="small">The prep before Ramadan: freezer batches and a prep day. Then the weeks pause, with simple iftars and suhoors from the freezer.</div></button>';
     };
     var before = p && p.b > curSat && p.a > curSat ? weekAt(p.a - 7).n : 0;
     if (p && cur.ramadan) { h += ramCard(); ramShown = true; }
@@ -2800,11 +2919,7 @@ button.box{cursor:pointer}
   }
   $('weekList').addEventListener('click', function (e) {
     var c = e.target.closest('.wcard'); if (!c) return;
-    if (c.getAttribute('data-ram')) {
-      if (cur.ramadan) { resetView(); showTab('today'); renderToday(); }
-      else { showTab('more'); $('secRamadan').open = true; $('secRamadan').scrollIntoView({ behavior: 'smooth' }); }
-      return;
-    }
+    if (c.getAttribute('data-ram')) { openRamadan(); return; }
     var n = +c.getAttribute('data-w');
     showTab('today'); openWeek(n, n === homeWeek() && !cur.ramadan ? null : 'sat'); window.scrollTo(0, 0);
   });
@@ -3237,13 +3352,15 @@ button.box{cursor:pointer}
       blocksHTML(PLAN.start.filter(function (b) { return !(b.t === 'table' || (b.t === 'h' && /icons/i.test(b.h)) || (b.t === 'p' && /^GGP means/.test(strip(b.h)))); }), null);
     var p = pauseRange();
     $('ramBody').innerHTML = (p ? '<div class="note">🗓️ <b>Paused</b> from ' + fmt(p.a, true) + (p.b === Infinity ? ' until you restart the weeks.' : '; Week ' + (weekAt(p.b).n || '') + ' starts ' + fmt(p.b, true) + '.') +
-      ' <button class="linkbtn" data-act="settings">Change dates</button></div>' : '<div class="note">No Ramadan pause is set. <button class="linkbtn" data-act="settings">Set dates</button></div>') +
+      ' <button class="linkbtn" data-act="settings">Change dates</button> <button class="linkbtn" data-act="ramadan">Open the Ramadan plan and prep</button></div>'
+      : '<div class="note">No Ramadan pause is set. <button class="linkbtn" data-act="settings">Set dates</button></div>') +
       blocksHTML(PLAN.ramadan.blocks, null);
     $('swapBody').innerHTML = blocksHTML(PLAN.swaps, null);
     paintPlus(); applyTheme(); renderVoicePanel();
   }
   $('view-more').addEventListener('click', function (e) {
     var a = e.target.closest('[data-act]'); if (a && a.getAttribute('data-act') === 'settings') openSettings();
+    if (a && a.getAttribute('data-act') === 'ramadan') openRamadan();
   });
   $('openSettings').addEventListener('click', openSettings);
   $('openBoxes').addEventListener('click', function () { var t = menuTarget(0); openBoxes(t.n, t.S); });
