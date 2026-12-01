@@ -17,7 +17,7 @@ The meal plan stays **free for everyone**. That keeps people sharing the app on 
 | 🎨 Five extra colour themes | Fun and personal |
 | 🖨 Print the week | For the fridge |
 
-**The 🎮 Game tab** is free: it teaches the week's cooking step by step (which tool, which box, how long), with stars and ranks. People who practise a week are more likely to cook it, and to keep paying.
+**The 🎮 Game tab** is free: it teaches the week's cooking step by step (which tool, which box, how long), with a level map, stars, combos, ranks, trophies, a daily quick round and a streak. People who come back every day to keep a streak keep using the app, and keep paying. Its pictures are in `game/README.md`.
 
 **My menu** (the questions, the suggested menu and changing meals) is free. It is the reason people come back every week, and that is what sells Plus.
 If you'd rather make *changing meals* a Plus feature, set `PICK_MEALS: true` in the `KITCHEN PLUS` settings. The questions and the suggested menu stay free.

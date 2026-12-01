@@ -541,47 +541,167 @@ details.shopc summary .more{color:var(--muted);font-size:13px;white-space:nowrap
 .edmark{flex:none;align-self:flex-start;border:0;background:var(--brand-soft);border-radius:10px;width:34px;height:34px;font-size:15px;cursor:pointer;margin-left:4px;touch-action:manipulation}
 
 /* ---------- 🎮 Game ---------- */
-.gamehero .gbar{height:10px;border-radius:999px;background:rgba(255,255,255,.28);margin:12px 0 6px;overflow:hidden;position:relative;z-index:1}
-.gamehero .gbar span{display:block;height:100%;background:#fff;border-radius:999px;transition:width .3s}
-.gamehero .row{justify-content:center}
-.gplay{background:#fff;color:var(--brand-text);box-shadow:0 6px 16px -8px rgba(0,0,0,.4)}
-.glv,.gl2{list-style:none;margin:0;padding:0}
-.glv li{display:flex;align-items:center;gap:12px;padding:11px 4px;border-top:1px solid var(--line);cursor:pointer;touch-action:manipulation}
-.glv li:first-child,.gl2 li:first-child{border-top:0}
-.glv .gi{font-size:24px;flex:none;width:34px;text-align:center}
-.glv .gt2{flex:1;min-width:0}
-.glv .gt2 small{display:block;color:var(--muted);font-weight:700;font-size:12.5px}
-.glv .gs{flex:none;font-size:13px;color:var(--muted);white-space:nowrap}
+@keyframes gPop{0%{transform:scale(1)}40%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes gShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@keyframes gPulse{0%{box-shadow:0 0 0 0 rgba(255,106,61,.55),0 6px 0 var(--brand-dk,#c2410c)}70%{box-shadow:0 0 0 16px rgba(255,106,61,0),0 6px 0 var(--brand-dk,#c2410c)}100%{box-shadow:0 0 0 0 rgba(255,106,61,0),0 6px 0 var(--brand-dk,#c2410c)}}
+@keyframes gBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes gIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes gStar{0%{opacity:0;transform:scale(.2) rotate(-40deg)}70%{opacity:1;transform:scale(1.25) rotate(8deg)}100%{opacity:1;transform:scale(1)}}
+@keyframes gXp{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-30px)}}
+#view-game .emo{display:inline-flex;align-items:center;justify-content:center;line-height:1}
+#view-game img.art{display:block;object-fit:contain}
+/* home */
+.gq-hero{position:relative;overflow:hidden;border-radius:26px;padding:16px;margin-bottom:12px;color:var(--brand-ink);background:linear-gradient(140deg,var(--brand2),var(--brand));box-shadow:0 14px 30px -16px var(--brand)}
+.gq-hero::after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-60px;top:-80px;background:rgba(255,255,255,.14)}
+.gq-banner{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22}
+.gq-top{position:relative;z-index:1;display:flex;gap:12px;align-items:center}
+.gq-coach{flex:none;width:78px;height:78px;border-radius:24px;background:rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px -8px rgba(0,0,0,.35);animation:gBob 3s ease-in-out infinite}
+.gq-coach .emo{font-size:46px}
+.gq-coach img.art{width:72px;height:72px}
+.gq-who{flex:1;min-width:0}
+.gq-who .kicker{color:inherit;opacity:.9}
+.gq-rank{display:flex;align-items:center;gap:7px;font-size:19px;margin:3px 0 6px}
+.gq-rb{width:28px;height:28px;font-size:20px;border-radius:50%;background:rgba(255,255,255,.25)}
+.gq-xp{height:10px;border-radius:999px;background:rgba(255,255,255,.28);overflow:hidden}
+.gq-xp span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#FFF6B8,#fff);transition:width .5s}
+.gq-xpt{font-size:12.5px;font-weight:800;opacity:.92;margin-top:4px}
+.gq-snd{position:absolute;top:0;right:0;border:0;background:rgba(255,255,255,.22);color:inherit;border-radius:12px;width:38px;height:38px;font-size:18px;cursor:pointer;z-index:2}
+.gq-chips{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.gq-chips span{background:rgba(255,255,255,.2);border-radius:999px;padding:6px 11px;font-size:13px;font-weight:800}
+.gq-chips span.hot{background:#fff;color:#E8590C}
+.gq-chips span.ok{background:#fff;color:var(--herb-text)}
+.gq-week{display:flex;align-items:center;gap:10px;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px;margin-bottom:12px;box-shadow:var(--shadow)}
+.gq-week>div{text-align:center;line-height:1.2}
+.gq-week b{font-size:17px}
+.gq-week small{display:block;color:var(--muted);font-weight:700;font-size:12.5px}
+.gq-week button{border:0;background:var(--card2);color:var(--text);width:40px;height:40px;border-radius:12px;font-size:22px;cursor:pointer;touch-action:manipulation}
+.btn.gq-go{width:100%;font-size:17px;padding:16px;border-radius:18px;margin-bottom:6px;box-shadow:0 6px 0 var(--brand-dk,#c2410c),0 14px 24px -12px var(--brand)}
+.btn.gq-go:active{transform:translateY(4px);box-shadow:0 2px 0 var(--brand-dk,#c2410c)}
+.gq-alldone{display:flex;gap:12px;align-items:center;background:var(--herb-soft);color:var(--herb-text);border-radius:18px;padding:12px 14px;margin-bottom:6px}
+.gq-mini{font-size:34px;width:44px;height:44px}
+.gq-nudge{text-align:center;font-weight:800;color:#E8590C;margin:6px 0 0;font-size:14px}
+.gq-quick{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0 2px;text-align:left;font:inherit;color:var(--text);cursor:pointer;touch-action:manipulation;
+  background:var(--card);border:2px solid #F5C842;border-radius:18px;padding:12px 14px;box-shadow:0 5px 0 #F5C842}
+.gq-quick:active{transform:translateY(3px);box-shadow:0 2px 0 #F5C842}
+.gq-quick .emo{font-size:28px;width:44px;height:44px;border-radius:14px;background:#FFF3C4;flex:none}
+.gq-quick b{display:block;font-size:16px}
+.gq-quick small{display:block;color:var(--muted);font-weight:700;font-size:12.5px}
+.gq-qa{margin-left:auto;font-size:24px;color:var(--muted)}
+/* the map */
+.gm{position:relative;margin:10px 0 14px}
+.gm-path{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.gm-path path{fill:none;stroke:var(--line2);stroke-width:5;stroke-dasharray:2 11;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.gm-sec{position:absolute;left:0;right:0;text-align:center;z-index:1}
+.gm-sec span{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:900;font-size:14px;color:var(--brand-text);box-shadow:var(--shadow)}
+.gm-node{position:absolute;width:46%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;z-index:1}
+.gm-node button{width:72px;height:72px;border-radius:50%;border:0;cursor:pointer;touch-action:manipulation;display:flex;align-items:center;justify-content:center;font-size:30px;
+  background:var(--card);color:var(--text);box-shadow:0 6px 0 var(--line2),0 10px 18px -10px rgba(0,0,0,.35);transition:transform .1s}
+.gm-node button:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line2)}
+.gm-node.txt button span{font-size:16px;font-weight:900;letter-spacing:.02em}
+.gm-node.done button{background:linear-gradient(140deg,#5DDB9A,var(--herb));color:#fff;box-shadow:0 6px 0 #1E8A55,0 10px 18px -10px rgba(0,0,0,.35)}
+.gm-node.now button{background:linear-gradient(140deg,var(--brand2),var(--brand));color:#fff;animation:gPulse 1.8s infinite}
+.gm-go{position:absolute;top:-30px;background:var(--text);color:var(--bg);font-size:11px;font-weight:900;letter-spacing:.08em;border-radius:8px;padding:4px 8px;animation:gBob 1.6s ease-in-out infinite}
+.gm-go::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:var(--text)}
+.gm-l{margin-top:9px;text-align:center;font-weight:800;font-size:13.5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
+.gm-l small{display:block;color:var(--muted);font-size:12px;letter-spacing:.06em}
+.gm-l small i{font-style:normal}
+.gm-l small i.on{color:#F5A400}
+/* trophies */
+.gq-n{color:var(--muted);font-weight:700;font-size:13px}
+.gq-tro{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px}
+.gq-t{border:1px solid var(--line);background:var(--card2);border-radius:16px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit;font-size:12px;font-weight:800;color:var(--muted);cursor:pointer;text-align:center;line-height:1.2}
+.gq-ti{width:46px;height:46px;font-size:26px;border-radius:50%;background:var(--card);border:2px solid var(--line)}
+.gq-t:not(.got) .gq-ti{filter:grayscale(1);opacity:.45}
+.gq-t.got{color:var(--text);background:linear-gradient(160deg,#FFF3C4,var(--card));border-color:#F5C842}
+.gq-t.got .gq-ti{border-color:#F5C842;box-shadow:0 0 0 3px rgba(245,200,66,.3)}
+.gl2{list-style:none;margin:0;padding:0}
 .gl2 li{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
-.gtop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 4px;font-weight:800;color:var(--muted);font-size:14px}
-.gxp{color:var(--brand-text)}
-.glt{font-size:21px;margin:2px 0 8px}
-.gdots{display:flex;gap:4px;margin:0 0 12px}
-.gdots span{flex:1;max-width:44px;height:6px;border-radius:999px;background:var(--line)}
-.gdots span.on{background:var(--herb)}
-.gdots span.now{background:var(--brand)}
-.gcard h3{margin:6px 0}
-.gstep{font-size:18px;line-height:1.55;font-weight:700;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:8px}
-.gstep.seen{font-size:15.5px}
-.ghide{font-size:16px;font-weight:800;color:var(--muted);background:var(--card2);border:1.5px dashed var(--line2);border-radius:16px;padding:22px 14px;text-align:center;margin-top:8px}
-.gq{margin-top:14px}
-.gq>b{display:block;font-size:17px;margin-bottom:9px}
-.gopts{display:flex;flex-direction:column;gap:8px}
-.gopts button{border:1.5px solid var(--line);background:var(--card);color:var(--text);border-radius:14px;padding:13px 14px;font:inherit;font-weight:800;font-size:15.5px;text-align:left;cursor:pointer;touch-action:manipulation}
-.gopts button.ok{border-color:var(--herb);background:var(--herb-soft);color:var(--herb-text)}
-.gopts button.no{border-color:var(--red);color:var(--red)}
-.gopts button.dim{opacity:.45}
-.gwhy{margin-top:10px;border-radius:14px;padding:11px 13px;font-size:14.5px;line-height:1.5}
-.gwhy.good{background:var(--herb-soft);color:var(--herb-text)}
-.gwhy.bad{background:var(--card2);border:1px solid var(--line)}
-.gwhy div{margin-top:4px;font-weight:600;color:var(--text)}
-.gfix{margin-top:8px;text-align:right}
+.gl2 li:first-child{border-top:0}
+/* playing */
+.gp-top{display:flex;align-items:center;gap:10px;margin:2px 0 8px}
+.gp-x{flex:none;border:0;background:var(--card2);color:var(--muted);width:38px;height:38px;border-radius:12px;font-size:16px;font-weight:900;cursor:pointer}
+.gp-bar{flex:1;height:14px;border-radius:999px;background:var(--card2);border:1px solid var(--line);overflow:hidden}
+.gp-bar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#5DDB9A,var(--herb));transition:width .4s cubic-bezier(.3,1.3,.5,1)}
+.gp-xp{position:relative;flex:none;font-weight:900;color:var(--brand-text);font-size:15px}
+.gp-float{position:absolute;right:0;top:-20px;color:var(--herb-text);font-weight:900;font-size:16px;animation:gXp 1s ease-out forwards;pointer-events:none}
+.gp-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;font-size:13.5px;color:var(--muted);margin-bottom:10px}
+.gp-c{display:flex;gap:8px;align-items:center;white-space:nowrap}
+.gp-combo{color:#E8590C;background:#FFE8D9;border-radius:999px;padding:3px 9px;animation:gPop .4s}
+.gp-coach{display:flex;gap:10px;align-items:flex-end;margin-bottom:10px;animation:gIn .3s}
+.gp-face{position:relative;flex:none;width:62px;height:62px;border-radius:20px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+.gp-face .emo{font-size:36px}
+.gp-face img.art{width:58px;height:58px}
+.gp-mood{position:absolute;right:-6px;bottom:-6px;font-size:20px;background:var(--card);border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+.gp-coach.yes .gp-face{animation:gPop .45s}
+.gp-coach.oops .gp-face{animation:gShake .45s}
+.gp-say{position:relative;flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:10px 13px;font-weight:800;font-size:15px;line-height:1.35;box-shadow:var(--shadow)}
+.gp-coach.yes .gp-say{border-color:var(--herb);color:var(--herb-text)}
+.gp-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:var(--shadow);animation:gIn .3s}
+.gp-card.good{border-color:var(--herb)}
+.gp-card.bad{border-color:#F0B4A8}
+.gp-h{margin:0 0 6px}
+.gp-mine{display:inline-block;font-size:12px;font-weight:900;color:var(--brand-text);background:var(--brand-soft);border-radius:999px;padding:3px 9px;margin-bottom:8px}
+.gp-step{font-size:19px;line-height:1.55;font-weight:700;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px}
+.gp-step.small{font-size:15.5px;opacity:.9}
+.gp-hidden{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:15px;font-weight:800;color:var(--muted);background:var(--card2);border:2px dashed var(--line2);border-radius:16px;padding:20px 14px;text-align:center}
+.gp-hidden span{font-size:34px}
+.gp-tool{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.gp-ti{flex:none;width:64px;height:64px;font-size:38px;border-radius:18px;background:var(--card2);border:1px solid var(--line)}
+.gp-ti.off{filter:grayscale(1);opacity:.6}
+.gp-tool small{display:block;color:var(--muted);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.gp-tool b{font-size:19px}
+.gp-tip{font-size:15.5px;line-height:1.55}
+.gp-q{font-size:18px;font-weight:900;margin:16px 0 10px}
+.gp-opts{display:flex;flex-direction:column;gap:9px}
+.gp-opts button{display:flex;align-items:center;gap:11px;border:2px solid var(--line);background:var(--card);color:var(--text);border-radius:16px;padding:12px 13px;font:inherit;font-weight:800;font-size:16px;text-align:left;cursor:pointer;touch-action:manipulation;
+  box-shadow:0 4px 0 var(--line);transition:transform .08s}
+.gp-opts button:active:not([disabled]){transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.gp-opts button i{flex:none;width:28px;height:28px;border-radius:9px;background:var(--card2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:900;color:var(--muted)}
+.gp-opts button span{flex:1;min-width:0}
+.gp-opts button em{font-style:normal;font-weight:900;font-size:18px}
+.gp-opts button.ok{border-color:var(--herb);background:var(--herb-soft);color:var(--herb-text);box-shadow:0 4px 0 var(--herb);animation:gPop .45s}
+.gp-opts button.ok i{background:var(--herb);border-color:var(--herb);color:#fff}
+.gp-opts button.no{border-color:var(--red);color:var(--red);box-shadow:0 4px 0 var(--red);animation:gShake .45s}
+.gp-opts button.no i{background:var(--red);border-color:var(--red);color:#fff}
+.gp-opts button.dim{opacity:.45}
+.gp-why{margin-top:12px;border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.5;animation:gIn .3s}
+.gp-why.good{background:var(--herb-soft);color:var(--herb-text)}
+.gp-why.bad{background:var(--card2);border:1px solid var(--line)}
+.gp-why b{font-size:16px}
+.gp-why div{margin-top:4px;font-weight:600;color:var(--text)}
+.gp-act{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 74px);z-index:6;display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:14px -6px 0;padding:10px 6px 6px;
+  background:linear-gradient(transparent,var(--bg) 26%)}
+.gp-act .btn{width:100%;font-size:17px;padding:16px;border-radius:18px;box-shadow:0 6px 0 var(--brand-dk,#c2410c)}
+.gp-act .btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--brand-dk,#c2410c)}
+.gp-act .btn.secondary{box-shadow:0 4px 0 var(--line2)}
+.gp-act .btn.gp-good{background:linear-gradient(135deg,#5DDB9A,var(--herb));color:#fff;box-shadow:0 6px 0 #1E8A55}
+.gp-act .btn[disabled]{opacity:.7}
+.gp-hint{text-align:center;color:var(--muted);font-weight:800;padding:8px}
+.gp-fix{align-self:center;font-size:14px}
 .gkit{display:flex;flex-wrap:wrap;gap:8px}
-.gkit button{border:1.5px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:9px 13px;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.gkit button{border:2px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:9px 13px;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
 .gkit button.on{border-color:var(--herb);background:var(--herb-soft);color:var(--herb-text)}
-.gend{text-align:center}
-.gend .big{font-size:56px;line-height:1.2}
-.gend .row{justify-content:center;flex-wrap:wrap}
+/* the end of a level */
+.ge{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:20px 16px;box-shadow:var(--shadow);animation:gIn .3s}
+.ge-face{position:relative;width:96px;height:96px;margin:0 auto 8px;border-radius:30px;background:linear-gradient(140deg,#FFF3C4,#FFE0B8);display:flex;align-items:center;justify-content:center;animation:gBob 2.4s ease-in-out infinite}
+.ge-face .emo{font-size:56px}
+.ge-face img.art{width:90px;height:90px}
+.ge h2{font-size:26px;margin:4px 0 2px}
+.ge-lv{color:var(--muted);font-weight:800}
+.ge-stars{display:flex;justify-content:center;gap:6px;margin:12px 0}
+.ge-stars span{font-size:46px;line-height:1;color:var(--line2);opacity:0;animation:gStar .5s forwards}
+.ge-stars span.on{color:#F5B400;text-shadow:0 4px 0 #D98E00}
+.ge-stats{display:flex;justify-content:center;gap:10px;margin:6px 0 4px}
+.ge-stats div{flex:1;max-width:110px;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:10px 6px}
+.ge-stats b{display:block;font-size:22px;font-weight:900}
+.ge-stats small{color:var(--muted);font-weight:800;font-size:12px}
+.ge-note{margin-top:10px;font-weight:800;color:var(--herb-text)}
+.ge-win{display:flex;gap:12px;align-items:center;text-align:left;margin-top:10px;background:linear-gradient(160deg,#FFF3C4,var(--card));border:1px solid #F5C842;border-radius:18px;padding:10px 12px;animation:gIn .4s .5s both}
+.ge-wi{flex:none;width:52px;height:52px;font-size:30px;border-radius:50%;background:var(--card)}
+.ge-win small{display:block;color:#B07800;font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.ge-win b{font-size:17px}
+.ge-more{display:flex;justify-content:center;gap:18px}
+@media screen and (min-width:1000px){.gp-act{bottom:12px}}
 
 /* ---------- Tablets: an iPad standing up, or a phone on its side ---------- */
 .daybar .dt{display:none}
@@ -3781,7 +3901,7 @@ details.shopc summary .more{color:var(--muted);font-size:13px;white-space:nowrap
       'When do you run it on prep day?', ['Halfway through', 'Only at the very end', 'Before you start']]
   ];
   var RANKS = [[0, '🥄 Kitchen helper'], [100, '🔪 Line cook'], [300, '🍳 Sous chef'], [700, '👩‍🍳 Head chef'], [1500, '🏆 Kitchen legend']];
-  var G = { levels: null, key: '', at: -1, i: 0, phase: 'read', pick: -1, right: 0, asked: 0, tools: {}, gained: 0 };
+  var G = { levels: null, key: '', at: -1, i: 0, phase: 'read', pick: -1, right: 0, asked: 0, tools: {}, gained: 0, combo: 0, best: 0, won: [] };
 
   function hasTool(t) { var k = TOOL_KIT[t], kit = state.prefs.kit; return !k || !kit || kit[k] !== false; }
   function toolFor(t) { // what you'd use when it isn't in your kitchen
@@ -3863,7 +3983,12 @@ details.shopc summary .more{color:var(--muted);font-size:13px;white-space:nowrap
   function gameWeek() { return shopWeekAt(G.s != null ? G.s : cur.n ? curSat : nextSat(T), 7); }
   // The levels: your kitchen, each Saturday station (the chopping one tool at a time), then each night
   function gameLevels(n, S) {
-    var W = PLAN.weeks[n - 1], L = [{ key: 'kit', icon: '🧰', title: 'Your kitchen', sub: 'Your tools, and how to use them best', kit: true }];
+    var W = PLAN.weeks[n - 1], L = [{ key: 'kit', icon: '🧰', label: 'Your kitchen', title: 'Your kitchen', sec: 'kit', kit: true }];
+    function split(t) { var m = /^([^A-Za-z0-9]+)\s*(.*)$/.exec(t.trim()); return m ? [m[1].trim(), m[2]] : ['🛒', t]; }
+    function short(t) {
+      return t.replace(/^Ninja · slicing disc$/, 'Ninja disc').replace(/^Ninja · chopping blade.*$/, 'Ninja blade').replace(/ (first|once)$/, '')
+        .replace(/\s*\([^)]*\)\s*$/, '').replace(/^Tonight · /, 'Tonight: ');
+    }
     DAYS.forEach(function (d) {
       var ctx = { day: d, seen: {}, done: {}, ed: state.edits['w' + n] }, box = document.createElement('div');
       box.innerHTML = stepsHTML(n, W, d, S, ctx, false);
@@ -3877,17 +4002,23 @@ details.shopc summary .more{color:var(--muted);font-size:13px;white-space:nowrap
       if (d === 'sat') {
         each(box.querySelectorAll('details.grp'), function (g) {
           var title = g.querySelector('.gt').textContent.replace(/^\d+\s*·\s*/, ''), gb = g.querySelector('.gb'), hs = gb.querySelectorAll(':scope > h4');
-          if (!hs.length) { var s1 = steps(gb, /Label/.test(title)); if (s1.length) L.push({ key: 'sat:' + title, icon: '🛒', title: 'Saturday · ' + title, steps: s1 }); return; }
+          if (!hs.length) {
+            var s1 = steps(gb, /Label/.test(title)), t1 = split(title);
+            if (s1.length) L.push({ key: 'sat:' + title, icon: t1[0], label: short(t1[1]), title: 'Saturday · ' + t1[1], sec: 'sat', steps: s1 });
+            return;
+          }
           each(hs, function (h) {
             var holder = document.createElement('div'), el = h.nextElementSibling;
             while (el && el.tagName !== 'H4') { holder.appendChild(el.cloneNode(true)); el = el.nextElementSibling; }
             var s2 = steps(holder);
-            if (s2.length) L.push({ key: 'sat:' + title + ':' + h.textContent, icon: '🛒', title: title + ' · ' + h.textContent, steps: s2 });
+            var t2 = split(h.textContent);
+            if (s2.length) L.push({ key: 'sat:' + title + ':' + h.textContent, icon: t2[0], label: short(t2[1]), title: 'Saturday · ' + t2[1], sec: 'sat', steps: s2 });
           });
         });
       } else {
         var s3 = steps(box);
-        if (s3.length) L.push({ key: d, icon: d === 'sun' ? '🌙' : '🍽️', title: DAY_LONG[d] + ' · ' + dayTitle(W, d, nightPick(n, d, S).q), steps: s3 });
+        var t3 = dayTitle(W, d, nightPick(n, d, S).q);
+        if (s3.length) L.push({ key: d, icon: DAY_SHORT[d], txt: true, label: t3, title: DAY_LONG[d] + ' · ' + t3, sec: 'night', steps: s3 });
       }
     });
     return L;
@@ -3895,7 +4026,12 @@ details.shopc summary .more{color:var(--muted);font-size:13px;white-space:nowrap
   function gameData() {
     var wk = gameWeek(); if (!wk) return null;
     var key = wk.n + ':' + isoOf(wk.S), g = state.game;
-    if (!g || g.key !== key) { g = state.game = { key: key, lv: {}, xp: (g && g.xp) || 0 }; save(); }
+    if (!g || g.key !== key) {
+      var was = g || {};
+      g = state.game = { key: key, lv: {}, xp: was.xp || 0, days: was.days || {}, st: was.st || {}, troph: was.troph || {}, snd: was.snd !== false, wd: was.wd };
+      save();
+    }
+    g.days = g.days || {}; g.st = g.st || {}; g.troph = g.troph || {}; g.xp = g.xp || 0; if (g.snd === undefined) g.snd = true;
     if (G.key !== key + JSON.stringify(state.edits['w' + wk.n] || {}) + JSON.stringify(state.prefs.kit || null)) {
       G.levels = gameLevels(wk.n, wk.S); G.key = key + JSON.stringify(state.edits['w' + wk.n] || {}) + JSON.stringify(state.prefs.kit || null);
     }
@@ -3913,108 +4049,260 @@ details.shopc summary .more{color:var(--muted);font-size:13px;white-space:nowrap
     });
     return c;
   }
-  function stars(lv) { var s = state.game.lv[lv.key]; return s ? '⭐⭐⭐'.slice(0, s * 2) + '☆☆☆'.slice(0, 3 - s) : ''; }
+  // ----- How the game looks and plays -----
+  // Pictures listed here appear in the game (the game/ folder); until then, emoji stand in for them.
+  // Names: chef-hello, chef-think, chef-cheer, chef-oops, rank-1…rank-5, tool-<knife|ninja|pull|dicer|ip|af|rc|dw>, trophy-<id>, banner
+  var GAME_ART = {};
+  function art(name, emoji, cls) {
+    return GAME_ART[name] ? '<img class="art ' + (cls || '') + '" src="' + GAME_ART[name] + '" alt="" draggable="false">' : '<span class="emo ' + (cls || '') + '">' + emoji + '</span>';
+  }
+  var POSE = { hello: ['chef-hello', '👋'], think: ['chef-think', '🤔'], yes: ['chef-cheer', '🎉'], oops: ['chef-oops', '💪'] };
+  var SAY = {
+    read: ['Read this one carefully. Then I’ll ask you about it.', 'Take a good look: a question is coming!', 'Read it like you’re at the counter.'],
+    quiz: ['From memory now. Peek if you need to.', 'What did the step say?', 'Your turn!'],
+    yes: ['Spot on!', 'Brilliant!', 'Nailed it!', 'Chef’s kiss!', 'Exactly right!', 'You’ve got this!'],
+    no: ['Nearly! Here’s the trick.', 'Good try. Remember this one.', 'No worries: now you know.'],
+    dev: ['A quick tip, then a question.', 'Here’s how to get the best from it.'],
+    miss: ['Not in your kitchen? No problem. Here’s what to do instead.'],
+    pick: ['First, tell me what’s in your kitchen.']
+  };
+  var SECT = { kit: '🧰 Your kitchen', sat: '🛒 Saturday prep', night: '🍽️ The week’s dinners' };
+  var TROPHIES = [
+    ['kitchen', '🧰', 'Know your kitchen', 'Finish the “Your kitchen” level.'],
+    ['tools', '🌀', 'Right tool', 'Get 10 “which tool” questions right.'],
+    ['boxes', '📦', 'Box boss', 'Get 10 box questions right.'],
+    ['clock', '⏱️', 'On the clock', 'Get 10 time and heat questions right.'],
+    ['cold', '🧊', 'Cool keeper', 'Get 5 fridge-or-freezer questions right.'],
+    ['perfect', '💯', 'Perfect level', 'Finish a level with every answer right, without peeking.'],
+    ['roll', '🔥', 'On a roll', 'Get 8 right in a row.'],
+    ['streak', '📅', 'Three days running', 'Play a level three days in a row.'],
+    ['week', '🏆', 'Week ready', 'Finish every level of a week.'],
+    ['mine', '✏️', 'Your way', 'Save your own version of a step.']
+  ];
+  function times(ch, n) { return new Array(Math.max(0, n) + 1).join(ch); }
+  function cardsOf(lv) { return lv.kit ? kitCards() : lv.steps; }
+  function curLv() { return G.at === 'q' ? G.quick : G.levels[G.at]; }
+  function quickRound() { // five random questions from the whole week
+    var pool = [];
+    G.levels.forEach(function (x) { if (!x.kit) x.steps.forEach(function (st) { delete st._q; if (makeQ(st, G.n, {})) pool.push(st); }); });
+    G.quick = { key: 'quick', icon: '⚡', label: 'Quick round', title: 'Quick round', quick: true, steps: shuffled(pool, Math.random).slice(0, 5) };
+  }
+  function playStreak(g) { var n = 0, d = T; if (!g.days[isoOf(d)]) d--; while (g.days[isoOf(d)]) { n++; d--; } return n; }
+  function rankName(r) { return r[1].split(' ').slice(1).join(' '); }
+  function checkTrophies(g) { // the trophies just won
+    var s = g.st, mine = Object.keys(state.edits).some(function (w) { return Object.keys(state.edits[w] || {}).length; });
+    var e = { kitchen: !!s.kit, tools: (s.tool || 0) >= 10, boxes: (s.box || 0) >= 10, clock: (s.time || 0) >= 10, cold: (s.store || 0) >= 5,
+      perfect: (s.perfect || 0) >= 1, roll: (s.combo || 0) >= 8, streak: playStreak(g) >= 3, week: (s.weeks || 0) >= 1, mine: mine };
+    return TROPHIES.filter(function (t) { if (e[t[0]] && !g.troph[t[0]]) { g.troph[t[0]] = isoOf(T); return true; } return false; });
+  }
+  // Little sounds, made on the spot (no files); 🔊 at the top turns them off
+  var GAC = null;
+  function blip(kind) {
+    if (!state.game.snd) return;
+    try {
+      GAC = GAC || new (window.AudioContext || window.webkitAudioContext)();
+      var notes = { ok: [660, 990], combo: [784, 1047, 1319], no: [262, 196], done: [523, 659, 784, 1047] }[kind] || [660];
+      notes.forEach(function (f, i) {
+        var o = GAC.createOscillator(), v = GAC.createGain(), t0 = GAC.currentTime + i * 0.085;
+        o.type = kind === 'no' ? 'triangle' : 'sine'; o.frequency.value = f;
+        v.gain.setValueAtTime(0.0001, t0); v.gain.exponentialRampToValueAtTime(0.16, t0 + 0.015); v.gain.exponentialRampToValueAtTime(0.0001, t0 + (kind === 'done' ? 0.3 : 0.16));
+        o.connect(v); v.connect(GAC.destination); o.start(t0); o.stop(t0 + 0.32);
+      });
+    } catch (e) { /* no sound on this browser */ }
+  }
+  function line(kind, key) { // one coach line per moment, so it doesn't change on every tap
+    if (G.sayKey !== key) { var l = SAY[kind]; G.sayKey = key; G.sayLine = l[Math.floor(Math.random() * l.length)]; }
+    return G.sayLine;
+  }
+  function award(q, right) {
+    var g = state.game, s = g.st;
+    if (right) {
+      G.combo++; G.best = Math.max(G.best, G.combo); s.combo = Math.max(s.combo || 0, G.combo);
+      G.last = G.peek ? 5 : 10 + Math.min(10, (G.combo - 1) * 2);
+      G.right++; G.gained += G.last; g.xp += G.last;
+      var k = { tool: 'tool', many: 'box', box: 'box', time: 'time', temp: 'time', store: 'store' }[q.k];
+      if (k) s[k] = (s[k] || 0) + 1;
+    } else { G.combo = 0; G.last = 0; G.clean = false; }
+    if (G.peek) G.clean = false;
+  }
+  function finishLevel(g, lv) {
+    var perfect = G.clean && G.asked > 0 && G.right === G.asked, sc = G.asked ? G.right / G.asked : 1, st = sc >= 0.9 ? 3 : sc >= 0.6 ? 2 : 1;
+    var bonus = 5 + (perfect ? 10 : 0), today = isoOf(T);
+    g.xp += bonus; G.gained += bonus;
+    if (!lv.quick) g.lv[lv.key] = Math.max(g.lv[lv.key] || 0, st);
+    if (lv.kit) g.st.kit = 1;
+    if (perfect) g.st.perfect = (g.st.perfect || 0) + 1;
+    g.days[today] = (g.days[today] || 0) + 1;
+    var ks = Object.keys(g.days).sort(); while (ks.length > 60) delete g.days[ks.shift()];
+    if (G.levels.every(function (x) { return g.lv[x.key]; }) && g.wd !== g.key) { g.wd = g.key; g.st.weeks = (g.st.weeks || 0) + 1; }
+    var r1 = rank(g.xp);
+    G.end = { stars: st, bonus: bonus, perfect: perfect, rankUp: r1 !== G.rank0 ? r1 : null, troph: G.won.concat(checkTrophies(g)) };
+    save(); blip('done');
+    if (st === 3 || G.end.rankUp) setTimeout(celebrate, 250);
+  }
   function renderGame() {
     var el = $('view-game'), D = gameData();
-    if (!D) { el.innerHTML = '<div class="panel">The weeks are paused, so there\'s nothing to practise. Come back when they start again.</div>'; return; }
-    var g = D.g, L = G.levels, r = rank(g.xp || 0), next = RANKS[RANKS.indexOf(r) + 1];
-    if (G.at < 0 || !L[G.at]) {
-      var done = L.filter(function (x) { return g.lv[x.key]; }).length, first = L.filter(function (x) { return !g.lv[x.key]; })[0];
-      var edits = Object.keys(state.edits['w' + D.wk.n] || {});
-      el.innerHTML = '<div class="hero gamehero"><div class="kicker">🎮 Kitchen quest</div><h2 style="margin:4px 0 6px;position:relative;z-index:1">Learn this week\'s cooking</h2>' +
-        '<div class="wkhead"><button class="navbtn" data-gm="wk" data-d="-7" aria-label="The week before">‹</button><div class="mid"><div class="num" style="font-size:24px">Week ' + D.wk.n + '</div>' +
-        '<div class="small">Prep day ' + fmt(D.wk.S, true) + (D.wk.S === curSat && cur.n ? ' · this week' : D.wk.S > curSat ? ' · coming up' : '') + '</div></div><button class="navbtn" data-gm="wk" data-d="7" aria-label="The week after">›</button></div>' +
-        '<p class="lead">Read each step, then answer from memory: your tools, your boxes, your timings.</p>' +
-        '<div class="stats"><span class="stat">' + r[1] + '</span><span class="stat">⭐ ' + (g.xp || 0) + ' XP' + (next ? ' · ' + (next[0] - (g.xp || 0)) + ' to the next rank' : '') + '</span></div>' +
-        '<div class="gbar"><span style="width:' + Math.round(done / L.length * 100) + '%"></span></div><div class="small" style="color:inherit;opacity:.9;position:relative;z-index:1">' + done + ' of ' + L.length + ' levels done</div>' +
-        (first ? '<div class="row" style="margin-top:12px;position:relative;z-index:1"><button class="btn gplay" data-gm="play" data-i="' + L.indexOf(first) + '">▶ ' + (done ? 'Carry on' : 'Start') + ': ' + esc(first.title) + '</button></div>' : '<p style="position:relative;z-index:1"><b>🎉 You\'ve done the whole week. You\'re ready!</b></p>') + '</div>' +
-        '<div class="panel"><h3 style="margin-top:0">Levels</h3><ul class="glv">' + L.map(function (x, i) {
-          var n2 = x.kit ? kitCards().length : x.steps.length;
-          return '<li data-gm="play" data-i="' + i + '"><span class="gi">' + x.icon + '</span><span class="gt2"><b>' + esc(x.title) + '</b><small>' + (x.kit ? x.sub : n2 + ' step' + (n2 === 1 ? '' : 's')) + '</small></span><span class="gs">' + (stars(x) || '›') + '</span></li>';
-        }).join('') + '</ul></div>' +
-        '<div class="panel"><h3 style="margin-top:0">✏️ Your versions of steps' + (isPlus() ? '' : ' <span class="lock">👑</span>') + '</h3>' +
-        (edits.length ? '<ul class="gl2">' + edits.map(function (id) {
-          return '<li><span>' + esc(state.edits['w' + D.wk.n][id]) + '</span><button class="linkbtn" data-gm="undo" data-id="' + id + '">Use the original</button></li>';
-        }).join('') + '</ul>' : '<p class="small" style="margin:0">Found a step you do differently? Tap <b>✏️ Fix this step</b> while you play. Your version shows in the day, cook mode and the voice.</p>') + '</div>';
-      return;
-    }
-    var lv = L[G.at], cards = lv.kit ? kitCards() : lv.steps, c = cards[G.i], h = '';
-    h += '<div class="gtop"><button class="linkbtn" data-gm="home">‹ Levels</button><span>Level ' + (G.at + 1) + ' of ' + L.length + '</span><span class="gxp">⭐ ' + (g.xp || 0) + '</span></div>' +
-      '<h2 class="glt">' + lv.icon + ' ' + esc(lv.title) + '</h2><div class="gdots">' + cards.map(function (x, i) { return '<span class="' + (i < G.i ? 'on' : i === G.i ? 'now' : '') + '"></span>'; }).join('') + '</div>';
-    if (!c) { // the end of a level
-      var sc = G.asked ? G.right / G.asked : 1, st = sc >= 0.9 ? 3 : sc >= 0.6 ? 2 : 1, nx = L[G.at + 1];
-      h += '<div class="panel gend"><div class="big">' + ['', '👍', '🌟', '🏆'][st] + '</div><h3>' + ['', 'Good start!', 'Nicely done!', 'Perfect!'][st] + '</h3>' +
-        '<p>' + (G.asked ? G.right + ' of ' + G.asked + ' right · ' : '') + '+' + G.gained + ' XP</p><div class="gs" style="font-size:26px">' + '⭐⭐⭐'.slice(0, st * 2) + '☆☆☆'.slice(0, 3 - st) + '</div>' +
-        '<div class="row" style="margin-top:14px">' + (nx ? '<button class="btn" data-gm="play" data-i="' + (G.at + 1) + '">Next: ' + esc(nx.title) + ' ›</button>' : '') + '<button class="btn secondary" data-gm="home">All levels</button></div></div>';
-      $('view-game').innerHTML = h; return;
-    }
+    if (!D) { el.innerHTML = '<div class="panel">The weeks are paused, so there’s nothing to practise. Come back when they start again.</div>'; return; }
+    var lv = curLv();
+    el.className = lv ? 'playing' : '';
+    el.innerHTML = !lv ? gameHome(D) : G.i >= cardsOf(lv).length ? gameEnd(D) : gamePlay(D);
+  }
+  function gameHome(D) {
+    var g = D.g, L = G.levels, r = rank(g.xp), ri = RANKS.indexOf(r), nx = RANKS[ri + 1];
+    var pct = nx ? Math.round((g.xp - r[0]) / (nx[0] - r[0]) * 100) : 100, done = 0, starsN = 0, nextI = -1;
+    L.forEach(function (x, i) { if (g.lv[x.key]) { done++; starsN += g.lv[x.key]; } else if (nextI < 0) nextI = i; });
+    var streak = playStreak(g), today = g.days[isoOf(T)] || 0, tro = Object.keys(g.troph).length;
+    var h = '<div class="gq-hero">' + (GAME_ART.banner ? '<img class="gq-banner" src="' + GAME_ART.banner + '" alt="">' : '') +
+      '<div class="gq-top"><div class="gq-coach">' + art(POSE.hello[0], '🧑‍🍳', 'gq-chef') + '</div>' +
+      '<div class="gq-who"><div class="kicker">🎮 Kitchen quest</div>' +
+      '<div class="gq-rank">' + art('rank-' + (ri + 1), r[1].split(' ')[0], 'gq-rb') + '<b>' + rankName(r) + '</b></div>' +
+      '<div class="gq-xp"><span style="width:' + pct + '%"></span></div>' +
+      '<div class="gq-xpt">' + g.xp + ' XP' + (nx ? ' · ' + (nx[0] - g.xp) + ' to ' + rankName(nx) : ' · top rank!') + '</div></div>' +
+      '<button class="gq-snd" data-gm="snd" aria-label="' + (g.snd ? 'Turn sound off' : 'Turn sound on') + '">' + (g.snd ? '🔊' : '🔇') + '</button></div>' +
+      '<div class="gq-chips"><span class="' + (streak ? 'hot' : '') + '">🔥 ' + streak + ' day' + (streak === 1 ? '' : 's') + '</span><span>⭐ ' + starsN + '</span><span>🏆 ' + tro + '/' + TROPHIES.length + '</span>' +
+      '<span class="' + (today ? 'ok' : '') + '">🎯 ' + (today ? 'Today ✓' : 'Today 0/1') + '</span></div></div>';
+    h += '<div class="gq-week"><button data-gm="wk" data-d="-7" aria-label="The week before">‹</button><div><b>Week ' + D.wk.n + '</b><small>Prep day ' + fmt(D.wk.S, true) +
+      (D.wk.S === curSat && cur.n ? ' · this week' : D.wk.S > curSat ? ' · coming up' : '') + '</small></div><button data-gm="wk" data-d="7" aria-label="The week after">›</button></div>';
+    if (nextI >= 0) h += '<button class="btn gq-go" data-gm="play" data-i="' + nextI + '"><span>▶</span> ' + (done ? 'Carry on' : 'Start') + ': ' + esc(L[nextI].label) + '</button>';
+    else h += '<div class="gq-alldone">' + art(POSE.yes[0], '🏆', 'gq-mini') + '<b>You’ve played the whole week. You’re ready to cook it!</b></div>';
+    h += '<button class="gq-quick" data-gm="quick"><span class="emo">⚡</span><span><b>Quick round</b><small>5 random questions from the week · about a minute</small></span><span class="gq-qa">›</span></button>';
+    if (!today && streak) h += '<p class="gq-nudge">Play a level or a quick round today to keep your 🔥 ' + streak + '-day streak.</p>';
+    // the map: one stop per level, along a winding path
+    var rows = [], pts = [], y = 6, X = [50, 76, 50, 24], k = 0, sec = '';
+    L.forEach(function (lv, i) {
+      if (lv.sec !== sec) { rows.push('<div class="gm-sec" style="top:' + y + 'px"><span>' + SECT[lv.sec] + '</span></div>'); y += 80; sec = lv.sec; }
+      var x = X[k++ % 4], s = g.lv[lv.key] || 0, st = s ? 'done' : i === nextI ? 'now' : 'todo', n = cardsOf(lv).length;
+      rows.push('<div class="gm-node ' + st + (lv.txt ? ' txt' : '') + '" style="top:' + y + 'px;left:' + x + '%">' + (st === 'now' ? '<span class="gm-go">START</span>' : '') +
+        '<button data-gm="play" data-i="' + i + '" aria-label="' + esc(lv.title) + '"><span>' + lv.icon + '</span></button>' +
+        '<div class="gm-l">' + esc(lv.label) + '<small>' + (s ? '<i class="on">' + times('★', s) + '</i>' + times('★', 3 - s) : n + ' step' + (n === 1 ? '' : 's')) + '</small></div></div>');
+      pts.push([x, y + 36]); y += 132;
+    });
+    var path = pts.map(function (p, i) { if (!i) return 'M' + p[0] + ' ' + p[1]; var q = pts[i - 1], m = (q[1] + p[1]) / 2; return 'C' + q[0] + ' ' + m + ' ' + p[0] + ' ' + m + ' ' + p[0] + ' ' + p[1]; }).join(' ');
+    h += '<div class="gm" style="height:' + y + 'px"><svg class="gm-path" viewBox="0 0 100 ' + y + '" preserveAspectRatio="none" aria-hidden="true"><path d="' + path + '"/></svg>' + rows.join('') + '</div>';
+    h += '<div class="panel"><h3 style="margin-top:0">🏆 Trophies <small class="gq-n">' + tro + ' of ' + TROPHIES.length + '</small></h3><div class="gq-tro">' + TROPHIES.map(function (t) {
+      return '<button class="gq-t' + (g.troph[t[0]] ? ' got' : '') + '" data-gm="tro" data-t="' + t[0] + '">' + art('trophy-' + t[0], t[1], 'gq-ti') + '<span>' + t[2] + '</span></button>';
+    }).join('') + '</div></div>';
+    var edits = Object.keys(state.edits['w' + D.wk.n] || {});
+    h += '<div class="panel"><h3 style="margin-top:0">✏️ Your versions of steps' + (isPlus() ? '' : ' <span class="lock">👑</span>') + '</h3>' +
+      (edits.length ? '<ul class="gl2">' + edits.map(function (id) {
+        return '<li><span>' + esc(state.edits['w' + D.wk.n][id]) + '</span><button class="linkbtn" data-gm="undo" data-id="' + id + '">Use the original</button></li>';
+      }).join('') + '</ul>' : '<p class="small" style="margin:0">Found a step you do differently? Tap <b>✏️ Fix this step</b> while you play. Your version shows in the day, cook mode and the voice.</p>') + '</div>';
+    return h;
+  }
+  function optsHTML(q, answered) {
+    var right = G.pick === q.ok;
+    return '<div class="gp-q">' + esc(q.q) + '</div><div class="gp-opts">' + q.a.map(function (a, i) {
+      var cls = answered ? (i === q.ok ? 'ok' : i === G.pick ? 'no' : 'dim') : '';
+      return '<button class="' + cls + '" data-gm="ans" data-a="' + i + '"' + (answered ? ' disabled' : '') + '><i>' + 'ABC'.charAt(i) + '</i><span>' + esc(a) + '</span>' +
+        (answered && i === q.ok ? '<em>✓</em>' : answered && i === G.pick ? '<em>✗</em>' : '') + '</button>';
+    }).join('') + '</div>' +
+      (answered ? '<div class="gp-why ' + (right ? 'good' : 'bad') + '">' + (right ? '<b>+' + G.last + ' XP' + (G.combo >= 2 ? ' · 🔥 combo ×' + G.combo : '') + '</b>' : '<b>The answer: ' + esc(q.a[q.ok]) + '</b>') +
+        (q.why ? '<div>💡 ' + esc(q.why) + '</div>' : '') + '</div>' : '');
+  }
+  function gamePlay(D) {
+    var g = D.g, lv = curLv(), cards = cardsOf(lv), c = cards[G.i], q = c.pick || c.miss ? null : gq(c);
+    var phase = c.pick || c.miss ? 'info' : c.dev ? (G.pick >= 0 ? 'answered' : 'quiz') : G.phase, right = q && G.pick === q.ok;
+    var mood = phase === 'answered' ? (right ? 'yes' : 'oops') : phase === 'quiz' && !c.dev ? 'think' : 'hello';
+    var say = phase === 'answered' ? line(right ? 'yes' : 'no', 'a' + G.at + ':' + G.i) : c.pick ? SAY.pick[0] : c.miss ? SAY.miss[0] : c.dev ? line('dev', 'd' + G.at + ':' + G.i) : line(phase, phase + G.at + ':' + G.i);
+    var h = '<div class="gp-top"><button class="gp-x" data-gm="home" aria-label="Back to the map">✕</button><div class="gp-bar"><span style="width:' + Math.round((G.i + (phase === 'answered' ? 1 : 0)) / cards.length * 100) + '%"></span></div>' +
+      '<span class="gp-xp" id="gpXp">⭐ ' + g.xp + '</span></div>' +
+      '<div class="gp-meta"><span>' + lv.icon + ' ' + esc(lv.label) + '</span><span class="gp-c">' + (G.combo >= 2 ? '<b class="gp-combo">🔥 ×' + G.combo + '</b>' : '') + (G.i + 1) + ' of ' + cards.length + '</span></div>' +
+      '<div class="gp-coach ' + mood + '"><div class="gp-face">' + art(POSE[mood][0], '🧑‍🍳', 'gp-chef') + '<span class="gp-mood">' + POSE[mood][1] + '</span></div><div class="gp-say">' + esc(say) + '</div></div>' +
+      '<div class="gp-card ' + (phase === 'answered' ? (right ? 'good' : 'bad') : '') + '">';
     if (c.pick) {
-      h += '<div class="panel gcard"><div class="kicker">Step ' + (G.i + 1) + ' of ' + cards.length + '</div><h3>Which of these do you have?</h3><p class="small">The game, and the tips in your days, use only what\'s in your kitchen.</p>' +
-        '<div class="gkit">' + KIT.map(function (k) { return '<button class="' + (G.kit && G.kit[k[0]] ? 'on' : '') + '" data-gm="kit" data-k="' + k[0] + '">' + k[1] + ' ' + k[2] + '</button>'; }).join('') + '</div>' +
-        '<div class="row" style="margin-top:12px"><button class="btn" data-gm="kitsave">Save my kitchen ›</button></div></div>';
-    } else if (c.miss) {
-      h += '<div class="panel gcard"><div class="kicker">Step ' + (G.i + 1) + ' of ' + cards.length + ' · not in your kitchen</div><h3>' + c.miss[1] + ' ' + c.miss[2] + '</h3><p>' + esc(kitTip(c.miss)) + '</p>' +
-        '<div class="row"><button class="btn" data-gm="next">Got it ›</button></div></div>';
-    } else if (c.dev) {
-      var dq = gq(c);
-      h += '<div class="panel gcard"><div class="kicker">Step ' + (G.i + 1) + ' of ' + cards.length + ' · your ' + c.dev[2].toLowerCase() + '</div><h3>' + c.dev[1] + ' ' + c.dev[2] + '</h3>' +
-        '<p>' + esc(c.dev[3]) + '</p>' + quizHTML(dq) + '</div>';
+      h += '<h3 class="gp-h">Which of these do you have?</h3><p class="small" style="margin-top:0">The game, and the tips in your days, use only what’s in your kitchen.</p>' +
+        '<div class="gkit">' + KIT.map(function (k) { return '<button class="' + (G.kit && G.kit[k[0]] ? 'on' : '') + '" data-gm="kit" data-k="' + k[0] + '">' + k[1] + ' ' + k[2] + '</button>'; }).join('') + '</div>';
+    } else if (c.miss || c.dev) {
+      var x = c.dev || c.miss, tid = c.dev ? x[0] : x[0];
+      h += '<div class="gp-tool">' + art('tool-' + tid, x[1], 'gp-ti' + (c.miss ? ' off' : '')) + '<div><small>' + (c.miss ? 'Not in your kitchen' : 'Your kitchen') + '</small><b>' + x[2] + '</b></div></div>' +
+        '<p class="gp-tip">' + esc(c.miss ? kitTip(c.miss) : x[3]) + '</p>' + (c.dev ? optsHTML(q, phase === 'answered') : '');
     } else {
-      var q = gq(c), show = G.phase !== 'quiz';
-      h += '<div class="panel gcard"><div class="kicker">Step ' + (G.i + 1) + ' of ' + cards.length + (c.mine ? ' · ✏️ your version' : '') + '</div>' +
-        (show ? '<div class="gstep' + (G.phase === 'answered' ? ' seen' : '') + '">' + c.html + '</div>' : '<div class="ghide">🙈 The step is hidden. What did it say?</div>') +
-        (G.phase === 'read' ? '<div class="row" style="margin-top:12px">' + (q ? '<button class="btn" data-gm="quiz">Quiz me ›</button>' : '<button class="btn" data-gm="next">Got it ›</button>') + '</div>' : quizHTML(q)) +
-        '<div class="gfix"><button class="linkbtn" data-gm="fix">✏️ Fix this step' + (isPlus() ? '' : ' 👑') + '</button></div></div>';
+      var show = phase !== 'quiz' || G.peek;
+      h += (c.mine ? '<div class="gp-mine">✏️ Your version</div>' : '') +
+        (show ? '<div class="gp-step' + (phase === 'answered' ? ' small' : '') + '">' + c.html + '</div>' : '<div class="gp-hidden"><span>🙈</span>The step is hidden. What did it say?</div>') +
+        (phase !== 'read' && q ? optsHTML(q, phase === 'answered') : '');
     }
-    $('view-game').innerHTML = h;
+    h += '</div>';
+    var act = '';
+    if (c.pick) act = '<button class="btn" data-gm="kitsave">Save my kitchen ›</button>';
+    else if (c.miss) act = '<button class="btn" data-gm="next">Got it ›</button>';
+    else if (phase === 'read') act = q ? '<button class="btn" data-gm="quiz">I’m ready ›</button>' : '<button class="btn" data-gm="next">Got it ›</button>';
+    else if (phase === 'quiz') act = c.dev ? '<div class="gp-hint">Tap an answer</div>' : '<button class="btn secondary" data-gm="peek"' + (G.peek ? ' disabled' : '') + '>👀 ' + (G.peek ? 'Peeking: a right answer is now 5 XP' : 'Peek at the step') + '</button>';
+    else act = '<button class="btn' + (right ? ' gp-good' : '') + '" data-gm="next">' + (G.i + 1 < cards.length ? 'Continue ›' : 'Finish the level ›') + '</button>';
+    if (!c.pick && !c.miss && !c.dev) act += '<button class="linkbtn gp-fix" data-gm="fix">✏️ Fix this step' + (isPlus() ? '' : ' 👑') + '</button>';
+    return h + '<div class="gp-act">' + act + '</div>';
+  }
+  function gameEnd(D) {
+    var E = G.end || { stars: 1, troph: [] }, lv = curLv(), nx = lv.quick ? null : G.levels[G.at + 1];
+    var h = '<div class="ge"><div class="ge-face">' + art(POSE.yes[0], '🧑‍🍳', 'ge-chef') + '<span class="gp-mood">🎉</span></div>' +
+      '<h2>' + (E.perfect ? 'Perfect!' : ['', 'Level done!', 'Great job!', 'Brilliant!'][E.stars]) + '</h2><div class="ge-lv">' + lv.icon + ' ' + esc(lv.label) + '</div>' +
+      '<div class="ge-stars">' + [1, 2, 3].map(function (i) { return '<span class="' + (i <= E.stars ? 'on' : '') + '" style="animation-delay:' + (0.15 + i * 0.22) + 's">★</span>'; }).join('') + '</div>' +
+      '<div class="ge-stats"><div><b>' + (G.asked ? G.right + '/' + G.asked : '✓') + '</b><small>right</small></div><div><b>+' + G.gained + '</b><small>XP</small></div><div><b>×' + G.best + '</b><small>best combo</small></div></div>' +
+      (E.perfect ? '<div class="ge-note">💯 No mistakes and no peeking: +10 bonus XP</div>' : '') +
+      (E.rankUp ? '<div class="ge-win">' + art('rank-' + (RANKS.indexOf(E.rankUp) + 1), E.rankUp[1].split(' ')[0], 'ge-wi') + '<div><small>New rank!</small><b>' + rankName(E.rankUp) + '</b></div></div>' : '') +
+      E.troph.map(function (t) { return '<div class="ge-win">' + art('trophy-' + t[0], t[1], 'ge-wi') + '<div><small>New trophy</small><b>' + t[2] + '</b></div></div>'; }).join('') + '</div>';
+    var act = lv.quick ? '<button class="btn" data-gm="quick">⚡ Another quick round</button><div class="ge-more"><button class="linkbtn" data-gm="home">🗺️ Map</button></div>'
+      : (nx ? '<button class="btn" data-gm="play" data-i="' + (G.at + 1) + '">Next: ' + esc(nx.label) + ' ›</button>' : '<button class="btn" data-gm="home">Back to the map</button>') +
+      '<div class="ge-more"><button class="linkbtn" data-gm="play" data-i="' + G.at + '">↺ Play again</button>' + (nx ? '<button class="linkbtn" data-gm="home">🗺️ Map</button>' : '') + '</div>';
+    return h + '<div class="gp-act">' + act + '</div>';
+  }
+  function floatXP(n) {
+    var x = $('gpXp'); if (!x || !n) return;
+    var f = document.createElement('span'); f.className = 'gp-float'; f.textContent = '+' + n; x.appendChild(f);
+    setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 1000);
   }
   function gq(c) { // the card's question, made once
-    if (!c._q) c._q = c.dev ? { k: 'dev', q: c.dev[4], a: c.dev[5].slice(), ok: 0, why: '' } : makeQ(c, G.n, G.tools) || false;
-    if (c.dev && !c._s) { var o = shuffled([0, 1, 2], seeded(c.dev[0])); c._q.a = o.map(function (i) { return c.dev[5][i]; }); c._q.ok = o.indexOf(0); c._s = 1; }
+    if (c.dev) {
+      var o = shuffled([0, 1, 2], seeded(c.dev[0]));
+      return { k: 'dev', q: c.dev[4], a: o.map(function (i) { return c.dev[5][i]; }), ok: o.indexOf(0), why: '' };
+    }
+    if (c._q === undefined) c._q = makeQ(c, G.n, G.tools) || false;
     return c._q;
-  }
-  function quizHTML(q) {
-    if (!q) return '';
-    var ans = G.phase === 'answered' || (q.k === 'dev' && G.pick >= 0);
-    return '<div class="gq"><b>' + esc(q.q) + '</b><div class="gopts">' + q.a.map(function (a, i) {
-      return '<button class="' + (ans ? (i === q.ok ? 'ok' : i === G.pick ? 'no' : 'dim') : '') + '" data-gm="ans" data-a="' + i + '"' + (ans ? ' disabled' : '') + '>' + esc(a) + '</button>';
-    }).join('') + '</div>' +
-      (ans ? '<div class="gwhy ' + (G.pick === q.ok ? 'good' : 'bad') + '"><b>' + (G.pick === q.ok ? '✓ Right! +10 XP' : '✗ Not quite: ' + esc(q.a[q.ok])) + '</b>' + (q.why ? '<div>' + (q.k === 'tool' ? '💡 ' : '') + esc(q.why) + '</div>' : '') + '</div>' +
-        '<div class="row" style="margin-top:12px"><button class="btn" data-gm="next">Next ›</button></div>' : '') + '</div>';
   }
   $('view-game').addEventListener('click', function (e) {
     var b = e.target.closest('[data-gm]'); if (!b) return;
     var a = b.getAttribute('data-gm'), D = gameData(); if (!D) return;
-    var L = G.levels, lv = L[G.at], cards = lv ? (lv.kit ? kitCards() : lv.steps) : [], c = cards[G.i];
+    var g = D.g, lv = curLv(), cards = lv ? cardsOf(lv) : [], c = cards[G.i];
+    if (a === 'snd') { g.snd = !g.snd; save(); renderGame(); blip('ok'); return; }
     if (a === 'home') { G.at = -1; renderGame(); window.scrollTo(0, 0); return; }
-    if (a === 'wk') { var nx2 = shopWeekAt(D.wk.S + +b.getAttribute('data-d'), +b.getAttribute('data-d')); if (nx2) { G.s = nx2.S; G.at = -1; renderGame(); } return; }
-    if (a === 'play') { G.at = +b.getAttribute('data-i'); G.i = 0; G.phase = 'read'; G.pick = -1; G.right = 0; G.asked = 0; G.gained = 0; G.tools = {}; G.kit = JSON.parse(JSON.stringify(state.prefs.kit || {})); renderGame(); window.scrollTo(0, 0); return; }
+    if (a === 'wk') { var w2 = shopWeekAt(D.wk.S + +b.getAttribute('data-d'), +b.getAttribute('data-d')); if (w2) { G.s = w2.S; G.at = -1; renderGame(); } return; }
+    if (a === 'tro') { var t = TROPHIES.filter(function (x) { return x[0] === b.getAttribute('data-t'); })[0]; toast(t[1] + ' ' + t[2] + (g.troph[t[0]] ? ': won ✓' : ': ' + t[3]), 4000); return; }
     if (a === 'undo') { delete state.edits['w' + D.wk.n][b.getAttribute('data-id')]; save(); renderToday(); renderGame(); toast('Back to the original'); return; }
+    if (a === 'play' || a === 'quick') {
+      if (a === 'quick') { quickRound(); G.at = 'q'; } else G.at = +b.getAttribute('data-i');
+      G.i = 0; G.phase = 'read'; G.pick = -1; G.right = 0; G.asked = 0; G.gained = 0; G.tools = {};
+      G.combo = 0; G.best = 0; G.peek = false; G.clean = true; G.end = null; G.won = []; G.rank0 = rank(g.xp); G.kit = JSON.parse(JSON.stringify(state.prefs.kit || {}));
+      if (a === 'play' && G.levels[G.at]) cardsOf(G.levels[G.at]).forEach(function (x) { delete x._q; });
+      renderGame(); window.scrollTo(0, 0); return;
+    }
     if (a === 'kit') { var k = b.getAttribute('data-k'); G.kit[k] = !G.kit[k]; b.classList.toggle('on', G.kit[k]); return; }
     if (a === 'kitsave') {
       state.prefs.kit = {}; KIT.forEach(function (x) { state.prefs.kit[x[0]] = !!G.kit[x[0]]; }); save(); renderToday();
       G.key = ''; gameData(); G.i = 0; renderGame(); toast('Saved your kitchen ✓'); return;
     }
-    if (a === 'quiz') { G.phase = 'quiz'; renderGame(); return; }
+    if (a === 'quiz') { G.phase = 'quiz'; renderGame(); window.scrollTo(0, 0); return; }
+    if (a === 'peek') { G.peek = true; renderGame(); return; }
     if (a === 'ans' && c) {
-      var q = gq(c), i = +b.getAttribute('data-a');
-      G.pick = i; G.phase = 'answered'; G.asked++;
+      var q = gq(c), right = +b.getAttribute('data-a') === q.ok;
+      G.pick = +b.getAttribute('data-a'); G.phase = 'answered'; G.asked++;
       if (q.k === 'tool') G.tools[q.tool] = 1;
-      if (i === q.ok) { G.right++; G.gained += 10; D.g.xp = (D.g.xp || 0) + 10; if (navigator.vibrate) navigator.vibrate(15); } else if (navigator.vibrate) navigator.vibrate([30, 40, 30]);
-      save(); renderGame(); return;
+      award(q, right);
+      var won = checkTrophies(g); G.won = G.won.concat(won);
+      save(); blip(right ? (G.combo >= 3 ? 'combo' : 'ok') : 'no');
+      if (navigator.vibrate) navigator.vibrate(right ? 15 : [30, 40, 30]);
+      renderGame(); floatXP(right ? G.last : 0);
+      won.forEach(function (t) { toast('🏆 New trophy: ' + t[2], 3000); });
+      var why = document.querySelector('#view-game .gp-why'); if (why && why.getBoundingClientRect().bottom > innerHeight - 140) why.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      return;
     }
     if (a === 'next') {
-      G.i++; G.phase = 'read'; G.pick = -1;
-      if (G.i >= cards.length) {
-        var sc = G.asked ? G.right / G.asked : 1, st = sc >= 0.9 ? 3 : sc >= 0.6 ? 2 : 1;
-        D.g.lv[lv.key] = Math.max(D.g.lv[lv.key] || 0, st); D.g.xp = (D.g.xp || 0) + 5; G.gained += 5; save();
-        if (st === 3) celebrate();
-      }
+      G.i++; G.phase = 'read'; G.pick = -1; G.peek = false;
+      if (G.i >= cards.length) finishLevel(g, lv);
       renderGame(); window.scrollTo(0, 0); return;
     }
     if (a === 'fix' && c && c.id) {
       openEdit(D.wk.n, c.id, function () {
-        var keep = { at: G.at, i: G.i }; G.key = ''; gameData(); G.at = keep.at; G.i = keep.i; G.phase = 'read'; G.pick = -1; renderGame();
+        var keep = { at: G.at, i: G.i }; G.key = ''; gameData(); if (keep.at === 'q') G.quick.steps.forEach(function (x) { delete x._q; }); G.at = keep.at; G.i = keep.i; G.phase = 'read'; G.pick = -1; G.won = G.won.concat(checkTrophies(state.game)); save(); renderGame();
       });
     }
   });
