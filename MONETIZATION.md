@@ -10,10 +10,14 @@ The meal plan stays **free for everyone**. That keeps people sharing the app on 
 | 🎙️ Hands-free voice: steps read out loud; say “next”, “repeat”, “timer 10 minutes”, “what’s for dinner”, “add milk to the list” | The feature people show their friends. Set `VOICE_FREE: true` to give it to everyone |
 | ✨ AI helper: ask anything while cooking (“Kitchen, can I use thighs instead?”), in English, Hindi or Urdu | The strongest reason to pay. Each question costs you about 1.3 cents (Opus) or 0.03 cents (Haiku), so it stays Plus-only. Setup and costs: `AI_SETUP.md` |
 | 🛒 Grocery list: tick items off, share on WhatsApp | Used every week, so people keep paying. Set `GROCERIES_FREE: true` to give it to everyone |
+| 🗓️ The week's shopping in one tap: pick what you need from everything Saturday's prep, the dinners, breakfasts and juices need, or add it all | Saves writing the list every week. Anyone can see the list; adding it is part of the grocery list |
+| ✏️ Your version of any step: change a step's words to how you cook it, and it shows in the day, cook mode and the voice | Their own cooking, so they don't want to leave |
 | 🏷️ Print box labels for the week (part of printing) | Saves writing 20+ labels every Saturday |
 | ❤️ Favourites and 📝 notes | Their own data, so they don't want to leave |
 | 🎨 Five extra colour themes | Fun and personal |
 | 🖨 Print the week | For the fridge |
+
+**The 🎮 Game tab** is free: it teaches the week's cooking step by step (which tool, which box, how long), with stars and ranks. People who practise a week are more likely to cook it, and to keep paying.
 
 **My menu** (the questions, the suggested menu and changing meals) is free. It is the reason people come back every week, and that is what sells Plus.
 If you'd rather make *changing meals* a Plus feature, set `PICK_MEALS: true` in the `KITCHEN PLUS` settings. The questions and the suggested menu stay free.
