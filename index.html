@@ -685,24 +685,6 @@ details.shopc summary .more{color:var(--muted);font-size:13px;white-space:nowrap
 .gp-tool small{display:block;color:var(--muted);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
 .gp-tool b{font-size:19px}
 .gp-tip{font-size:15.5px;line-height:1.55}
-.gp-q{font-size:18px;font-weight:900;margin:16px 0 10px}
-.gp-opts{display:flex;flex-direction:column;gap:9px}
-.gp-opts button{display:flex;align-items:center;gap:11px;border:2px solid var(--line);background:var(--card);color:var(--text);border-radius:16px;padding:12px 13px;font:inherit;font-weight:800;font-size:16px;text-align:left;cursor:pointer;touch-action:manipulation;
-  box-shadow:0 4px 0 var(--line);transition:transform .08s}
-.gp-opts button:active:not([disabled]){transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
-.gp-opts button i{flex:none;width:28px;height:28px;border-radius:9px;background:var(--card2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:900;color:var(--muted)}
-.gp-opts button span{flex:1;min-width:0}
-.gp-opts button em{font-style:normal;font-weight:900;font-size:18px}
-.gp-opts button.ok{border-color:var(--herb);background:var(--herb-soft);color:var(--herb-text);box-shadow:0 4px 0 var(--herb);animation:gPop .45s}
-.gp-opts button.ok i{background:var(--herb);border-color:var(--herb);color:#fff}
-.gp-opts button.no{border-color:var(--red);color:var(--red);box-shadow:0 4px 0 var(--red);animation:gShake .45s}
-.gp-opts button.no i{background:var(--red);border-color:var(--red);color:#fff}
-.gp-opts button.dim{opacity:.45}
-.gp-why{margin-top:12px;border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.5;animation:gIn .3s}
-.gp-why.good{background:var(--herb-soft);color:var(--herb-text)}
-.gp-why.bad{background:var(--card2);border:1px solid var(--line)}
-.gp-why b{font-size:16px}
-.gp-why div{margin-top:4px;font-weight:600;color:var(--text)}
 .gp-act{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 74px);z-index:6;display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:14px -6px 0;padding:10px 6px 6px;
   background:linear-gradient(transparent,var(--bg) 26%)}
 .gp-act .btn{width:100%;font-size:17px;padding:16px;border-radius:18px;box-shadow:0 6px 0 var(--brand-dk,#c2410c)}
@@ -710,8 +692,8 @@ details.shopc summary .more{color:var(--muted);font-size:13px;white-space:nowrap
 .gp-act .btn.secondary{box-shadow:0 4px 0 var(--line2)}
 .gp-act .btn.gp-good{background:linear-gradient(135deg,#5DDB9A,var(--herb));color:#fff;box-shadow:0 6px 0 #1E8A55}
 .gp-act .btn[disabled]{opacity:.7}
-.gp-hint{text-align:center;color:var(--muted);font-weight:800;padding:8px}
 .gp-fix{align-self:center;font-size:14px}
+.gp-act.quiet{position:static;background:none;margin-top:6px}
 .gkit{display:flex;flex-wrap:wrap;gap:8px}
 .gkit button{border:2px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:9px 13px;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
 .gkit button.on{border-color:var(--herb);background:var(--herb-soft);color:var(--herb-text)}
@@ -745,19 +727,183 @@ details.shopc summary .more{color:var(--muted);font-size:13px;white-space:nowrap
 .gm-h{font-weight:900;color:var(--brand-text);letter-spacing:0;white-space:nowrap}
 .gq-how .gl2 li{font-size:14px;line-height:1.45}
 .gp-tag{font-size:11.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-.gp-ctx{font-size:17px;line-height:1.6;font-weight:700;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
-.gp-gap{display:inline-block;min-width:2.4em;text-align:center;border-bottom:3px dashed var(--brand);color:var(--brand-text);font-weight:900;padding:0 4px;margin:0 2px;line-height:1.3}
-.gp-gap.ok{border-bottom-style:solid;border-bottom-color:var(--herb);background:var(--herb-soft);color:var(--herb-text);border-radius:6px 6px 0 0}
-.gp-step.small{margin-top:12px}
-.gp-ord{list-style:none;counter-reset:o;margin:6px 0 10px;padding:0;display:flex;flex-direction:column;gap:7px}
-.gp-ord li{counter-increment:o;display:flex;gap:10px;align-items:center;background:var(--herb-soft);color:var(--herb-text);border-radius:14px;padding:10px 12px;font-weight:800;font-size:15px;line-height:1.35;animation:gIn .25s}
-.gp-ord li::before{content:counter(o);flex:none;width:26px;height:26px;border-radius:50%;background:var(--herb);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900}
-.gp-left button{font-size:15px;line-height:1.35}
-.gp-left button.hint{border-color:var(--herb);animation:gPop .9s infinite}
 .ge-heart{margin-top:12px;background:var(--brand-soft);border-radius:16px;padding:11px 14px;text-align:left}
 .ge-heart b{display:block;font-size:16px;color:var(--brand-text)}
 .ge-heart small{display:block;margin-top:2px;font-weight:700;color:var(--text);font-size:13.5px;line-height:1.4}
 @media screen and (min-width:1000px){.gp-act{bottom:12px}}
+/* the kitchen: each real step, done at the counter */
+:root{--wood:#F1D6B8;--wood2:#E3BF97}
+@media (prefers-color-scheme:dark){:root:not([data-mode="light"]){--wood:#4A3427;--wood2:#3A281D}}
+:root[data-mode="dark"]{--wood:#4A3427;--wood2:#3A281D}
+@keyframes smHint{0%,100%{box-shadow:0 0 0 0 rgba(31,164,102,.55),0 4px 0 var(--herb)}50%{box-shadow:0 0 0 8px rgba(31,164,102,0),0 4px 0 var(--herb)}}
+@keyframes smDrop{0%{opacity:0;transform:translateY(-28px) scale(.5)}100%{opacity:1;transform:none}}
+@keyframes smBump{50%{transform:scale(.9) rotate(-5deg)}}
+@keyframes smHeat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes smGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,159,67,.0),0 6px 0 var(--line2)}50%{box-shadow:0 0 0 10px rgba(255,159,67,.25),0 6px 0 var(--line2)}}
+.sm{display:flex;flex-direction:column;gap:10px}
+.sm-l,.sm-r{display:flex;flex-direction:column;gap:10px;min-width:0}
+/* the step: on the ticket while you learn it, hidden once you know it */
+.sm-ticket{position:sticky;top:calc(env(safe-area-inset-top) + 6px);z-index:5;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:11px 14px;box-shadow:var(--shadow)}
+.sm-ticket .gp-tag{margin-bottom:4px}
+.sm-tx{font-size:16px;line-height:1.55;font-weight:700;max-height:27vh;overflow:auto;overscroll-behavior:contain}
+.sm-ticket.done{border-color:var(--herb)}
+.sm-ticket.hid{display:flex;align-items:center;gap:12px;background:linear-gradient(140deg,#FFF3C4,var(--card) 70%);border-color:#F5C842}
+.sm-hid{flex:1;min-width:0}
+.sm-hid b{display:block;font-size:16px}
+.sm-hid small{display:block;color:var(--muted);font-weight:700;font-size:13px;line-height:1.35}
+.sm-peek{flex:none;border:2px solid var(--line);border-radius:14px;padding:9px 13px;font:inherit;font-weight:900;font-size:14px;background:var(--card);color:var(--text);box-shadow:0 3px 0 var(--line2);cursor:pointer;touch-action:manipulation}
+/* the counter: the station you're at, and what's in it */
+.sm-stage{position:relative;display:flex;gap:12px;align-items:center;border-radius:22px;padding:12px;min-height:112px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);
+  background:linear-gradient(180deg,var(--card2) 0,var(--card2) 70%,var(--wood) 70%,var(--wood2) 100%)}
+.sm-stn{flex:none;width:104px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;z-index:1}
+.sm-sw{position:relative;width:70px;height:70px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 0 var(--line2),0 12px 20px -12px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+.sm-se{font-size:42px;width:62px;height:62px}
+.sm-sw img.art{width:62px;height:62px}
+.sm-sw.bump{animation:smBump .2s}
+.sm-stage.on .sm-sw{animation:smHeat .9s ease-in-out infinite}
+.sm-stn>b{font-size:12.5px;font-weight:900;line-height:1.2}
+.sm-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:3px}
+.sm-chips span{font-size:10.5px;font-weight:900;background:var(--brand-soft);color:var(--brand-text);border-radius:999px;padding:2px 7px;white-space:nowrap}
+.sm-pot{position:relative;z-index:1;flex:1;min-width:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:5px;min-height:80px;padding:10px;border-radius:20px;background:var(--card);border:2px dashed var(--line2);transition:filter .25s}
+.sm-pot span{font-size:27px;line-height:1}
+.sm-pot span.new{animation:smDrop .38s cubic-bezier(.3,1.4,.5,1)}
+.sm-pot em{font-style:normal;color:var(--muted);font-weight:800;font-size:13px;text-align:center}
+.sm-steam{position:absolute;top:-16px;left:50%;width:40px;margin-left:-20px;height:20px;pointer-events:none}
+.sm-steam i{position:absolute;bottom:0;width:6px;height:15px;border-radius:6px;background:var(--brand2);opacity:0;animation:pSteam 1.5s ease-in-out infinite}
+.sm-steam i:nth-child(1){left:5px}
+.sm-steam i:nth-child(2){left:17px;animation-delay:.5s}
+.sm-steam i:nth-child(3){left:29px;animation-delay:1s}
+/* the pot talks */
+.sm-coach{display:flex;gap:10px;align-items:center}
+.sm-coach .gp-face{width:52px;height:52px;border-radius:17px}
+.sm-coach .gp-face .pot{width:44px;height:44px}
+.sm-coach .gp-face img.art{width:48px;height:48px}
+.sm-coach .gp-mood{width:24px;height:24px;font-size:16px}
+.sm-coach .gp-say{font-size:14.5px;padding:9px 12px;min-height:40px;display:flex;align-items:center}
+.sm-coach.yes .gp-say{border-color:var(--herb);color:var(--herb-text)}
+.sm-coach.yes .gp-face{animation:gPop .45s}
+.sm-coach.oops .gp-say{border-color:#F0B4A8}
+.sm-coach.oops .gp-face{animation:gShake .45s}
+.sm-coach.tip .gp-say{border-color:#F5C842;background:linear-gradient(160deg,#FFF6D6,var(--card) 80%);font-weight:700}
+/* what to do now */
+.sm-task{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:var(--shadow)}
+.sm-q{font-size:18px;font-weight:900;margin:0 0 10px;line-height:1.3}
+.sm-left{text-align:center;color:var(--muted);font-weight:800;font-size:13px;margin-top:10px}
+.sm button{-webkit-tap-highlight-color:transparent}
+.sm-tile,.sm-it,.sm-pill,.sm-bx,.sm-pl{border:2px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-weight:800;cursor:pointer;touch-action:manipulation;box-shadow:0 4px 0 var(--line);transition:transform .07s}
+.sm-tile:active:not([disabled]),.sm-it:active:not([disabled]),.sm-pill:active:not([disabled]),.sm-bx:active:not([disabled]),.sm-pl:active:not([disabled]){transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.sm .hint{border-color:var(--herb)!important;animation:smHint 1s ease-in-out infinite}
+.sm .no{border-color:var(--red)!important;color:var(--red);animation:gShake .45s}
+.sm .off{opacity:.35;filter:grayscale(1);box-shadow:none}
+.sm-it.done,.sm-bx.done{border-color:var(--herb);background:var(--herb-soft);color:var(--herb-text);box-shadow:0 4px 0 var(--herb)}
+/* stations */
+.sm-row{margin-bottom:9px}
+.sm-row>small{display:block;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px 2px}
+.sm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
+.sm-tile{display:flex;flex-direction:column;align-items:center;gap:4px;border-radius:16px;padding:8px 3px 7px;font-size:11.5px;line-height:1.15;text-align:center;background:var(--card2)}
+.sm-tile .sm-te{font-size:28px;width:34px;height:34px}
+.sm-tile img.art{width:36px;height:36px}
+.sm-tile.here{border-color:var(--brand2)}
+/* ingredients, and how much */
+.sm-tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:8px}
+.sm-it{display:flex;align-items:center;gap:8px;border-radius:15px;padding:8px 10px;font-size:14px;text-align:left;line-height:1.2;min-height:52px}
+.sm-it i{font-style:normal;font-size:24px;flex:none}
+.sm-it span{flex:1;min-width:0;overflow-wrap:anywhere}
+.sm-it em{flex:none;font-style:normal;font-size:11.5px;font-weight:900;background:var(--herb);color:#fff;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.sm-it.lb{border-style:dashed;border-color:var(--line2)}
+.sm-pick{animation:gIn .2s}
+.sm-pi{display:flex;align-items:center;gap:10px}
+.sm-pi i{font-style:normal;font-size:34px}
+.sm-pi b{flex:1;font-size:18px;line-height:1.25}
+.sm-px{flex:none;border:0;background:var(--card2);color:var(--muted);width:38px;height:38px;border-radius:12px;font:inherit;font-weight:900;cursor:pointer}
+.sm-pick>small{display:block;color:var(--muted);font-weight:800;margin:6px 0 8px}
+.sm-pills{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:8px}
+.sm-u{flex:none;width:100%;font-size:11.5px;font-weight:900;color:var(--brand-text);text-transform:uppercase;letter-spacing:.08em}
+.sm-pill{min-width:50px;border-radius:13px;padding:10px 11px;font-size:15px;font-weight:900;box-shadow:0 3px 0 var(--line)}
+.sm-pill.on{border-color:var(--herb);background:var(--herb);color:#fff;box-shadow:0 3px 0 #1E8A55}
+.sm-pill.dim{opacity:.4}
+.sm-col{flex-direction:column;align-items:stretch}
+.sm-col .sm-pill{text-align:left}
+.sm-set{margin-bottom:4px}
+.sm-set>small{display:block;font-size:12.5px;font-weight:900;color:var(--muted);margin:0 0 6px 2px}
+/* big buttons */
+.sm-go{display:block;width:100%;border:0;border-radius:18px;padding:15px;margin-top:6px;font:inherit;font-size:17px;font-weight:900;cursor:pointer;touch-action:manipulation;
+  background:linear-gradient(135deg,var(--brand),var(--brand2));color:var(--brand-ink);box-shadow:0 6px 0 var(--brand-dk,#c2410c)}
+.sm-go:active:not([disabled]){transform:translateY(4px);box-shadow:0 2px 0 var(--brand-dk,#c2410c)}
+.sm-go[disabled]{opacity:.42;cursor:default}
+.sm-go.stop{background:linear-gradient(135deg,#FF7A8F,#E5484D);color:#fff;box-shadow:0 6px 0 #B3263A}
+.sm-go.stop:active{box-shadow:0 2px 0 #B3263A}
+.sm-go.soft{background:var(--card2);color:var(--text);border:2px solid var(--line);box-shadow:0 5px 0 var(--line2)}
+.sm-two{display:flex;gap:8px;align-items:stretch}
+.sm-two>*{flex:1;min-width:0}
+.sm-big{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;min-height:116px;border:2px solid var(--line);border-radius:22px;font:inherit;cursor:pointer;touch-action:manipulation;color:var(--text);
+  background:linear-gradient(90deg,var(--herb-soft) calc(var(--p,0)*100%),var(--card2) 0);box-shadow:0 6px 0 var(--line2);-webkit-user-select:none;user-select:none;animation:smGlow 2s ease-in-out infinite}
+.sm-big b{font-size:22px;font-weight:900}
+.sm-big small{color:var(--muted);font-weight:800}
+.sm-big:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line2)}
+.sm-hold{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;min-height:110px;margin-top:8px;border:2px solid var(--line);border-radius:22px;font:inherit;color:var(--text);background:var(--card2);
+  box-shadow:0 6px 0 var(--line2);cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.sm-hold b{font-size:20px;font-weight:900}
+.sm-hold small{color:var(--muted);font-weight:800}
+.sm-hold:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line2);background:var(--brand-soft)}
+.sm-hold.in{border-color:var(--herb);background:var(--herb-soft)}
+/* cooking: the clock, and how done it is */
+.sm-run{text-align:center}
+.sm-clock{font-size:46px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1;min-height:6px}
+.sm-state{font-weight:900;font-size:16px;color:var(--muted);min-height:1.3em}
+.sm-state.ok{color:var(--herb-text)}
+.sm-state.bad{color:var(--red)}
+.sm-meter{position:relative;height:24px;border-radius:999px;border:2px solid var(--line);overflow:hidden;margin:9px 0;background:var(--card2)}
+.sm-run.watch .sm-meter{background:linear-gradient(90deg,#FFF0D6,#FFD58A 50%,#D98A3A 78%,#6B3A1C)}
+.sm-meter.big{height:30px}
+.sm-zone{position:absolute;top:0;bottom:0;background:rgba(31,164,102,.42);border-left:2px solid var(--herb);border-right:2px solid var(--herb)}
+.sm-needle{position:absolute;top:0;bottom:0;width:5px;margin-left:-2px;background:var(--text);border-radius:3px;box-shadow:0 0 0 2px var(--card)}
+.sm-fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--brand2),var(--brand));opacity:.85}
+.sm-count{text-align:center;margin:0 0 10px}
+.sm-count b{display:block;font-size:54px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.sm-count small{color:var(--muted);font-weight:800}
+/* boxes and where they go */
+.sm-boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.sm-bx{display:flex;align-items:center;gap:8px;border-style:dashed;border-color:var(--line2);border-radius:14px;padding:9px 10px;font-size:14px;text-align:left;min-height:52px;line-height:1.2}
+.sm-bx i{font-style:normal;font-size:22px;flex:none}
+.sm-bx span{flex:1;min-width:0;overflow-wrap:anywhere}
+.sm-bx em{flex:none;font-style:normal;font-size:12px;font-weight:900;color:var(--herb-text)}
+.sm-bx.done{border-style:solid}
+.sm-tot{font-weight:900;margin-bottom:6px}
+.sm-sh{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--line)}
+.sm-sh span{flex:1;min-width:0;font-weight:800;font-size:14px}
+.sm-sh button{flex:none;width:42px;height:42px;border-radius:13px;border:2px solid var(--line);background:var(--card2);color:var(--text);font:inherit;font-size:21px;font-weight:900;cursor:pointer;touch-action:manipulation}
+.sm-sh b{min-width:46px;text-align:center;font-size:21px;font-weight:900;line-height:1.1}
+.sm-sh b i{display:block;font-style:normal;font-size:11px;color:var(--herb-text)}
+.sm-sto{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:11px 12px;margin-bottom:10px;animation:gIn .25s}
+.sm-sto i{font-style:normal;font-size:28px}
+.sm-sto b{flex:1;min-width:0;font-size:17px}
+.sm-sto small{color:var(--muted);font-weight:800;white-space:nowrap}
+.sm-places{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sm-pl{display:flex;flex-direction:column;align-items:center;gap:4px;border-radius:18px;padding:12px 4px;font-weight:900;font-size:14px}
+.sm-pl i{font-style:normal;font-size:32px}
+.sm-pl img.art{width:42px;height:42px}
+.sm-put{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.sm-put span{font-size:12px;font-weight:800;background:var(--herb-soft);color:var(--herb-text);border-radius:999px;padding:3px 9px}
+/* the step's done */
+.sm-fin{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 16px;animation:gPop .45s}
+.sm-fin b{flex:1;font-size:18px}
+.sm-fin span{font-weight:900;color:var(--brand-text);font-size:17px}
+.sm-fin small{width:100%;color:var(--muted);font-weight:800}
+.sm-fin.good{border-color:var(--herb);background:var(--herb-soft);color:var(--herb-text)}
+@media (prefers-reduced-motion:reduce){.sm .hint,.sm-big,.sm-stage.on .sm-sw,.sm-pot span.new,.sm-steam i{animation:none!important}.sm .hint{box-shadow:0 0 0 3px var(--herb)}}
+/* wide screens: the step and the counter on the left, what to do on the right */
+@media screen and (min-width:1000px){
+  .sm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:20px;align-items:start}
+  .sm-l{position:sticky;top:calc(env(safe-area-inset-top) + 8px)}
+  .sm-ticket{position:static}
+  .sm-tx{font-size:17.5px;max-height:44vh}
+  .sm-stage{min-height:170px}
+  .sm-sw{width:92px;height:92px;border-radius:28px}
+  .sm-se{font-size:56px;width:80px;height:80px}
+  .sm-stn{width:130px}
+  .sm-pot span{font-size:32px}
+}
 
 /* ---------- Tablets: an iPad standing up, or a phone on its side ---------- */
 .daybar .dt{display:none}
@@ -805,6 +951,7 @@ details.shopc summary .more{color:var(--muted);font-size:13px;white-space:nowrap
   .tside .daybar button.on .dt{color:var(--bg)}
   .tside .daybar button.today::after{left:26px;margin-left:0;bottom:4px}
   #view-today:not(.split),#view-breakfast,#view-more,#view-game{max-width:760px;margin:0 auto}
+  #view-game.playing{max-width:1120px}
   #view-groceries{max-width:720px;margin:0 auto}
   #view-weeks{max-width:1000px;margin:0 auto}
   #weekList{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;align-items:start}
@@ -3788,7 +3935,7 @@ details.shopc summary .more{color:var(--muted);font-size:13px;white-space:nowrap
       '<li>🎙️ Messy hands? Tap 🎙️ Hands-free and say “next”, “repeat” or “timer 10 minutes”.</li>' +
       '<li>👆 Swipe left or right on a day to move between days.</li>' +
       '<li>🛒 Before Saturday, tap 🛒 Shopping on the prep day (or in Groceries) to add the week\'s ingredients to your list.</li>' +
-      '<li>🎮 New to a week? Play it in the Game tab first. Tap ✏️ Fix this step to save your own way of doing a step.</li>' +
+      '<li>🎮 New to a week? Cook it in the Game tab first: the real steps at a kitchen counter, until you know them by heart. Tap ✏️ Fix this step to save your own way of doing a step.</li>' +
       '<li>⚙️ Wrong week? Fix it in Week settings.</li></ul></div>';
     $('startBody').innerHTML = '<h4 style="margin-top:4px">The rules</h4>' + rulesHTML() + '<h4>What the symbols mean</h4>' + legendHTML(state.prefs.kit) + how +
       blocksHTML(PLAN.start.filter(function (b) { return !(b.t === 'table' || (b.t === 'h' && /icons/i.test(b.h)) || (b.t === 'p' && /^GGP means/.test(strip(b.h)))); }), null);
@@ -3938,11 +4085,6 @@ details.shopc summary .more{color:var(--muted);font-size:13px;white-space:nowrap
   }
 
   // ---------- 🎮 Game: learn this week's cooking, one step at a time ----------
-  var TOOL = {
-    disc: ['🌀', 'Ninja · slicing disc'], blade: ['🌀', 'Ninja · chopping blade'], dough: ['🌀', 'Ninja · dough blade'], pull: ['✂️', 'Pull-string chopper'],
-    dicer: ['🟧', 'Cube dicer'], knife: ['🔪', 'Knife'], hands: ['🙌', 'By hand'], ip: ['🍲', 'Instant Pot'], pc: ['🍲', 'Pressure cooker'],
-    af: ['💨', 'Air fryer'], oven: ['♨️', 'Oven'], rc: ['🍚', 'Rice cooker'], stove: ['🔥', 'Stove']
-  };
   var TOOL_KIT = { disc: 'ninja', blade: 'ninja', dough: 'ninja', pull: 'pull', dicer: 'dicer', ip: 'ip', af: 'af', rc: 'rc' };
   var TOOL_TIP = {
     disc: 'Fit the disc with the side you need facing up: slicing for onions, grating for carrots and cabbage. Push halves down the chute with the pusher.',
@@ -3959,261 +4101,1083 @@ details.shopc summary .more{color:var(--muted);font-size:13px;white-space:nowrap
     rc: 'When it clicks to Warm, leave it 10 minutes before you open it.',
     stove: 'Medium heat unless the step says otherwise, and the oil hot before anything goes in.'
   };
-  // Your tools, how to use them best, and one question each (the first answer is the right one)
+  // Your tools, and how to use them best
   var DEV = [
-    ['knife', '🔪', 'Knife', 'A sharp knife is safer than a blunt one. Curl your fingertips under, and put a damp cloth under the board so it doesn\'t slide. Slit chillies lengthwise and leave the stalk on.',
-      'How do you hold food steady while you cut?', ['Fingertips curled under', 'Fingers flat on top', 'Hold it up in the air']],
-    ['ninja', '🌀', 'Ninja chopper', 'Disc: fit it with the side you need facing up, and push halves down the chute with the pusher. Blade: use Chop and stop to look. Dough: swap to the dough blade and add water slowly. Do every disc job, then every blade job, so you swap it once.',
-      'You have onions to slice and onions to chop. What\'s quickest?', ['All the disc jobs, then swap to the blade', 'Swap back and forth as you go', 'Wash the bowl between every job']],
-    ['pull', '✂️', 'Pull-string chopper', 'Cut onions into chunks and do one onion per batch, filling it only halfway. About 10 quick pulls chops them fine; 20 or more makes them watery. Chop herbs first, while the bowl is dry. Don\'t soak the lid: the cord is inside.',
-      'How many pulls for finely chopped onion?', ['About 10', 'About 3', '30 or more']],
-    ['dicer', '🟧', 'Cube dicer', 'Halve or quarter big onions so they sit flat on the grid, then press down in one firm push. Wipe the grid between foods. Cooked beetroot and paneer dice cleanly.',
-      'A big onion won\'t fit on the grid. What do you do?', ['Halve it and dice each half', 'Press harder', 'Use the slicing disc']],
-    ['ip', '🍲', 'Instant Pot', 'Sauté first, then press Cancel before Pressure Cook. After sautéing, add the step\'s water and scrape the bottom, or it may show “Burn”. Natural release: leave it until the pin drops, or for the minutes in the step. Quick release: turn the valve with a spoon, away from your face.',
-      'You\'ve sautéed the onions and are about to Pressure Cook. What first?', ['Add the water and scrape the bottom', 'Close the lid straight away', 'Add more oil']],
-    ['af', '💨', 'Air fryer', 'One layer, with space around each piece; cook in two batches if it\'s full. Turn or shake halfway, and brush or spray a little oil for colour. Check the thickest piece is cooked through.',
-      'Halfway through air-frying chicken, what do you do?', ['Turn or shake it', 'Add a splash of water', 'Switch it off and leave it']],
-    ['rc', '🍚', 'Rice cooker', 'Rinse the rice until the water runs clearer, and add the water the step says. When it clicks to Warm, leave it 10 minutes before you open it and fluff.',
-      'The rice cooker has clicked to Warm. What now?', ['Leave it 10 minutes, then fluff', 'Open it and stir straight away', 'Add more water']],
-    ['dw', '🍽️', 'Dishwasher', 'On Saturday, load as you go and run it halfway through, so the bowls are free for the second half.',
-      'When do you run it on prep day?', ['Halfway through', 'Only at the very end', 'Before you start']]
+    ['knife', '🔪', 'Knife', 'A sharp knife is safer than a blunt one. Curl your fingertips under, and put a damp cloth under the board so it doesn\'t slide. Slit chillies lengthwise and leave the stalk on.'],
+    ['ninja', '🌀', 'Ninja chopper', 'Disc: fit it with the side you need facing up, and push halves down the chute with the pusher. Blade: use Chop and stop to look. Dough: swap to the dough blade and add water slowly. Do every disc job, then every blade job, so you swap it once.'],
+    ['pull', '✂️', 'Pull-string chopper', 'Cut onions into chunks and do one onion per batch, filling it only halfway. About 10 quick pulls chops them fine; 20 or more makes them watery. Chop herbs first, while the bowl is dry. Don\'t soak the lid: the cord is inside.'],
+    ['dicer', '🟧', 'Cube dicer', 'Halve or quarter big onions so they sit flat on the grid, then press down in one firm push. Wipe the grid between foods. Cooked beetroot and paneer dice cleanly.'],
+    ['ip', '🍲', 'Instant Pot', 'Sauté first, then press Cancel before Pressure Cook. After sautéing, add the step\'s water and scrape the bottom, or it may show “Burn”. Natural release: leave it until the pin drops, or for the minutes in the step. Quick release: turn the valve with a spoon, away from your face.'],
+    ['af', '💨', 'Air fryer', 'One layer, with space around each piece; cook in two batches if it\'s full. Turn or shake halfway, and brush or spray a little oil for colour. Check the thickest piece is cooked through.'],
+    ['rc', '🍚', 'Rice cooker', 'Rinse the rice until the water runs clearer, and add the water the step says. When it clicks to Warm, leave it 10 minutes before you open it and fluff.'],
+    ['dw', '🍽️', 'Dishwasher', 'On Saturday, load as you go and run it halfway through, so the bowls are free for the second half.']
   ];
-  var RANKS = [[0, '🥄 Kitchen helper'], [100, '🔪 Line cook'], [300, '🍳 Sous chef'], [700, '🥘 Head chef'], [1500, '🏆 Kitchen legend']];
-  var G = { levels: null, key: '', at: -1, i: 0, deck: null, phase: 'read', pick: -1, right: 0, asked: 0, tools: {}, gained: 0, combo: 0, best: 0, won: [], up: {}, bad: {} };
+  var RANKS = [[0, '🥄 Kitchen helper'], [250, '🔪 Line cook'], [800, '🍳 Sous chef'], [2000, '🥘 Head chef'], [5000, '🏆 Kitchen legend']];
+  var G = { levels: null, sim: null, key: '', at: -1, i: 0, deck: null, right: 0, asked: 0, gained: 0, combo: 0, best: 0, won: [], up: {}, bad: {},
+    here: '', pot: [], heat: '', lid: '', mode: '', soft: false, tipped: {}, flash: null, pop: 0 }; // where you're standing, and what's in it
 
   function hasTool(t) { var k = TOOL_KIT[t], kit = state.prefs.kit; return !k || !kit || kit[k] !== false; }
   function toolFor(t) { // what you'd use when it isn't in your kitchen
     if (hasTool(t)) return t;
     return { disc: 'knife', blade: hasTool('pull') ? 'pull' : 'knife', dough: 'hands', pull: hasTool('blade') ? 'blade' : 'knife', dicer: 'knife', ip: 'pc', af: 'oven', rc: 'stove' }[t] || 'knife';
   }
-  function stepTool(t) {
-    t = norm(t).replace(/^\s+/, '');
-    if (/^✂/.test(t)) return 'pull';
-    if (/^🌀\s*Disc/.test(t)) return 'disc';
-    if (/^🌀\s*Dough/.test(t)) return 'dough';
-    if (/^🌀/.test(t)) return 'blade';
-    if (/^🟧/.test(t)) return 'dicer';
-    if (/^🔪|^(Slit|Slice|Cut|Peel|Halve)\b/.test(t)) return 'knife';
-    if (/^🍲|Pressure Cook/.test(t)) return 'ip';
-    if (/^💨/.test(t)) return 'af';
-    if (/^🍚/.test(t)) return 'rc';
-    if (/^🔥/.test(t)) return 'stove';
-    return null;
-  }
   function seeded(str) { var x = parseInt(hash(str), 36) || 1; return function () { x = (x * 1103515245 + 12345) % 2147483648; return x / 2147483648; }; }
   function shuffled(a, r) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  function toolLabel(t) { return TOOL[t][0] + ' ' + TOOL[t][1]; }
-  // ----- Questions. Each one shows the sentence it's about with the answer blanked, so it works with the step hidden -----
+  // The amounts, and how they're written in the steps (the kitchen reads the steps with these)
   var SCALE = { tsp: '¼ ½ ¾ 1 1¼ 1½ 2 2½ 3 4', tbsp: '½ 1 1½ 2 3 4 5 6 8', cup: '¼ ⅓ ½ ⅔ ¾ 1 1¼ 1½ 1¾ 2 2½ 3 3½ 4 5 6',
     g: '50 100 150 200 250 300 400 500 750', kg: '½ 1 1½ 2 3', ml: '50 100 150 200 250 500', cm: '1 2 3 4 5', inch: '½ 1 2 3',
     handful: '1 2 3 4', pinch: '1 2 3 4', bunch: '½ 1 2 3', 'big spoon': '1 2 3 4', n: '1 2 3 4 5 6 7 8 9 10 12 15 16 18 20 24' };
   var AMT_RE = /(\d+[½¼¾⅓⅔]?|[½¼¾⅓⅔])(-inch| (?:tsp|tbsp|cups?|kg|g|ml|cm|inch|big spoons?|handfuls?|pinch(?:es)?|bunch(?:es)?)) (?:of )?([A-Za-z][A-Za-z-]*(?: (?!and |with |in |for |until |then |or |to |into |on |at |from |over |till )[A-Za-z][A-Za-z-]*){0,2})/g;
   var CNT_RE = /(\d+) ((?:small|big|medium|whole|sliced|chopped|cooked|slit|dried|ripe|fresh|green|red) )?(onions?|tomato(?:es)?|potato(?:es)?|eggs?|apples?|carrots?|oranges?|kiwis?|cucumbers?|beetroots?|pomegranates?|lemons?|limes?|capsicums?|bell peppers?|chillies|elaichi|cardamom|cloves|laung|bay lea(?:f|ves)|cinnamon sticks?|garlic cloves|curry leaves|cheese slices|mint leaves|jars|drumsticks?)\b/g;
   var TEMPS = ['300', '325', '350', '375', '400', '425'];
-  function blankIn(t, a, b) { // the sentence around t[a..b] with that part blanked, and the sentence before when it's short
-    var re = /\.\s+|\.(?=[^\s\d.])/g, starts = [0], s = 0, e = t.length, m;
-    while ((m = re.exec(t))) { if (m.index >= b) { e = m.index; break; } starts.push(m.index + m[0].length); }
-    for (var i = starts.length - 1; i >= 0; i--) if (starts[i] <= a) { s = starts[i]; if (e - s < 45 && i > 0) s = starts[i - 1]; break; }
-    var pre = t.slice(s, a), post = t.slice(b, e), cut = post.length > 70;
-    if (pre.length > 90) pre = '…' + pre.slice(pre.length - 88).replace(/^\S*\s/, '');
-    if (cut) post = post.slice(0, 68).replace(/\s\S*$/, '') + '…';
-    return esc(pre) + '<b class="gp-gap">?</b>' + esc(post) + (e < t.length && !cut ? '.' : '');
+  // ===== The kitchen simulation: the week's real steps, done at a counter =====
+  // Every step becomes what you'd really do: go to the right station, put the right things in (measured), set it,
+  // cook it to the right point, then fill the right boxes or put them away.
+  var SIM_DAYS = 'Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday';
+  var SIM_ST = {
+    stove: ['🔥', 'Stove'], ip: ['🍲', 'Instant Pot'], pc: ['🍲', 'Pressure cooker'], af: ['💨', 'Air fryer'], oven: ['♨️', 'Oven'],
+    blade: ['🌀', 'Ninja · blade'], disc: ['🌀', 'Ninja · disc'], dough: ['🌀', 'Ninja · dough'], pull: ['✂️', 'Pull chopper'],
+    dicer: ['🟧', 'Cube dicer'], knife: ['🔪', 'Knife & board'], rc: ['🍚', 'Rice cooker'], bowl: ['🥣', 'Mixing bowl'],
+    sink: ['🚰', 'Sink'], bag: ['🛍️', 'Freezer bags'], pudi: ['🧂', 'Spice packets'], jar: ['🫙', 'Jars'], tray: ['🧁', 'Muffin cups'],
+    board: ['🫓', 'Rolling board'], plate: ['🍽️', 'Serving'], dw: ['🫧', 'Dishwasher'], box: ['📦', 'Storage box']
+  };
+  var SIM_PLACE = { fridge: ['🧊', 'Fridge'], freezer: ['❄️', 'Freezer'], cupboard: ['🗄️', 'Cupboard'] };
+  // what the verb at the start of a clause makes you do, and with which station when the step doesn't show one
+  var SIM_VERB = {
+    chop: 'knife', slice: 'knife', slit: 'knife', cut: 'knife', halve: 'knife', peel: 'knife', smash: 'knife', snip: 'knife', cube: 'knife', dice: 'knife', grate: 'knife', pick: 'knife',
+    wash: 'sink', rinse: 'sink', dry: 'sink', drain: 'sink',
+    jar: 'jar', score: 'knife', soak: 'bowl', break: 'bowl', whisk: 'bowl', mix: 'bowl', stir: 'bowl', toss: 'bowl', coat: 'bowl', rub: 'bowl', mash: 'bowl', fluff: 'bowl', shred: 'bowl', spoon: 'bowl', layer: 'bowl', brush: 'bowl', spray: 'bowl',
+    puree: 'blade', purée: 'blade', blend: 'blade', crush: 'blade',
+    roll: 'board', knead: 'bowl', bag: 'bag', keep: 'box', fill: 'jar', serve: 'plate', bake: 'oven',
+    quarter: 'knife', sprinkle: 'stove', garnish: 'stove', baste: 'stove', sauté: 'ip', boil: 'stove', fry: 'stove', flip: 'stove', thicken: 'stove', drizzle: 'stove', skim: 'stove', top: '', pour: '', roast: 'stove', heat: 'stove', simmer: 'stove', cook: 'stove', warm: 'stove'
+  };
+  var SIM_HEAT = { stove: 1, ip: 1, pc: 1, af: 1, oven: 1, rc: 1 };
+  var SIM_HOW = { board: 'tap', knife: 'tap', blade: 'pulse', disc: 'push', dough: 'pulse', pull: 'pull', dicer: 'press', bowl: 'tap', sink: 'hold', bag: 'tap', jar: 'tap', tray: 'tap', pudi: 'tap', box: 'tap' };
+  var SIM_CAN = { blade: /^(chop|puree|purée|crush|blend|mince|grind)$/, pull: /^(chop|mince)$/, dicer: /^(dice|cube|chop)$/, disc: /^(slice|grate|disc|shred)$/ };
+  var SIM_FOOD = ['fried onions', 'raisins', 'spring onion whites', 'chilli powder', 'red chilli', 'mint leaves', 'radishes', 'lauki', 'carrot', 'beans', 'tomato', 'chillies', 'salad leaves', 'mint sprigs', 'curry leaves', 'bhendi', 'methi leaves', 'lettuce', 'parsley', 'spinach', 'eggplants', 'spring onions', 'kasuri methi', 'garam masala', 'chilli sauce', 'tomato sauce', 'soy sauce', 'olive oil', 'chia seeds',
+    'coriander', 'kothimir', 'pudina', 'mint', 'chilli', 'cream', 'lemon', 'lime', 'peas', 'salt', 'pepper', 'water', 'ghee', 'butter', 'oil', 'GGP', 'haldi', 'cumin', 'zeera', 'jeera',
+    'rai', 'hing', 'imli', 'methi', 'dhaniya', 'amchur', 'honey', 'milk', 'yogurt', 'curd', 'oats', 'banana', 'berries', 'nuts', 'macaroni', 'mayonnaise', 'cake mix', 'beaten egg', 'capsicum', 'cornflour', 'maida', 'atta', 'flour',
+    'vinegar', 'cheese', 'paneer', 'parathas', 'paratha', 'roti', 'naan', 'papad', 'garlic', 'ginger', 'jaggery', 'raita', 'chutney', 'pesto', 'cashews', 'almonds', 'pistachios', 'kaju', 'egg', 'chicken'];
+  var SIM_THE = 'potatoes|potato|chicken|rice|dals|dal|beef|bhendi|tomatoes|onion rings|onions|onion|nuts|lettuce|parsley|pesto|salmon|chillies|meat|mutton|kheema|keema|dough|gravy|batter|peas|paste|purée|puree|' +
+    'cashews|spinach|macaroni|pasta|paneer|eggs|chops|kababs|fish|prawns|veggies|vegetables|sauce|chutney|filling|mixture|coconut|lentils|herbs|coriander|kothimir|rings|squares|petals|florets|cubes|radishes|lauki|garlic|legs|wings|kababs|kebabs|chops';
+  var SIM_NOUN = 'pitas?|salmon fillets?|fillets?|cauliflowers?|green chillies|chillies|green chilli|chilli|cloves?|peppercorns|cardamoms?|cinnamon pieces?|star anise|pineapples?|lemons?|limes?|cucumbers?|cabbages?|onions?|tomato(?:es)?|potato(?:es)?|apples?|beetroots?|capsicums?|bell peppers?|papayas?|melons?|coconuts?|eggplants?|baingans?|zucchinis?|bananas?|avocados?|mangoes|mangos?|pears?|peaches|lauki|kaddu|chickens?|pomegranates?|carrots?|kiwis?|oranges?';
+  var SIM_MORE = [[/coconut/, '🥥'], [/haldi|turmeric/, '🟡'], [/zeera|jeera|cumin|rai|mustard|hing|ajwain|methi seeds|fennel|saunf/, '🌰'], [/elaichi|cardamom|clove|laung|cinnamon|bay lea|peppercorn|star anise/, '🌰'],
+    [/garam masala|chaat|tandoori|sambar|dhaniya|amchur|masala|powder|colour|color|paprika/, '🫙'], [/\bggp\b|paste/, '🫙'], [/water/, '💧'], [/soy|vinegar|sauce/, '🫙'], [/cornflour|maida|atta|flour|soji|rawa/, '🌾'],
+    [/kaju|cashew|almond|peanut|nut|khash|tarbooz|seeds/, '🥜'], [/imli|tamarind|jaggery/, '🟤'], [/chia/, '🫙'], [/macaroni|pasta/, '🍝'], [/papad|paratha|roti|naan|dough/, '🫓'],
+    [/pudina|mint|parsley|sowa|palak|herbs|kothimir|coriander leaves/, '🌿'], [/pineapple/, '🍍'], [/cucumber/, '🥒'], [/kiwi/, '🥝'], [/strawberr/, '🍓'], [/grape/, '🍇'], [/berr/, '🫐'], [/pomegranate|beetroot|beet/, '🔴'], [/kaddu|pumpkin/, '🎃'], [/drumstick/, '🥢'], [/cabbage|lettuce|leaves/, '🥬'],
+    [/salmon/, '🍤'], [/premix|batter/, '🥣'], [/cake/, '🍰'], [/pudina|mint|parsley|sowa|palak|herbs/, '🌿'], [/\bpudi\b/, '🧂'], [/lettuce|salad leaves/, '🥬'], [/eggplant|baingan|brinjal/, '🍆'], [/bhendi|okra/, '🫛']];
+  function simEmoji(n) { var t = n.toLowerCase(); for (var i = 0; i < SIM_MORE.length; i++) if (SIM_MORE[i][0].test(t)) return SIM_MORE[i][1]; var e = emojiFor(t); return e === '🛍️' ? '🥄' : e; }
+  function reEsc(s) { return s.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&'); }
+  // tips, warnings and intros: nothing to do at the counter
+  function simTip(s) {
+    var b = s.replace(/^[^A-Za-z]+/, '');
+    return /\b(turns? slimy|turns? brown|it turns|they turn|goes soggy|go soggy)\b/i.test(b) ||
+      (/^(Cut early|Don['’]t|Do not|Never|Tip|Note|Both are|Both for|This is|That's|Keeps|Lasts|No need|Instead|Leave (?:the|out)|Open a window|Optional smoky|Serves)\b/i.test(b)) ||
+      (!/→|🧊|❄/.test(b) && /^(Rest|Chill|Set aside|Leave it|Let it rest|Cool completely)\b/i.test(b)) ||
+      (!/\d|→/.test(b) && new RegExp('\\bfor (?:' + SIM_DAYS + ')(?:\'s|’s)? (?:breakfast|lunch|dinner|tiffin)$', 'i').test(b) && !SIM_VERB[(/^([A-Za-z]+)/.exec(b) || [])[1] ? (/^([A-Za-z]+)/.exec(b) || [])[1].toLowerCase() : '']);
   }
-  function trimTo(t, max) { // cut at a comma or a space, with …
-    if (t.length <= max) return t;
-    var c = t.lastIndexOf(', ', max);
-    return (c > max / 3 ? t.slice(0, c) : t.slice(0, max).replace(/\s\S*$/, '')) + '…';
-  }
-  function cue(t, max) { // a step in a few words: enough to recognise it by
-    t = t.replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
-    var m = /[.;]\s|\.(?=[^\s\d.])|\s→\s/.exec(t); if (m && m.index > 8) t = t.slice(0, m.index);
-    return trimTo(t.replace(/\.$/, ''), max || 58);
-  }
-  function sentences(t) { // a recipe, one sentence at a time
-    t = t.replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
-    var out = t.split(/\.\s+|\.(?=[^\s\d.])/).map(function (x) { return x.replace(/\.$/, '').trim(); }).filter(function (x) { return x.length > 6; });
-    var e0 = out.length > 1 && /^[^A-Za-z0-9]+/.exec(out[0]);
-    if (e0 && out[1].indexOf(e0[0]) === 0) out.shift(); // "🧁 Egg muffins for Monday's breakfast." just before the recipe
-    return out.map(function (x) { return trimTo(x.replace(/;.*$/, ''), 64); });
-  }
-  function near(v, unit) { // two wrong amounts, either side of the right one
-    var L = (SCALE[unit] || SCALE.n).split(' ');
-    if (L.indexOf(v) < 0) { L.push(v); L.sort(function (x, y) { return qty(x) - qty(y); }); }
-    var i = L.indexOf(v);
-    return [L[i + 1], L[i - 1], L[i + 2], L[i - 2]].filter(function (x) { return x && x !== v; }).slice(0, 2);
-  }
-  function amtText(v, u) {
-    if (u === '-inch') return v + '-inch';
-    var many = qty(v) > 1;
-    return v + ' ' + (many && /^(cup|handful|big spoon)$/.test(u) ? u + 's' : many && /^(pinch|bunch)$/.test(u) ? u + 'es' : u);
-  }
-  function nearTime(v, u, r) {
-    var p = v.split('–').map(Number), me = v + ' ' + u;
-    var f = function (k, add) { var q = p.map(function (x) { return Math.max(1, Math.round(x * k) + add); }); if (q[1] <= q[0]) q.length = 1; return q.join('–') + ' ' + u; };
-    var all = [f(2, 0), f(0.5, 0), f(1, u === 'sec' ? 15 : 5)];
-    return shuffled(all.filter(function (x, i) { return x !== me && all.indexOf(x) === i; }), r);
-  }
-  function pl(w) { return /leaf$/.test(w) ? w.replace(/leaf$/, 'leaves') : /(tomato|potato)$/.test(w) ? w + 'es' : /(s|elaichi|cardamom|laung)$/.test(w) ? w : w + 's'; }
-  function makeQs(st, n) { // every question we could ask about a step (the first answer is the right one)
-    if (st._qs) return st._qs;
-    var t = st.text, r = seeded(st.id + n), qs = [], tool = stepTool(t), m, re;
-    function add(k, q, right, wrong, ctx, why, tl) { if (wrong.length >= 2) qs.push({ k: k, q: q, a: [right].concat(wrong.slice(0, 2)), ctx: ctx, why: why, tool: tl }); }
-    function fresh(i) { return !i || !/[\d–\-\/.½¼¾⅓⅔]/.test(t.charAt(i - 1)); }
-    if (tool) {
-      var ans = toolFor(tool), cook = /^(ip|pc|af|oven|rc|stove)$/.test(ans);
-      var pool = cook ? ['ip', 'af', 'stove', 'rc', hasTool('af') ? '' : 'oven', hasTool('ip') ? '' : 'pc'] : ['disc', 'blade', 'dicer', 'knife', 'pull', /dough|hands/.test(ans + tool) ? 'hands' : ''];
-      var others = shuffled(pool.filter(function (x) { return x && x !== ans && x !== tool && hasTool(x); }), r).slice(0, 2);
-      var kitE = KIT.filter(function (y) { return y[0] === TOOL_KIT[tool]; })[0];
-      var what = t.replace(/\s*\([^)]*\)/g, '').replace(/(?:🍲|💨|🔥|🌀|✂️?|🟧|🔪|🍚|♨️?)\s*/g, '').replace(/Pressure Cook/g, 'Cook').replace(/^Disc:\s*/, '').replace(/^Disc\s+/, 'Slice ').split(/\s→\s/)[0].trim();
-      add('tool', 'Which tool does this?', toolLabel(ans), others.map(toolLabel), esc(cap(trimTo(what, 90))), ans !== tool && kitE ? kitTip(kitE) : TOOL_TIP[ans], ans);
-    }
-    // "→ Monday onions 2 · Tuesday bhendi veggies 4": how many go in one of them, or which box it goes in
-    var parts = [], one = null, lead = '', lead1 = '';
-    t.split(/\.\s+/).forEach(function (sen) {
-      var a = sen.lastIndexOf('→'); if (a < 0) return;
-      var segs = sen.slice(a + 1).split(' · ').map(function (x) { return x.replace(/\.$/, '').trim(); });
-      var withN = segs.map(function (x) { var m2 = /^(.*?\S)\s+(\d+[½¼¾⅓⅔]?|[½¼¾⅓⅔])(?:\s+(?:small|big))?$/.exec(x); return m2 ? [m2[1], m2[2]] : null; }).filter(Boolean);
-      if (withN.length >= 2 && !parts.length) { parts = withN; lead = sen.slice(0, a).trim(); }
-      if (segs.length === 1 && !withN.length && !one && /^[A-Z]/.test(segs[0]) && segs[0].length < 40) { one = segs[0].replace(/\s*\(.*$/, '').replace(/,.*$/, ''); lead1 = sen.slice(0, a).trim(); }
+
+  // The week's labelled boxes, and where each one lives, from the "Label and store" steps
+  function simCatalogue(levels) {
+    var cat = [], seen = {}, head = new RegExp('^(' + SIM_DAYS + '|Breakfast):\\s*(.+)$');
+    levels.forEach(function (lv) {
+      (lv.steps || []).forEach(function (st) {
+        var m = head.exec(st.text);
+        if (!m || !/🧊|❄|🗄/.test(m[2])) return;
+        m[2].split(/\s*·\s*/).forEach(function (part) {
+          part = part.split(/\.\s/)[0];
+          var w = /🧊/.test(part) ? 'fridge' : /❄/.test(part) ? 'freezer' : /🗄/.test(part) ? 'cupboard' : '';
+          var name = part.replace(/\([^)]*\)/g, '').replace(/🧊|❄️?|🗄️?/g, '').replace(/\s+/g, ' ').replace(/[.\s]+$/, '').trim();
+          if (!w || !name) return;
+          var label = m[1] === 'Breakfast' ? cap(name) : m[1] + ' ' + name;
+          if (seen[label.toLowerCase()]) return;
+          seen[label.toLowerCase()] = 1;
+          cat.push({ label: label, day: m[1] === 'Breakfast' ? '' : m[1], name: name, where: w });
+        });
+      });
     });
-    var vals = [];
-    parts.forEach(function (x) { if (vals.indexOf(x[1]) < 0) vals.push(x[1]); });
-    if (parts.length && vals.length >= 2) {
-      var p = parts[Math.floor(r() * parts.length)], opts = [p[1]].concat(vals.filter(function (v) { return v !== p[1]; }));
-      for (var plus = 1; opts.length < 3 && plus < 9; plus++) { var x2 = qtyText(qty(p[1]) + plus) || String(qty(p[1]) + plus); if (opts.indexOf(x2) < 0) opts.push(x2); }
-      add('many', /^[A-Z]/.test(p[0]) ? 'How many go in ' + p[0] + '?' : 'How many are for ' + (p[0] === 'tonight' ? 'tonight' : 'the ' + p[0]) + '?', p[1], opts.slice(1),
-        esc(trimTo(lead, 80)) + ' → …', 'The split was ' + parts.map(function (x) { return x[0] + ' ' + x[1]; }).join(' · ') + '.');
-    } else if (one) {
-      var names = boxesOf(n).map(function (b) { return b.name; }).filter(function (x) { return x.toLowerCase() !== one.toLowerCase(); });
-      add('box', 'Which box does it go in?', one, shuffled(names, r).slice(0, 2), esc(trimTo(lead1, 80)) + ' → <b class="gp-gap">?</b>', 'It goes in ' + one + '.');
+    return simSortCat(cat);
+  }
+  function simSortCat(cat) {
+    cat.sort(function (a, b) { return b.label.length - a.label.length; }); // "Tuesday dal onion" before "Tuesday dal"
+    cat.forEach(function (b) { b.re = new RegExp((b.day ? '\\b' + b.day + '(?:\'s|’s)? ' : '\\b') + reEsc(b.name) + '(?![A-Za-z])', 'i'); });
+    return cat;
+  }
+
+  // ---- reading a clause ----
+  function simAmt(v, u, n, at) { // an ingredient with its amount
+    n = n.replace(/ (?:small|big|thin|thinly|finely|fine|roughly|whole|each|golden|brown|crisp|soft)$/i, '').replace(/^(?:piece|pieces) of /i, '');
+    u = (u || '').trim().replace(/^-/, '').replace(/s$/, '').replace(/(pinche|bunche|glasse)$/, function (x) { return x.slice(0, -1); }).replace(/^glas$/, 'glass');
+    if (u === 'cup' || u === 'handful' || u === 'big spoon' || u === 'pinch' || u === 'bunch' || u === 'inch' || u === 'cm' || u === 'g' || u === 'kg' || u === 'ml' || u === 'tsp' || u === 'tbsp' || u === '') {}
+    return { n: n, e: simEmoji(n), v: v, u: u, at: at };
+  }
+  function simItems(t, cat) { // the things that go in, in the order they're named
+    var out = [], used = [];
+    function endOf(a) { for (var j = 0; j < used.length; j++) if (used[j][0] === a) return used[j][1]; return a; }
+    function free(a, b) { for (var i = 0; i < used.length; i++) if (a < used[i][1] && b > used[i][0]) return false; used.push([a, b]); return true; }
+    var m, re;
+    // the week's labelled boxes: "Monday onions", "Wednesday's ❄️ containers"
+    re = /\ba (?:few (?:seconds|minutes|pulses)|little at a time)\b|\bin (?:\d+(?:\s*[–-]\s*\d+)? )?(?:short )?pulses\b/gi;
+    while ((m = re.exec(t))) free(m.index, m.index + m[0].length);
+    var cont = new RegExp('\\b(' + SIM_DAYS + ')(?:\'s|’s) ❄️? ?containers', 'g');
+    while ((m = cont.exec(t))) if (free(m.index, m.index + m[0].length)) {
+      cat.forEach(function (b) { if (b.day === m[1] && b.where === 'freezer') out.push({ n: b.label, box: b, e: '📦', at: m.index }); });
     }
-    // Label lines, "Monday: marinade 🧊 · onions 🧊": fridge, freezer or cupboard?
-    var lab = LABEL_RE.exec(t);
-    if (lab) {
-      var items = lab[2].split(' · '), bx = items.map(function (x) { return BOX_RE.exec(x.trim()); });
-      var ok = bx.filter(Boolean);
-      if (ok.length) {
-        var pick = ok[Math.floor(r() * ok.length)], where = norm(pick[2]);
-        var all = [['🧊', '🧊 Fridge'], ['❄', '❄️ Freezer'], ['🗄', '🗄️ Cupboard tray']], hit = all.filter(function (x) { return x[0] === where; })[0];
-        var thing = lab[1] === 'Breakfast' ? pick[1] : lab[1] + ' ' + pick[1];
-        if (hit) add('store', (/[^s]s$/.test(thing) ? 'Where do ' : 'Where does ') + thing + ' go?', hit[1], all.filter(function (x) { return x !== hit; }).map(function (x) { return x[1]; }),
-          esc(lab[1]) + ': ' + (function () {
-            var at = bx.indexOf(pick), a0 = Math.max(0, at - 2), a1 = Math.min(items.length, at + 3);
-            return (a0 ? '… · ' : '') + items.slice(a0, a1).map(function (x, i) { return bx[a0 + i] === pick ? esc(pick[1]) + ' <b class="gp-gap">?</b>' : esc(x.trim()); }).join(' · ') + (a1 < items.length ? ' · …' : '');
-          })(),
-          '🧊 is for this week\'s first nights, ❄️ for later in the week, 🗄️ for pudis and dry goods.');
+    cat.forEach(function (b) {
+      var x = b.re.exec(t);
+      if (x && free(x.index, x.index + x[0].length)) out.push({ n: b.label, box: b, e: '📦', at: x.index });
+    });
+    re = /\btonight’?'?s? (?:half of the )?(?:onion|tomato|veggies|vegetables|carrot|bell pepper|chicken|beef|box|kheema|keema|meat|dough|spinach|pesto)\b(?:(?:,| and) (?:onion|tomato|carrot|bell pepper)\b)*/gi;
+    while ((m = re.exec(t))) if (free(m.index, m.index + m[0].length)) out.push({ n: 'Tonight', box: { label: 'Tonight', where: 'fridge' }, e: '📦', at: m.index });
+    // measured: "60 g butter", "2 tbsp oil", "8 onions"
+    AMT_RE.lastIndex = 0;
+    while ((m = AMT_RE.exec(t))) { var tail = (/^[éèàç]+[a-z]*/.exec(t.slice(m.index + m[0].length)) || [''])[0], dec = /(\d+)\.$/.exec(t.slice(Math.max(0, m.index - 4), m.index)); if (free(m.index, m.index + m[0].length + tail.length)) out.push(simAmt(dec ? dec[1] + '.' + m[1] : m[1], m[2], m[3] + tail, dec ? m.index - dec[0].length : m.index)); }
+    CNT_RE.lastIndex = 0;
+    while ((m = CNT_RE.exec(t))) if (free(m.index, m.index + m[0].length)) out.push(simAmt(m[1], '', (m[2] || '') + m[3], m.index));
+    re = new RegExp('(\\d+[½¼¾⅓⅔]?|[½¼¾⅓⅔]) ((?:(?:small|big|medium|whole|ripe|fresh|green|red|large|black|white|dry|dried|slit|sliced|chopped|mild|hot|long|fat|baby|grated) ){0,2})(' + SIM_NOUN + ')\\b', 'g');
+    while ((m = re.exec(t))) if (free(m.index, m.index + m[0].length)) out.push(simAmt(m[1], '', (m[2] || '') + m[3], m.index));
+    re = /(\d+[½¼¾⅓⅔]?|[½¼¾⅓⅔]) (glass(?:es)?|L|litres?|liters?|cans?|tins?|packets?|packs?|pieces?|slices?|sticks?|stalks?|heads?) (?:of )?([a-z][a-z-]*(?: (?!and |with |in |for |until |then |or |to |into |on )[a-z][a-z-]*)?)/g;
+    while ((m = re.exec(t))) if (free(m.index, m.index + m[0].length)) out.push(simAmt(m[1], m[2], m[3], m.index));
+    re = /\ba (pinch|squeeze|splash|handful|little|small ball|knob|pat|sprig|few|dash|drizzle|small lump|spoon) (?:of )?(?!(?:and|with|in|for|until|then|or|to|on|at|into|over|only|more)\b)([a-z][a-z-]*(?: (?!and |with |in |for |until |then |or |to |on |at |into |over |only )[a-z][a-z-]*){0,2})/gi;
+    while ((m = re.exec(t))) if (free(m.index, m.index + m[0].length)) out.push({ n: m[2], e: simEmoji(m[2]), v: 'a ' + m[1], u: '', at: m.index, loose: 1 });
+    // things you made earlier: "the potatoes", "the soaked nuts"
+    re = new RegExp('\\bthe (?:(?:soaked|fried|halved|crushed|sliced|chopped|cooked|grated|whole|boiled|mashed|tomato|kaju|onion|mint|green|red|pur[ée]ed|\\d+ [A-Za-zéè]+) ){0,2}(' + SIM_THE + ')(?![A-Za-z])', 'gi');
+    while ((m = re.exec(t))) if (!/\b(for|of|to|from|on|over|with) $/i.test(t.slice(Math.max(0, m.index - 6), m.index)) && free(m.index, m.index + m[0].length)) out.push({ n: m[0].replace(/^the /i, 'the ').replace(/ \d+ /, ' '), e: simEmoji(m[1]), at: m.index, made: 1 });
+    // plain ingredients without an amount
+    SIM_FOOD.forEach(function (w) {
+      var r2 = new RegExp('\\b' + reEsc(w) + '\\b', 'i'), x = r2.exec(t);
+      if (x && free(x.index, x.index + x[0].length)) out.push({ n: w, e: simEmoji(w), at: x.index, loose: 1 });
+    });
+    out.forEach(function (x) { var r = x.v && /(\d+[½¼¾]?)\s*[–-]\s*$/.exec(t.slice(Math.max(0, x.at - 6), x.at)); if (r) x.lo = r[1]; });
+    out.sort(function (a, b) { return a.at - b.at; });
+    for (var i = 1; i < out.length; i++) if (/^\s*(?:\w+\s+)?or\s*$/.test(t.slice(endOf(out[i - 1].at), out[i].at))) out[i].or = 1;
+    return out;
+  }
+  function simMins(t) { // "12–14 min" → [12, 14]; "30 sec" → [0.5, 0.5]
+    if (/\ba few sec/i.test(t)) return [0.1, 0.25, 'a few seconds'];
+    if (/\ba few min/i.test(t)) return [2, 5, 'a few minutes'];
+    var m = /(\d+[½¼]?)(?:\s*–\s*(\d+[½¼]?))?\s*(min|sec|hours?)\b/.exec(t);
+    if (!m) return null;
+    var k = m[3] === 'sec' ? 1 / 60 : /hour/.test(m[3]) ? 60 : 1, a = qty(m[1]) * k, b = (m[2] ? qty(m[2]) : qty(m[1])) * k;
+    return [a, b, m[0]];
+  }
+  function simDest(s) { // "Tuesday dal onion 1 · chutney 1" → boxes with how much goes in each
+    var to = [], place = /🧊/.test(s) ? 'fridge' : /❄/.test(s) ? 'freezer' : /🗄/.test(s) ? 'cupboard' : '';
+    s.split(new RegExp('\\s*·\\s*|,\\s*(?=the rest\\b)|\\s+and\\s+(?=(?:' + SIM_DAYS + '|tonight|breakfast)\\b)', 'i')).forEach(function (p) {
+      p = p.replace(/\([^)]*\)/g, '').replace(/🧊|❄️?|🗄️?/g, '').replace(/\b(if you're low|if you’re low|until dinner|for the week's garnish|for the week’s garnish|for tomorrow)\b.*$/i, '')
+        .replace(/[.\s]+$/, '').trim();
+      if (!p) return;
+      p = p.replace(/,?\s*\bor (?:use|buy)\b.*$/i, '').replace(/ (?:small|big|large)$/i, '').trim();
+      var c = /\s(\d+[½¼¾⅓⅔]?|[½¼¾⅓⅔]|half|a handful|a few|a little|\d+ handfuls|[\d½¼¾⅓⅔]+ (?:bunch(?:es)?|cups?|small cups?))$/.exec(p), n = c ? p.slice(0, c.index) : p;
+      if (/^the rest/i.test(n)) n = /garnish/i.test(p) ? 'Garnish' : 'The rest';
+      n = n.replace(/^in a box lined.*$/i, 'Garnish').replace(/^tonight$/i, 'Tonight');
+      to.push({ n: cap(n.trim()), c: c ? c[1] : '', q: c ? (c[1] === 'half' ? 0.5 : qty(c[1])) : null });
+    });
+    return { to: to, place: place };
+  }
+
+  // ---- a step → phases ----
+  function simStep(st, cat, cur) {
+    var raw = st.text, P = [], station = cur.st, mode = cur.mode, made = false, stored = false, heats = cur.heats || [];
+    function go(s, why, soft) {
+      if (s === station) return;
+      lastVerb = '';
+      var p = { k: 'go', st: s, src: why };
+      if (soft) p.soft = 1; // the step doesn't say which: any heat will do
+      P.push(p); station = s;
+    }
+    var seen = {};
+    function add(items, why) { // a plain ingredient named twice in one step only goes in once
+      items = items.filter(function (x) { var k = x.n.toLowerCase(); if (x.loose && !x.v) { if (seen[k]) return false; seen[k] = 1; } return true; });
+      if (items.length) P.push({ k: 'add', items: items, src: why });
+    }
+    // the special lines first
+    var lab = new RegExp('^(' + SIM_DAYS + '|Breakfast):\\s*(.+)$').exec(raw);
+    if (lab && /🧊|❄|🗄/.test(lab[2])) { // Label and store: put each box where it lives
+      var q = [];
+      lab[2].split(/\s*·\s*/).forEach(function (part) {
+        part = part.split(/\.\s/)[0];
+        var w = /🧊/.test(part) ? 'fridge' : /❄/.test(part) ? 'freezer' : /🗄/.test(part) ? 'cupboard' : '';
+        var nm = part.replace(/\([^)]*\)/g, '').replace(/🧊|❄️?|🗄️?/g, '').replace(/\s+/g, ' ').replace(/[.\s]+$/, '').trim();
+        if (w && nm) q.push({ n: lab[1] === 'Breakfast' ? cap(nm) : lab[1] + ' ' + nm, where: w });
+      });
+      P.push({ k: 'store', q: q, src: raw });
+      return { phases: P, st: station, mode: mode };
+    }
+    if (/^Also:/.test(raw)) {
+      if (/baby/.test(raw)) P.push({ k: 'store', q: [{ n: 'Baby food cubes', where: 'freezer' }], src: raw });
+      if (/dishwasher/.test(raw)) { go('dw', raw); P.push({ k: 'prep', verb: 'run', how: 'tap', n: 3, src: raw }); }
+      return { phases: P, st: station, mode: mode };
+    }
+    if (/^🧃\s*Juice packs/.test(raw)) { // one freezer bag per day
+      raw.replace(/^[^:]*:\s*/, '').split(/\s*·\s*/).forEach(function (pk) {
+        var m = /^([^:]{2,30}):\s*(.+)$/.exec(pk); if (!m) return;
+        go('bag', pk); station = '';
+        P.push({ k: 'add', items: simItems(m[2], cat), src: pk, title: m[1] });
+        P.push({ k: 'store', q: [{ n: m[1] + ' juice pack', where: 'freezer' }], src: pk });
+      });
+      return { phases: P, st: '', mode: '' };
+    }
+    // the rest, clause by clause
+    var text = /^🌙/.test(raw) ? raw.replace(/^🌙\s*/, '').replace(/^Tonight:\s*/i, '') : raw;
+    text = text.replace(/\([^()]*\)/g, function (x) { return x.replace(/;/g, ','); });
+    var sents = [];
+    text.replace(/([^.;]|\.(?=[\dA-Za-z]))+[.;]?/g, function (s) { s = s.trim(); if (s) sents.push(s); return s; });
+    var box = null, dish = '', hdSt = '', tadka = false, outed = {}, lastNoun = '', lastVerb = '', lastDest = '', lost = [], lastHeat = SIM_HEAT[station] ? station : ''; // "Monday marinade: …" → it all ends up in that box
+    function flush() { // a box named at the top of a sentence gets filled before the next one starts
+      if (!box || outed[box.label]) return;
+      outed[box.label] = 1;
+      var so = -1; P.forEach(function (p, i) { if (so < 0 && p.k === 'store' && p.q[0].n === box.label) so = i; });
+      var op = { k: 'out', to: [{ n: box.label, c: '', q: null }], src: raw };
+      if (so >= 0) P.splice(so, 0, op); else P.push(op);
+    }
+    sents.forEach(function (s0, si) {
+      if (stored) return; // after it's put away, the rest is for later
+      var s = s0.replace(/\s*\((?:[^()]|\([^)]*\))*\)/g, '').replace(/[.;]$/, '').trim();
+      if (/^None left\b/i.test(s)) { stored = true; return; }
+      s = s.replace(/^❄️?\s*in [^:]+:\s*one is ([^,]+),.*$/i, '→ ❄️ $1');
+      s = s.replace(/^[A-Za-z]+:\s*first make the ([a-z ]+?) jar:\s*(.*)$/i, function (x, n, rest) { return '🫙 ' + cap(n) + ' jar: ' + rest.replace(/,?\s*all ground$/i, '') + ' → ' + cap(n); });
+      if (simTip(s)) return;
+      var wk = /^([^A-Za-z]*)(?:([A-Za-z ]+): )?(Week \d+)['’]s frozen ([a-z ]+?)\s*→\s*(.+)$/.exec(s);
+      if (wk) { wk.splice(2, 0, ''); wk.shift(); wk[1] = wk[2] ? wk[2].split(' ').pop().toLowerCase() + ' ' : ''; wk[2] = wk[3]; wk[3] = wk[4]; wk[4] = wk[5]; go('box', s0); add([{ n: wk[2] + ' ' + wk[1] + wk[3], e: '🧊', box: { label: wk[2] + ' ' + wk[3], where: 'freezer' }, at: 0 }], s0); var wd = simDest(wk[4]); if (wd.to.length) P.push({ k: 'out', to: wd.to, src: s0 }); return; }
+      // "Chop 1 bunch kothimir: a handful → breakfast mix, the rest …"
+      s = s.replace(/^([^:→]+):\s*(a handful|a few|a little|half|\d+[½¼¾⅓⅔]? \w+)\s*→\s*([^,·]+)/i, function (x, a, q, d) { return a + ' → ' + d.trim() + ' ' + q; });
+      // "Half → Wednesday chutney, half → ❄️ cubes for Week 4"
+      s = s.replace(/\b[Hh]alf\s*→\s*([^,]+),\s*half\s*→\s*(.+)$/, function (x, a, b) { return '→ ' + a.trim() + ' half · ' + b.trim() + ' half'; });
+      s = s.replace(/^([^A-Za-z]*)(Puree|Purée|Blend|Make|Mix) the ([a-z ]+):\s*/i, function (x, e, vb, what) { dish = what; return e + vb + ' '; });
+      // "X: …" at the start: a box, a dish, a spice packet, or the thing to wash
+      var h = /^([^:]{2,60}):\s+(.*)$/.exec(s);
+      var hw = ((/^[^A-Za-z]*([A-Za-zé]+)/.exec(h ? h[1] : '') || [])[1] || '').toLowerCase();
+      if (h && !/→/.test(h[1]) && /^[A-Za-z]/.test(h[1].replace(/^[^\w½¼¾⅓⅔]+/, '')) && (!SIM_VERB[hw] || /^[^A-Za-z]*Dry goods(?: and jars)?$/i.test(h[1]))) {
+        var hd = h[1].replace(/^[^A-Za-z]+/, '').trim(), hb = null, emo = h[1].replace(/[A-Za-z].*$/, '');
+        cat.forEach(function (b) { if (!hb && b.re.test(hd) && b.label.length >= hd.length - 1) hb = b; });
+        if (!hb && new RegExp('^(?:' + SIM_DAYS + '|Tonight)\\b', 'i').test(hd) && !/pudi$/i.test(hd)) hb = { label: cap(hd), where: 'fridge' };
+        flush();
+        if (/pudi$/i.test(hd)) { // a spice packet: measure each spice in, fold it
+          go('pudi', s0); station = '';
+          P.push({ k: 'add', items: simItems(h[2], cat), src: s0, title: hd });
+          P.push({ k: 'prep', verb: 'fold', how: 'tap', n: 3, src: s0 });
+          return;
+        }
+        if (/^Dry goods(?: and jars)?$/i.test(hd)) {
+          var dm, dre = /([A-Z][a-z]+ [a-z][a-z ]*?) \(([^)]*)\)/g;
+          while ((dm = dre.exec(s0))) { go('box', dm[0]); station = ''; P.push({ k: 'add', items: simItems(dm[2], cat), src: dm[0], title: dm[1] }); }
+          return;
+        }
+        if (hb) { box = hb; s = emo + h[2]; if (!P.length) station = ''; }
+        else if (/^Sauté$/i.test(hd)) { go('ip', s0); P.push({ k: 'mode', v: 'saute', src: s0 }); mode = 'saute'; s = h[2]; }
+        else if (/^(Disc|Dough)$/i.test(hd)) s = emo + hd + ' ' + h[2]; // keeps the Ninja attachment
+        else if (/\b(wash|pick|keep)\b/i.test(h[2]) && !/^(Tadka|Optional|Instead)$/i.test(hd)) { // "Bhendi: wash and dry it → …"
+          var pa = h[2].split('→'), nm = hd.toLowerCase();
+          pa[0] = pa[0].replace(/\b(\d+ (?:small |big )?)ones\b/, '$1' + nm);
+          if (pa[0].indexOf(nm) < 0) pa[0] = / it\b/.test(pa[0]) ? pa[0].replace(/ it\b/, ' ' + nm) : /\bthe \w+/.test(pa[0]) ? pa[0] : pa[0].replace(/\s*$/, ' ' + nm + ' ');
+          s = emo + pa.join('→');
+        } else { // a dish's name, or "Tadka:"
+          s = emo + h[2];
+          if (/^(Tadka|Bagaar|Tempering|Chhonk)$/i.test(hd)) { tadka = true; if (!SIM_HEAT[station]) { go(/🍲/.test(emo) ? 'ip' : 'stove', s0, !/🔥|🍲/.test(emo)); lastHeat = station; } }
+          if (!/^(Tadka|Optional|Instead)$/i.test(hd)) { dish = hd; if (!P.length) station = ''; if (/🫙/.test(emo)) { go('jar', s0); s = h[2]; } }
+          s = s.replace(/(\d+[½¼¾⅓⅔]? (?:bunch(?:es)?|cups?|handfuls?))(?=\s*→|\s*$|,)/, '$1 ' + hd.toLowerCase());
+          var hdEmo = /💨/.test(emo) ? 'af' : /🍲/.test(emo) ? 'ip' : /🔥/.test(emo) ? 'stove' : '';
+          if (hdEmo && SIM_VERB[(/^([A-Za-z]+)/.exec(h[2]) || [])[1] ? (/^([A-Za-z]+)/.exec(h[2]) || [])[1].toLowerCase() : ''] && !SIM_HEAT[SIM_VERB[(/^([A-Za-z]+)/.exec(h[2]) || [])[1].toLowerCase()]]) { s = h[2]; hdSt = hdEmo; }
+        }
       }
-    }
-    re = /(\d{3})°F/g;
-    while ((m = re.exec(t))) {
-      var tv = m[1], L = TEMPS.slice(); if (L.indexOf(tv) < 0) { L.push(tv); L.sort(); }
-      var ti = L.indexOf(tv);
-      add('temp', 'How hot?', tv + '°F', [L[ti + 1], L[ti - 1], L[ti + 2], L[ti - 2]].filter(Boolean).map(function (x) { return x + '°F'; }), blankIn(t, m.index, m.index + m[0].length), 'It’s ' + tv + '°F.');
-    }
-    re = /(\d+(?:–\d+)?) ?(min|sec)\b/g;
-    while ((m = re.exec(t))) if (fresh(m.index)) {
-      add('time', /Pressure Cook\s*$/.test(t.slice(0, m.index)) ? 'How long under pressure?' : 'How long?', m[1] + ' ' + m[2], nearTime(m[1], m[2], r), blankIn(t, m.index, m.index + m[0].length), 'It’s ' + m[1] + ' ' + m[2] + '.');
-    }
-    re = new RegExp(AMT_RE.source, 'g');
-    while ((m = re.exec(t))) if (fresh(m.index) && !/^(each|it|them|more|the|a|an)$/i.test(m[3])) {
-      var u = m[2].trim(); u = u === '-inch' ? u : u.replace(/^(cup|handful|big spoon)s$/, '$1').replace(/^(pinch|bunch)es$/, '$1');
-      var w = near(m[1], u === '-inch' ? 'inch' : u).map(function (x) { return amtText(x, u); });
-      if (/^tb?sp$/.test(u) && r() < 0.5) w[1] = amtText(m[1], u === 'tsp' ? 'tbsp' : 'tsp'); // the classic mix-up
-      add('amt', 'How much ' + m[3] + '?', amtText(m[1], u), w, blankIn(t, m.index, m.index + m[1].length + m[2].length), 'It’s ' + amtText(m[1], u) + ' ' + m[3] + '.');
-    }
-    re = new RegExp(CNT_RE.source, 'g');
-    while ((m = re.exec(t))) if (fresh(m.index)) {
-      var noun = (m[2] || '') + m[3];
-      add('cnt', 'How many ' + pl(noun) + '?', m[1], near(m[1], 'n'), blankIn(t, m.index, m.index + m[1].length), 'It’s ' + m[1] + ' ' + noun + '.');
-    }
-    return (st._qs = qs);
+      s = s.replace(/(\d+) green and (\d+) black (cardamoms?|elaichi)/i, '$1 green cardamom, $2 black cardamom').replace(/^(Roti|Parathas?|Naan|Chapatis?) from (.*dough)$/i, 'Roll $2 into $1');
+      // "1 tbsp each of ginger and garlic" → both, measured
+      s = s.replace(/(\d+[½¼¾⅓⅔]?|[½¼¾⅓⅔])( (?:tsp|tbsp|cups?|g)) each of (black|white|red|green|yellow) and (black|white|red|green|yellow)((?: (?!and\b)[a-z]+){1,2})/gi, function (x, q, u, a, b, n) { return q + u + ' ' + a + n + ' and ' + q + u + ' ' + b + n; });
+      s = s.replace(/(\d+[½¼¾⅓⅔]?|[½¼¾⅓⅔])( (?:tsp|tbsp|cups?|g)) each of ([a-z]+(?: [a-z]+)?(?:(?:, | and )[a-z]+(?: (?!and\b)[a-z]+)?)+)/gi, function (x, q, u, list) { return list.split(/, | and /).map(function (n) { return q + u + ' ' + n; }).join(', '); });
+      // "For tonight's slaw, 3 cups cabbage and 1 carrot" → into tonight's box
+      s = s.replace(/^For (tonight['’]s|the) ([\w ]+?),\s*(.+)$/i, function (x, w, n, rest) { return rest + ' → ' + (/tonight/i.test(w) ? 'tonight' : n); });
+      // "lift out and 🌀 Chop …", "In the same oil, fry …"
+      var same = /^in the same (?:oil|pan|pot|ghee)\b/i.test(s.replace(/^[^A-Za-z]+/, '')), lifted = /^lift (?:it|them) out and\b/i.test(s) ? lastNoun : '';
+      s = s.replace(/^([^A-Za-z]*)in the same (?:oil|pan|pot|ghee)\b,?\s*/i, '$1').replace(/^(?:lift (?:it |them )?out|take (?:it |them )?out|remove)(?: and|,)\s*/i, '');
+      if (lastNoun) s = s.replace(/\b(\d+) more\b/, '$1 ' + lastNoun); // "Chop 9 more"
+      if (lastNoun) s = s.replace(/^Keep (\d+) whole for (?:the )?([a-z ]+)$/i, function (x, a, b) { return 'Keep ' + a + ' ' + lastNoun + ' whole → ' + b; });
+      if (lastNoun) s = s.replace(/^Keep (\d+) whole for (?:the )?([a-z ]+?) and (\d+) for (?:the )?([a-z ]+)$/i, function (x, a, b, c2, e) { return 'Keep ' + (+a + +c2) + ' ' + lastNoun + ' whole → ' + b + ' ' + a + ' · ' + e + ' ' + c2; });
+      if (!/→/.test(s)) s = s.replace(new RegExp('\\binto ((?:' + SIM_DAYS + ')(?:\'s|’s)? [a-z][a-z ]*)$', 'i'), '→ $1');
+      // split at "then", "; add" and "…, and 🟧 dice"
+      s.split(/,?\s+then\s+(?!quick release)|;\s*(?=add\b)|,\s+(?=add\b)|,\s*and\s+(?=🟧|🔪|🌀|dice\b|soak\b|keep\b|chop\b|fill\b|stir in\b)|,\s*and\s+(?=[\d½¼¾⅓⅔][^→]*→)|\s+and\s+(?=(?:mix|toss|fluff|whisk|mash)\b)|,?\s+and\s+(?=🌀|🔥|🍲|💨|🔪|🟧|✂)|,\s*(?=🌀|🔥|🍲|💨|🔪|🟧|✂)|,\s*(?=(?:toss|coat|brush|spray)\b|\d{3}°F)/i).forEach(function (c) {
+        if (stored) return;
+        var n0 = P.length, soft = 0;
+        if (lastDest && /^stir in\b/i.test(c) && SIM_HOW[station] && !/→/.test(c)) { c = c + ' → ' + lastDest; go('box', c); }
+        var arrow = c.split('→'), body = arrow[0], dest = arrow.length > 1 ? simDest(arrow.slice(1).join('→')) : null;
+        if (dest) lastDest = arrow.slice(1).join('→').trim();
+        var lc = body.replace(/^[^A-Za-z]+/, '').replace(/^(?:roughly|finely|thinly|gently|quickly|lightly|then)\s+/i, ''), verb = (/^([A-Za-zé]+)/.exec(lc) || [])[1], v = verb ? verb.toLowerCase() : '';
+        if (v === 'pick' && /\bwash\b/i.test(body)) v = 'wash';
+        if (/^(pan|flash|shallow|deep|stir)$/.test(v) && /^[A-Za-z]+-fry/i.test(lc)) v = 'fry';
+        if (v === 'dry' && /^dry-roast/i.test(lc)) v = 'roast';
+        var v2 = /^(?:peel|wash|trim|deseed|slit|halve)(?:,| and) (\w+)/i.exec(lc); if (v2 && SIM_VERB[v2[1].toLowerCase()] && !/^(wash|dry)$/i.test(v2[1])) v = v2[1].toLowerCase();
+        if (v === 'keep' && !dest && !/\d/.test(body)) { lost.push(c); return; }
+        if (/^move\b/i.test(lc) && /🧊|❄/.test(c)) { // "move X to 🧊"
+          var mv = simItems(body, cat).filter(function (x) { return x.box || /frozen|corn/.test(x.n); }).map(function (x) { return { n: cap(x.n), where: /🧊/.test(c) ? 'fridge' : 'freezer' }; });
+          if (mv.length) P.push({ k: 'store', q: mv, src: c }); else lost.push(c);
+          return;
+        }
+        // which station
+        var sx = /🌀\s*Disc|^Disc\b/.test(body) ? 'disc' : /🌀\s*Dough|^Dough\b/.test(body) ? 'dough' : /🌀/.test(body) ? 'blade' : /✂/.test(body) ? 'pull' :
+          /🟧/.test(body) ? 'dicer' : /🔪/.test(body) ? 'knife' : /💨/.test(body) ? 'af' : /🍚/.test(body) ? 'rc' : /🍲|^Sauté(?![A-Za-z])|Pressure Cook(?!er)/.test(body) ? 'ip' :
+          /🔥/.test(body) ? 'stove' : /🧁/.test(body) && /muffin cups/.test(body) ? 'tray' : '';
+        if (!sx && v === 'fill' && /muffin cups/.test(body)) sx = 'tray';
+        if (!sx && same && lastHeat) sx = lastHeat;
+        if (!sx && v === 'drain' && /\b(onto|over)\b/i.test(body) && lastHeat) sx = lastHeat;
+        if (/\bpressure cooker\b|\bwhistles?\b/i.test(body) && !/🍲|Pressure Cook(?!er)/.test(body)) sx = 'pc';
+        if (!sx && /\bair fryer\b/i.test(body)) sx = 'af';
+        if (!sx && /\b(?:in|on|the) (?:a )?(?:tawa|kadai|wok|frying pan)\b/i.test(body)) sx = 'stove';
+        if (!sx && v && SIM_VERB[v] && !(v === 'fill' && !/jars?/.test(body))) {
+          var want = SIM_VERB[v];
+          if (want === 'bowl' && /^(stir|toss|mix|whisk|mash|fluff|shred|brush|coat|spoon|layer|spray)$/.test(v) && (SIM_HEAT[station] || /^(jar|tray|box|bag)$/.test(station))) want = station; // "stir in", "toss" where it's cooking
+          if (want === 'stove' && (station === 'ip' || station === 'stove' || station === 'pc')) want = station;
+          if ((/^(drizzle|brush|spray|sprinkle|garnish|baste|flip|turn|top)$/.test(v) || /^(grate|crumble|squeeze) in\b/i.test(lc)) && SIM_HEAT[station]) want = station;
+          if ((v === 'cook' || v === 'warm') && SIM_HEAT[station]) want = station;
+          if (want === 'knife' && SIM_CAN[station] && SIM_CAN[station].test(v)) want = station; // "Chop 9 more" at the Ninja
+          sx = want;
+        }
+        if (!sx && /\d{3}°F/.test(body)) sx = hdSt || 'af';
+        var fat = /^[^A-Za-z]*(?:\d+[½¼¾⅓⅔]?|[½¼¾⅓⅔])?\s*(?:tsp|tbsp|cups?|big spoons?)?\s*(?:of )?(oil|ghee|butter|desi ghee)\b/i.test(body);
+        if (!sx && !SIM_HEAT[station] && (fat || /\buntil\b|\d\s*min\b/i.test(body)) && !SIM_VERB[v]) { sx = lastHeat || 'stove'; soft = 1; }
+        if (!sx && hdSt && (/\d{3}°F/.test(body) || simMins(body))) sx = hdSt;
+        if (!sx && SIM_HEAT[station] && /\bto the (?:chicken|meat|mutton|beef|dal|curry|gravy|pot|rice|keema)\b/i.test(body)) { var other = heats.filter(function (h) { return h !== station; }).pop(); if (other) sx = other; }
+        if (!sx && /^(add|finish|near the end|meanwhile|optional|switch on|stir in)\b/i.test(lc)) sx = (/^(blade|disc|pull|dicer|knife|sink|board)$/.test(station) && lastHeat) || station || lastHeat || 'stove';
+        var items = simItems(body.replace(/\bwith no [a-z]+/gi, '').replace(/,?\s*spooning [^,]*/gi, '').replace(/\b(?:to |in |into )?the same (?:oil|ghee|pan|pot)\b/gi, '').replace(/\buntil\b[^,:]*/i, '').replace(/\b(scrape|lid on)\b.*$/i, '').replace(/\binto (?:(?:small|thin|thick|big|bite-size|equal|\d+-inch|\d+-cm|¼-inch|½-inch) )?(?:rings|squares|pieces|chunks|cubes|florets|bites|discs|strips|wedges|halves|quarters|rotis?|parathas?|naan|balls|dough balls|(?:a )?(?:smooth )?paste|a spoon of paste|slices|sticks|batons)\b/i, '').replace(/\bto the [a-z]+\b/gi, '').replace(/\binto a bowl of\b/i, 'with'), cat)
+          .filter(function (x) { return !(x.loose && /^(water|oil)$/i.test(x.n) && /\bthe oil separates\b/.test(body)); });
+        if (!sx && items.length) sx = station || 'bowl';
+        if (sx) go(sx, c, soft);
+        if (station === 'ip' && /Sauté(?![A-Za-z])/.test(body) && !/Pressure Cook/i.test(body) && mode !== 'saute') { P.push({ k: 'mode', v: 'saute', src: c }); mode = 'saute'; }
+        if (/^move\b/i.test(lc)) { // "move X to 🧊"
+          var mv = items.filter(function (x) { return x.box || /frozen|corn/.test(x.n); }).map(function (x) { return { n: cap(x.n), where: /🧊/.test(c) ? 'fridge' : 'freezer' }; });
+          if (mv.length) P.push({ k: 'store', q: mv, src: c });
+          return;
+        }
+        if (/^(skim|drain|lift|remove|discard|turn off|flip|press|turn)\b/i.test(lc) && !/\b(onto|into)\b/i.test(body)) items = [];
+        if (v === 'drain' && /\b(onto|over)\b/i.test(body) && SIM_HEAT[station]) { P.push({ k: 'prep', verb: 'drain', how: 'tap', n: 3, src: c }); return; }
+        if (lifted && SIM_HOW[station]) { items.unshift({ n: 'the ' + lifted, e: simEmoji(lifted), at: 0, made: 1 }); lifted = ''; }
+        if (/^add (them|it)\b/i.test(lc) && /^(puree|purée|blend)$/.test(lastVerb)) items.unshift({ n: 'the purée', e: '🥣', at: 0, made: 1 });
+        items.forEach(function (x) { if (/^(in|into|on|for|to|with|at|a|an)\b/i.test(x.n)) x.n = box ? box.name || box.label : lastNoun || 'it'; });
+        if (station === 'board') items = items.filter(function (x) { return !/^(inch|cm)$/.test(x.u || ''); });
+        if (box) items = items.filter(function (x) { return !(x.box && x.box.label === box.label); }); // a box can't go into itself
+        // in it goes
+        var ins = items.filter(function (x) { return !(dest && x.box && dest.to.some(function (d) { return d.n.toLowerCase() === x.n.toLowerCase(); })) && !(v === 'fill' && /^(jars?|oats)$/i.test(x.n)); });
+        add(ins, c);
+        ins.forEach(function (x) { if (!x.box && x.v && x.u === '' && !x.loose) lastNoun = x.n.replace(/^((small|big|medium|whole|ripe|fresh|large|sliced|chopped) )+/, ''); });
+        // the prep you do with your hands or a tool
+        var how = SIM_HOW[station], pv = v;
+        if (how && !SIM_VERB[v] && v !== 'disc' && v !== 'dough' && lastVerb && ins.length && dest) pv = lastVerb; // "For tonight's slaw, 3 cups cabbage …": same again
+        if (how && pv && (SIM_VERB[pv] || pv === 'disc' || pv === 'dough') && !SIM_HEAT[station] && !/^(add|serve|fill|keep)$/.test(pv)) {
+          var pn = /in (\d+)(?:\s*[–-]\s*(\d+))? pulses/i.exec(body);
+          P.push({ k: 'prep', verb: pv, how: how, n: pn ? +(pn[2] || pn[1]) : how === 'push' || how === 'press' ? Math.max(1, Math.min(8, ins.reduce(function (t, x) { return t + (x.loose || x.box ? 0 : x.u === '' && qty(x.v) ? Math.ceil(qty(x.v)) : 1); }, 0) || 2)) : how === 'pull' ? 10 : 6, src: c });
+          lastVerb = pv;
+        } else if (v === 'fill') P.push({ k: 'prep', verb: 'fill', how: 'tap', n: Math.max(1, Math.min(6, +((/(\d+)/.exec(body) || [])[1] || 2))), src: c });
+        else if (SIM_HEAT[station] && /^(whisk|mash|stir|toss|fluff|shred|brush|scrape|flip|mix)$/.test(v) && !simMins(body) && !/\buntil\b/i.test(body)) P.push({ k: 'prep', verb: v, how: 'tap', n: 5, src: c });
+        // cooking
+        if (SIM_HEAT[station]) {
+          lastHeat = station;
+          if (heats.indexOf(station) < 0) heats.push(station);
+          var tm = simMins(body.replace(/natural release.*$/i, '').replace(/Pressure Cook \d+ min/i, '')), cue = /\buntil (.+)$/i.exec(body), ck = { k: 'cook', st: station, src: c };
+          var pcm = /Pressure Cook(?!er)(?: (\d+) min)?/i.exec(body), rel = /natural release(?: (\d+))?/i.exec(body), wh = /(\d+)(?:\s*[–-]\s*(\d+))? whistles?/i.exec(body);
+          if (wh) { ck.wh = [+wh[1], +(wh[2] || wh[1])]; mode = 'pc'; }
+          if (/\bmedium[- ]low\b/i.test(body)) ck.heat = 'medium-low'; else if (/\bmedium[- ]high\b/i.test(body)) ck.heat = 'medium-high';
+          else if (/\bon (?:very )?low\b|\blowest heat\b|\blow heat\b/i.test(body)) ck.heat = 'low'; else if (/\bon high\b|\bhigh(?:est)? heat\b/i.test(body)) ck.heat = 'high'; else if (/\bon medium\b/i.test(body)) ck.heat = 'medium';
+          if (/half-covered/i.test(body)) ck.lid = 'half'; else if (/\bcover(?:ed)?\b/i.test(body)) ck.lid = 'on';
+          if (/turning once|turn(?:ing)? halfway|shak(?:e|ing) halfway|min a side|minutes a side/i.test(body)) ck.turn = 1; else if (/no flipping/i.test(body)) ck.turn = -1;
+          if (/\bstirring\b|stir now and then/i.test(body)) ck.stir = 1;
+          var tp = /(\d{3})°F/.exec(body); if (tp) ck.temp = tp[1];
+          if (pcm) { ck.pc = pcm[1] ? +pcm[1] : (tm ? tm[1] : 5); ck.rel = rel ? (rel[1] ? +rel[1] : 'pin') : /quick release/i.test(body) ? 'quick' : ''; if (/quick release/i.test(body) && rel) ck.then = 'quick'; mode = 'pc'; }
+          else if (tm) ck.t = tm;
+          if (cue) ck.cue = cue[1].replace(/,.*$/, '').trim();
+          else { var adj = /\b(golden-brown|golden|brown|crisp|soft and golden|soft)\b/i.exec(body); if (adj && !tp) ck.cue = adj[1].toLowerCase(); }
+          if (!ck.t && !ck.cue && !pcm && !tp && !wh) {
+            if (/^(roast|toast|fry)$/.test(v)) ck.cue = 'golden';
+            else if (v === 'bake') ck.cue = 'baked through';
+            else if (v === 'warm') ck.cue = 'warmed through';
+            else if (v === 'thicken') ck.cue = 'it thickens';
+            else if (/\bbring (?:it )?to (?:a |the )?boil\b|^boil$/i.test(body.trim())) ck.cue = 'boiling';
+            else if (v === 'boil') ck.cue = ins.some(function (x) { return /egg/i.test(x.n); }) ? 'hard-boiled' : 'tender';
+            else if (v === 'cook' && station === 'rc') ck.rc = 1;
+            else if (tadka && fat) ck.cue = 'it sizzles';
+            else if (ck.lid) ck.cue = 'done';
+            else if (ck.heat) { P.push({ k: 'heat', v: ck.heat, src: c }); }
+          }
+          if (station === 'rc' && /switch on/i.test(body)) ck.rc = 1;
+          if (ck.t || ck.cue || ck.pc || ck.temp || ck.rc || ck.wh) {
+            if (station === 'ip' && !pcm && mode !== 'saute') { P.push({ k: 'mode', v: 'saute', src: c }); mode = 'saute'; }
+            P.push(ck);
+          }
+        }
+        // where it goes
+        if (dest) {
+          var boxes = dest.to.filter(function (d) { return d.n; });
+          boxes.forEach(function (d) { if (/^In\b/.test(d.n)) { var it = items.filter(function (x) { return !x.box; })[0]; d.n = it ? cap(it.n.replace(/^the /i, '')) + ' ' + d.n.toLowerCase() : d.n; } });
+          if (boxes.length) { P.push({ k: 'out', to: boxes, src: c, pool: simPool(items, boxes) }); if (box) outed[box.label] = 1; }
+          if (dest.place) { P.push({ k: 'store', q: [{ n: boxes.length ? boxes[boxes.length - 1].n : simName(box, items, dish), where: dest.place }], src: c }); stored = true; }
+        } else if (/🧊|❄/.test(c) && /\b(cool|lid on|overnight|until dinner)\b/i.test(c)) {
+          flush(); P.push({ k: 'store', q: [{ n: simName(box, items, dish), where: /🧊/.test(c) ? 'fridge' : 'freezer' }], src: c }); stored = true;
+        } else if (ins.length && !box) {
+          var fr = /\bfor the (samosas?|gravy|chops|filling|stuffing|raita|slaw|kababs?|cutlets?|rolls|patties|tikki|biryani|pulao)\b/i.exec(body);
+          if (fr) P.push({ k: 'out', to: [{ n: cap(fr[1]), c: '', q: null }], src: c });
+          else if (/\bfor tomorrow\b/i.test(body)) { P.push({ k: 'out', to: [{ n: 'For tomorrow', c: '', q: null }], src: c }); P.push({ k: 'store', q: [{ n: 'For tomorrow', where: 'fridge' }], src: c }); }
+        }
+        if (P.length === n0 && /[A-Za-z]{3}/.test(c)) lost.push(c);
+      });
+    });
+    flush();
+    return { phases: P, st: station, mode: mode, lost: lost, heats: heats };
   }
-  function nextQ(lv, i, r) { // "what's next?": the order of the steps
-    var S = lv.steps, ok = cue(S[i].text), prev = i ? cue(S[i - 1].text) : '', pool = [];
-    function put(x) { if (x && x !== ok && x !== prev && pool.indexOf(x) < 0) pool.push(x); }
-    [i + 1, i + 2, i + 3, i - 2, i - 3].forEach(function (j) { if (S[j]) put(cue(S[j].text)); });
-    if (pool.length < 2) { // a step from another night makes up three
-      var far = [];
-      G.levels.forEach(function (x) { if (x.seq && x !== lv) x.steps.forEach(function (y) { far.push(cue(y.text)); }); });
-      shuffled(far, r).forEach(put);
-    }
-    if (pool.length < 2) return null;
-    return { k: 'next', q: i ? 'What’s next?' : 'What do you do first?', a: [ok, pool[0], pool[1]],
-      ctx: i ? 'You’ve just done: <b>' + esc(prev) + '</b>' : 'Starting <b>' + esc(lv.title) + '</b>', why: '' };
+  function simName(box, items, dish) { // what to call the thing being put away
+    if (box) return box.label;
+    if (dish) return cap(dish);
+    var it = (items || []).filter(function (x) { return !x.box; })[0];
+    return it ? cap(it.n.replace(/^the /i, '')) : 'It';
   }
-  function stepQs(lv, i, recall, salt, mode) { // this time's questions about one step: one, or more for a long recipe
-    // mode: 'warm' (what comes next, only) or 'quick' (one detail)
-    var st = lv.steps[i], all = makeQs(st, G.n), r = seeded(st.id + ':' + salt), out = [];
-    var k = mode ? 1 : st.text.length < 120 ? 1 : st.text.length < 260 ? 2 : 3;
-    var nq = recall && lv.seq && mode !== 'quick' ? nextQ(lv, i, r) : null;
-    // a short step asks "what's next?" or a detail, taking turns from one go to the next; a long one asks both
-    if (nq && (mode === 'warm' || k > 1 || !all.length || (i + (parseInt(salt, 10) || 0)) % 2 === 0)) out.push(nq);
-    // a tool you haven't been asked about yet comes first; then one of each kind before a second of any
-    var tq = all.filter(function (q) { return q.k === 'tool'; })[0];
-    if (tq && !G.tools[tq.tool] && out.length < k) { out.push(tq); G.tools[tq.tool] = 1; }
-    var seen = {}, a1 = [], a2 = [];
-    shuffled(all, r).forEach(function (q) { if (q === tq) return; (seen[q.k] ? a2 : a1).push(q); seen[q.k] = 1; });
-    var rest = a1.concat(a2); if (tq && out.indexOf(tq) < 0) rest.push(tq);
-    while (out.length < k && rest.length) out.push(rest.shift());
-    return out.map(function (q) {
-      var o = shuffled([0, 1, 2], r);
-      return { k: q.k, tool: q.tool, q: q.q, a: o.map(function (j) { return q.a[j]; }), ok: o.indexOf(0), why: q.why, ctx: q.ctx };
+  function simPool(items, boxes) { // "Chop 8 onions → Monday 2 · Tuesday 4 · …": share them out
+    var cnt = items.filter(function (x) { return !x.box && x.u === '' && qty(x.v) > 1; });
+    if (cnt.length !== 1 || boxes.length < 2) return null;
+    var sum = 0, ok = boxes.every(function (b) { if (b.q == null) return false; sum += b.q; return true; });
+    return ok && Math.abs(sum - qty(cnt[0].v)) < 0.01 ? { n: cnt[0].n, e: cnt[0].e, total: qty(cnt[0].v) } : null;
+  }
+  function simLevel(lv, cat) { // every step of a level, with the station carried from one step to the next
+    var cur = { st: lv.sec === 'night' || /Tonight/.test(lv.label) ? '' : '', mode: '' };
+    return (lv.steps || []).map(function (st) {
+      var st0 = cur.st, r;
+      try { r = simStep(st, cat, cur); } catch (e) { r = { phases: [], st: cur.st, mode: cur.mode, lost: [], heats: cur.heats }; } // a step it can't read becomes one to read
+      cur = { st: r.st, mode: r.mode, heats: r.heats || cur.heats || [] };
+      return { st: st, st0: st0, phases: r.phases, lost: r.lost || [] };
     });
   }
-  function orderCard(lv, salt) { // the last challenge of a level: put the night's steps, or a recipe, in order
-    var r = seeded(lv.key + ':' + salt), items = null, title = 'Put the steps in order';
-    if (lv.seq && lv.steps.length >= 3) {
-      var cs = lv.steps.map(function (x) { return cue(x.text, 64); }), s0 = cs.length > 6 ? Math.floor(r() * (cs.length - 5)) : 0;
-      items = cs.slice(s0, s0 + 6);
-    } else if (lv.seq || /Cook|Marinate/.test(lv.key)) {
-      // a recipe whose sentences follow each other (not "Monday meat: … Friday meat: …")
-      var rs = [];
-      lv.steps.forEach(function (x) { var s = sentences(x.text); if (s.length >= 3 && !s.slice(1).some(function (y) { return /^[A-Z][^:]{0,30}:\s/.test(y); })) rs.push(s); });
-      if (rs.length) { var pick = rs[Math.floor(r() * rs.length)], s1 = pick.length > 6 ? Math.floor(r() * (pick.length - 5)) : 0; items = pick.slice(s1, s1 + 6); title = 'Put the recipe in order'; }
+  // The whole week: boxes made in one step and used in a later one are known everywhere
+  function simCompile(levels) {
+    var cat = simCatalogue(levels), out = {}, known = {};
+    cat.forEach(function (b) { known[b.label.toLowerCase()] = 1; });
+    function run() {
+      var res = {};
+      levels.forEach(function (lv) { if (lv.sec !== 'kit') simLevel(lv, cat).forEach(function (r) { res[r.st.id] = r; }); });
+      return res;
     }
-    if (!items || items.length < 3) return null;
-    for (var i = 0; i < items.length; i++) if (items.indexOf(items[i]) !== i) return null;
-    return { order: items, title: title };
+    out = run();
+    var added = 0, dayRe = new RegExp('^(' + SIM_DAYS + ') (.+)$');
+    Object.keys(out).forEach(function (id) {
+      out[id].phases.forEach(function (p) {
+        if (p.k !== 'out') return;
+        p.to.forEach(function (t) {
+          var m = dayRe.exec(t.n);
+          if (!m || known[t.n.toLowerCase()]) return;
+          known[t.n.toLowerCase()] = 1; added++;
+          cat.push({ label: t.n, day: m[1], name: m[2].toLowerCase(), where: 'fridge' });
+        });
+      });
+    });
+    if (added) { simSortCat(cat); out = run(); }
+    return { cat: cat, steps: out };
   }
-  function buildDeck(lv, memory) { // the cards for one go at a level
-    var g = state.game, salt = (g.pl[lv.key] || 0) + (memory ? 'w' : ''), deck = [];
-    G.tools = {};
+  // ----- Playing it: each real step, done at the counter -----
+  // Your stations, in the order they stand in your kitchen. They never move, so your hands learn where everything is.
+  var SIM_ROWS = [['Cook', ['stove', 'ip', 'pc', 'af', 'oven', 'rc']], ['Prep', ['knife', 'disc', 'blade', 'dough', 'pull', 'dicer', 'bowl', 'sink', 'board']],
+    ['Pack', ['box', 'bag', 'pudi', 'jar', 'tray', 'plate', 'dw']]];
+  var SIM_HEATS = [['low', 'Low'], ['medium', 'Medium'], ['high', 'High']];
+  var SIM_LIDS = [['off', 'No lid'], ['half', 'Half on'], ['on', 'Lid on']];
+  var SIM_MINS = '1 2 3 4 5 6 7 8 10 12 15 18 20 25 30 35 40 45 60'.split(' ');
+  var SIM_STAPLE = [['salt', '🧂'], ['oil', '🫒'], ['water', '💧'], ['haldi', '🟡'], ['ghee', '🧈'], ['lemon juice', '🍋'], ['GGP', '🫙']];
+  var SIM_DO = { wash: 'Rinse', dry: 'Pat dry', puree: 'Purée', disc: 'Slice', run: 'Run it', keep: 'Keep', jar: 'Fill the jar' };
+  var SIM_UNIT = { '': 'how many', tsp: 'tsp', tbsp: 'tbsp', cup: 'cups', g: 'g', kg: 'kg', ml: 'ml', cm: 'cm', inch: 'inch', handful: 'handfuls', pinch: 'pinches', bunch: 'bunches', 'big spoon': 'big spoons', L: 'litres' };
+  var SIM_SMOOTH = /^(puree|purée|blend|grind|crush)$/;
+  var SIM_VE = { mix: '🥄', stir: '🥄', toss: '🥄', whisk: '🥄', mash: '🥄', coat: '🥄', rub: '🥄', spoon: '🥄', layer: '🥄', shred: '🍴', fluff: '🍴', scrape: '🍴', fold: '🧂', fill: '🫙', jar: '🫙', bag: '🛍️',
+    run: '🫧', drain: '🫗', brush: '🖌️', spray: '💦', roll: '🫓', knead: '🫓', soak: '💧', break: '🥚', keep: '📦', flip: '🍳', serve: '🍽️' };
+  function simQ(v) { var q = qty(v); return q != null ? q : parseFloat(v); }
+  function simKit(s) { // the station you'd use for it in your kitchen
+    if (!s || !TOOL_KIT[s] || hasTool(s)) return s;
+    var k = toolFor(s);
+    return k === 'hands' ? 'bowl' : k;
+  }
+  function simSt(s) { return SIM_ST[s] || ['🧺', 'Your counter']; }
+  function simUsed() { // the stations this week's steps use
+    var u = {};
+    Object.keys(G.sim.steps).forEach(function (id) { G.sim.steps[id].phases.forEach(function (p) { if (p.k === 'go') u[simKit(p.st)] = 1; }); });
+    return u;
+  }
+  function simKitchen() { // your stations this week, row by row
+    var u = G.simUsed || {};
+    return SIM_ROWS.map(function (r) {
+      return [r[0], r[1].filter(function (s) { return !(TOOL_KIT[s] && !hasTool(s)) && (u[s] || /^(stove|knife|bowl|sink|box)$/.test(s)); })];
+    }).filter(function (r) { return r[1].length; });
+  }
+  function simHas(st) { var r = G.sim && G.sim.steps[st.id]; return !!(r && r.phases.length); }
+  function simCard(lv, i, hid) { var st = lv.steps[i]; return { c: st, lv: lv, i: i, sim: G.sim.steps[st.id] || null, hid: hid }; }
+  function simTasks(r, here) { // a step's phases, as the things to do, from where you're standing
+    var out = [], st = here || '', placed = false;
+    if (!r) return out;
+    r.phases.forEach(function (p) {
+      var t = JSON.parse(JSON.stringify(p));
+      if (p.k === 'go') { t.st = simKit(p.st); st = t.st; placed = true; out.push(t); return; }
+      // played on its own (a quick cook), a step starts where it really starts
+      if (!placed && p.k !== 'store' && r.st0) {
+        var s0 = simKit(r.st0);
+        if (s0 !== st && !(G.soft && SIM_HEAT[st] && SIM_HEAT[s0])) { out.push({ k: 'go', st: s0 }); st = s0; }
+        placed = true;
+      }
+      out.push(t);
+    });
+    return out;
+  }
+  function simSkip(t) { // things that don't apply where you're standing
+    if (t.k === 'go') return t.soft ? !!SIM_HEAT[G.here] : t.st === G.here;
+    if (t.k === 'mode') return G.here !== 'ip' || G.mode === 'saute';
+    return false;
+  }
+  function simKey(x) { return x.n.toLowerCase().replace(/^the /, ''); }
+  function simLabel(x) { return x.box ? x.n : cap(x.n); }
+  function simMeasured(x) { return !!x.v && !x.loose && !isNaN(simQ(x.v)); }
+  function simTray(E, t) { // what's on the counter: the right things, and a few that aren't, or not yet
+    var r = seeded(E.c.id + ':' + E.ti + ':' + (state.game.pl[E.lv.key] || 0)), have = {}, later = [], near = [], far = [], days = {};
+    t.items.forEach(function (x) { have[simKey(x)] = 1; if (x.box && x.box.day) days[x.box.day] = 1; });
+    function put(x, list) { var k = simKey(x); if (have[k]) return; have[k] = 1; list.push(x); }
+    E.tasks.slice(E.ti + 1).forEach(function (u) { if (u.k === 'add') u.items.forEach(function (x) { put(x, later); }); });
+    (E.lv.steps || []).forEach(function (s2) { var r2 = G.sim.steps[s2.id]; if (r2) r2.phases.forEach(function (p) { if (p.k === 'add') p.items.forEach(function (x) { put(x, near); }); }); });
+    G.sim.cat.forEach(function (b) { if (days[b.day]) put({ n: b.label, e: '📦', box: b }, near); });
+    SIM_STAPLE.forEach(function (s) { put({ n: s[0], e: s[1] }, far); });
+    var k = Math.max(3, Math.min(5, 9 - t.items.length)), odd = shuffled(later, r).slice(0, 2), isLater = {};
+    odd.forEach(function (x) { isLater[simKey(x)] = 1; });
+    odd = odd.concat(shuffled(near, r).slice(0, k - odd.length));
+    odd = odd.concat(shuffled(far, r).slice(0, k - odd.length));
+    return shuffled(t.items.map(function (x, i) { return { x: x, i: i, ok: 1 }; }).concat(odd.map(function (x) { return { x: x, later: !!isLater[simKey(x)] }; })), r);
+  }
+  function simLadder(x) { // the amounts to choose from, a row per unit, with the right one among them
+    var u = x.u || '', rows = u === 'tsp' || u === 'tbsp' ? ['tsp', 'tbsp'] : [u];
+    return rows.map(function (ru) {
+      var L = (SCALE[ru] || SCALE.n).split(' ');
+      if (ru === u) [x.v, x.lo].forEach(function (v) { if (v && L.indexOf(v) < 0) L.push(v); });
+      L.sort(function (a, b) { return simQ(a) - simQ(b); });
+      return [ru, L];
+    });
+  }
+  function simAmtOK(x, v, u) {
+    if ((u || '') !== (x.u || '')) return false;
+    var q = simQ(v), hi = simQ(x.v), lo = x.lo ? simQ(x.lo) : hi;
+    return q >= lo - 1e-6 && q <= hi + 1e-6;
+  }
+  function simAmtText(v, u) { return u ? v + ' ' + u : '×' + v; }
+  function simBoxEmo(n) { return /^Tonight/i.test(n) ? '🍽️' : /^Garnish/i.test(n) ? '🌿' : /^Breakfast/i.test(n) ? '🥣' : '📦'; }
+  function simBoxes(E, t) { // the boxes on the counter: the right ones and a few others
+    var r = seeded(E.c.id + ':o' + E.ti), have = {}, near = [], far = [], days = {};
+    t.to.forEach(function (d) { have[d.n.toLowerCase()] = 1; var m = new RegExp('^(' + SIM_DAYS + ')\\b').exec(d.n); if (m) days[m[1]] = 1; });
+    G.sim.cat.forEach(function (b) { var k = b.label.toLowerCase(); if (have[k]) return; have[k] = 1; (days[b.day] ? near : far).push(b.label); });
+    var k = Math.max(2, Math.min(4, 6 - t.to.length)), odd = shuffled(near, r).slice(0, k);
+    odd = odd.concat(shuffled(far, r).slice(0, k - odd.length));
+    return shuffled(t.to.map(function (d, i) { return { n: d.n, i: i, ok: 1 }; }).concat(odd.map(function (n) { return { n: n }; })), r);
+  }
+  function simHeatOK(want, v) {
+    return want === v || (want === 'medium-low' && (v === 'low' || v === 'medium')) || (want === 'medium-high' && (v === 'medium' || v === 'high'));
+  }
+  function simRelOpts(t) {
+    var n = typeof t.rel === 'number' ? t.rel : 10, o = [['pin', 'Natural: wait for the pin to drop'], ['quick', 'Quick release, straight away']];
+    [n, n === 5 ? 10 : 5].forEach(function (x) { o.push(['n' + x, 'Natural ' + x + ' min, then release the rest']); });
+    return o;
+  }
+  function simRelOK(t, v) { return t.rel === 'pin' ? v === 'pin' : t.rel === 'quick' ? v === 'quick' : v === 'n' + t.rel; }
+  function simKind(t) { // how a cook plays
+    if (t.pc != null) return 'pressure';
+    if (t.wh) return 'whistle';
+    if (t.rc) return 'rice';
+    if ((G.here === 'af' || G.here === 'oven') && (t.temp || t.t)) return 'set';
+    if (!t.t && !t.cue) return 'quick';
+    return 'watch';
+  }
+  function simNeed(t) { return t.t ? t.t[2] : t.cue ? 'until ' + t.cue : ''; }
+  function simClock(m) { var s = Math.max(0, Math.round(m * 60)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  // ----- the step, one thing at a time -----
+  function simBegin() { // set up the card you're on
+    var E = G.deck[G.i]; if (!E || !E.c || !E.c.id) return;
+    E.tasks = simTasks(E.sim, G.here); E.ti = 0; E.slips = 0; E.peek = false; E.done = false; E.xp = 0; E.say = ''; E.mood = '';
+    if (!E.tasks.length) { E.tasks = null; return; } // nothing to do at the counter: read it
+    simEnter(E);
+  }
+  function simEnter(E) { // the next thing to do, skipping what doesn't apply where you're standing
+    while (E.ti < E.tasks.length && simSkip(E.tasks[E.ti])) E.ti++;
+    E.miss = 0; E.u = {};
+    var t = E.tasks[E.ti];
+    if (!t) { simFinish(E); return; }
+    if (t.k === 'add') E.u.tray = simTray(E, t);
+    else if (t.k === 'out') { E.u.opts = simBoxes(E, t); E.u.got = {}; }
+    else if (t.k === 'store') E.u.at = 0;
+    else if (t.k === 'cook') {
+      if (t.rc && G.here !== 'rc') { delete t.rc; t.t = [8, 10, '8–10 min']; t.cue = 'just tender'; } // rice on the stove
+      E.u.kind = simKind(t); E.u.set = {};
+    } else if (t.k === 'prep') {
+      var how = SIM_HOW[G.here] || t.how || 'tap', n = t.n || 5;
+      if (how === 'tap' && n < 4) n = 4;
+      E.u.how = how; E.u.n = how === 'pull' ? 10 : n; E.u.c = 0; E.u.p = 0;
+      E.u.z = how === 'hold' ? [0.75, 1] : SIM_SMOOTH.test(t.verb) ? [0.82, 1] : [0.5, 0.8];
+    }
+    if (t.k !== 'go' && !G.tipped[G.here] && TOOL_TIP[G.here] && E.mood !== 'oops') { G.tipped[G.here] = 1; E.say = TOOL_TIP[G.here]; E.tip = 1; }
+  }
+  function simFinish(E) { // the step's done: remember how it went
+    var g = state.game, id = E.c.id;
+    E.done = true; E.mood = 'yes';
+    if (E.slips >= 2) { g.mem[id] = 0; G.bad[id] = 1; }
+    else if (!E.slips && !E.peek && !G.bad[id] && !G.up[id]) { g.mem[id] = Math.min(3, (g.mem[id] || 0) + 1); G.up[id] = 1; }
+    else if (!E.hid && !g.mem[id] && E.slips <= 1) g.mem[id] = 1;
+    E.say = !E.slips && !E.peek ? (E.hid ? 'From memory, without a slip. That one’s sticking!' : 'Done without a slip! Next time it’s from memory.')
+      : E.slips >= 2 ? 'Done! It shows the step again next time, so you can learn it.' : 'Done! Read the step once more, then carry on.';
+  }
+  function simSlip(E, say, flash) { // a mistake: no XP for this one, and the combo starts again
+    E.miss++; E.slips++; G.combo = 0; G.clean = false; E.say = say; E.mood = 'oops'; E.tip = 0; G.flash = flash || 'x';
+    blip('no'); if (navigator.vibrate) navigator.vibrate([30, 40, 30]);
+  }
+  function simGood(E, say) { E.say = say || line('yes', 'y' + G.i + ':' + E.ti + ':' + Math.random()); E.mood = 'yes'; E.tip = 0; }
+  function simScore(E, stat) { // one thing done: XP, the combo and the trophies
+    var right = !E.miss, g = state.game;
+    G.asked++; award(stat, right, E.peek);
+    E.xp += G.last; G.pop = (G.pop || 0) + G.last; E.miss = 0;
+    if (right && E.mood !== 'yes') simGood(E);
+    var won = checkTrophies(g); G.won = G.won.concat(won);
+    won.forEach(function (t) { toast('🏆 New trophy: ' + t[2], 3000); });
+    save(); blip(right ? (G.combo >= 3 ? 'combo' : 'ok') : 'tick');
+  }
+  function simDoneTask(E, stat) { simScore(E, stat); E.ti++; simEnter(E); } // …then the next thing
+  function simPut(e) { G.pot.push(e); if (G.pot.length > 14) G.pot.shift(); G.potNew = 1; }
+  // ----- what each tap does -----
+  function simAct(E, t, a, b) {
+    var u = E.u, hint;
+    if (t.k === 'go' && a === 'go') {
+      var s = b.getAttribute('data-s'), ok = t.soft ? !!SIM_HEAT[s] : s === t.st;
+      if (!ok) { simSlip(E, (E.hid && !E.peek ? 'Not there. Where does this happen? ' : 'Not there. The step shows where. ') + (E.miss >= 2 ? 'Try the glowing one.' : ''), 'go:' + s); return; }
+      if (G.here !== s) { G.pot = []; G.heat = ''; G.lid = ''; G.mode = ''; }
+      G.here = s; G.soft = !!t.soft; simGood(E, 'At the ' + simSt(s)[1].replace(/^Ninja · /, 'Ninja, ') + '.'); blip('pop');
+      simDoneTask(E, 'tool'); return;
+    }
+    if (t.k === 'mode' && a === 'mode') {
+      if (b.getAttribute('data-v') !== 'saute') { simSlip(E, 'Not that one: you fry first, with the lid off.', 'mode:' + b.getAttribute('data-v')); return; }
+      G.mode = 'saute'; simDoneTask(E, ''); return;
+    }
+    if (t.k === 'heat' && a === 'heat') {
+      var hv = b.getAttribute('data-v');
+      if (!simHeatOK(t.v, hv)) { simSlip(E, 'Not that heat.', 'heat:' + hv); return; }
+      G.heat = hv; simDoneTask(E, 'time'); return;
+    }
+    if (t.k === 'add') {
+      if (a === 'it') {
+        var j = +b.getAttribute('data-j'), y = u.tray[j];
+        if (!y || y.done || y.off) return;
+        if (!y.ok) { y.off = 1; simSlip(E, y.later ? 'Not yet: that goes in later.' : 'That doesn’t go in this one.', 'it:' + j); return; }
+        if (simMeasured(y.x)) { u.pick = j; u.tries = 0; E.say = ''; return; }
+        simTake(E, t, y, '');
+        return;
+      }
+      if (a === 'pickx') { u.pick = null; return; }
+      if (a === 'amt' && u.pick != null) {
+        var P = u.tray[u.pick], v = b.getAttribute('data-v'), un = b.getAttribute('data-u');
+        if (!simAmtOK(P.x, v, un)) {
+          u.tries++;
+          simSlip(E, (un !== (P.x.u || '') && (un === 'tsp' || un === 'tbsp') ? 'Check the spoon: teaspoon or tablespoon?' : 'Not quite that much.') + (u.tries >= 2 ? ' The right one is glowing.' : ''), 'amt:' + un + ':' + v);
+          return;
+        }
+        if (!u.tries) { var s2 = state.game.st; s2.amt = (s2.amt || 0) + 1; }
+        u.pick = null; simTake(E, t, P, simAmtText(v, un));
+        return;
+      }
+      return;
+    }
+    if (t.k === 'prep') {
+      if (a === 'tap') {
+        u.c++; blip('tick'); G.potNew = 1;
+        if (navigator.vibrate) navigator.vibrate(8);
+        if (u.c >= u.n) { simGood(E, 'Done!'); simDoneTask(E, ''); }
+        return;
+      }
+      if (a === 'pull') { u.c++; blip('tick'); return; }
+      if (a === 'pulldone' && u.c) {
+        if (u.c < u.n - 2) { E.say = 'Still in chunks. A few more pulls.'; E.mood = 'think'; return; }
+        if (u.c > u.n + 3) { simSlip(E, 'That’s too many: it’s gone watery. About ' + u.n + ' quick pulls is right.'); simDoneTask(E, ''); return; }
+        simGood(E, 'Finely chopped. About ' + u.n + ' pulls is just right.'); simDoneTask(E, ''); return;
+      }
+      return;
+    }
+    if (t.k === 'cook') {
+      if (a === 'set') {
+        var f = b.getAttribute('data-f'), sv = b.getAttribute('data-v'), okv = simSetOK(t, f, sv);
+        if (u.set[f] != null) return;
+        if (!okv) { simSlip(E, simSetSay(t, f), 'set:' + f + ':' + sv); return; }
+        u.set[f] = sv; blip('tick');
+        if (f === 'heat') G.heat = sv;
+        if (f === 'lid') G.lid = sv;
+        if (f === 'mode') G.mode = 'pc';
+        E.say = ''; return;
+      }
+      if (a === 'start' && !u.run && simReady(E, t)) { simStart(E, t); return; }
+      if (u.run && !u.run.over) {
+        var R = u.run;
+        if (a === 'stop' && u.kind === 'watch') {
+          if (R.m < R.lo) { simSlip(E, E.hid && !E.peek ? 'Not yet! How long did it need?' : 'Not yet! Stop in the green part.'); return; }
+          R.over = true; cancelAnimationFrame(SIMRAF);
+          if (R.m <= R.hi) simGood(E, t.t ? 'Spot on: ' + t.t[2] + '.' : 'Spot on!'); else simSlip(E, 'A little too long. It needed ' + simNeed(t) + '.');
+          simCooked(E); return;
+        }
+        if (a === 'flip' && R.flipOn && !R.flipped) { R.flipped = true; E.say = 'Turned!'; E.mood = 'yes'; blip('pop'); return; }
+        if (a === 'stir') { R.stirs++; blip('tick'); G.potNew = 1; return; }
+      }
+      if (a === 'rice' && u.riceAsk) {
+        if (b.getAttribute('data-v') !== 'wait') { simSlip(E, 'Leave it 10 minutes first, so it finishes steaming.'); return; }
+        simGood(E, 'Fluffy rice!'); simDoneTask(E, 'time'); return;
+      }
+      return;
+    }
+    if (t.k === 'out') {
+      if (a === 'box' && !u.share) {
+        var k = +b.getAttribute('data-j'), o = u.opts[k];
+        if (!o || u.got[k] || o.off) return;
+        if (!o.ok) { o.off = 1; simSlip(E, 'Not that box.', 'box:' + k); return; }
+        u.got[k] = 1; blip('pop');
+        var left = u.opts.filter(function (x, i) { return x.ok && !u.got[i]; }).length;
+        if (left) { E.say = left + ' more to fill.'; E.mood = ''; return; }
+        if (t.pool) { u.share = 1; u.vals = t.to.map(function () { return 0; }); u.step = t.to.some(function (d) { return d.q % 1; }) ? 0.5 : 1; E.say = 'Now share them out.'; return; }
+        G.pot = []; simDoneTask(E, 'box'); return;
+      }
+      if (a === 'cnt' && u.share) {
+        var i = +b.getAttribute('data-i'), d = +b.getAttribute('data-d'), tot = u.vals.reduce(function (x, y) { return x + y; }, 0);
+        if (d > 0 && tot + u.step > t.pool.total + 1e-6) { E.say = 'That’s all of them. Take some from another box first.'; return; }
+        u.vals[i] = Math.max(0, u.vals[i] + d * u.step); blip('tick'); E.say = ''; return;
+      }
+      if (a === 'share' && u.share) {
+        var right2 = t.to.every(function (x, i) { return Math.abs(u.vals[i] - x.q) < 1e-6; });
+        if (!right2) { u.tries = (u.tries || 0) + 1; simSlip(E, 'Not quite the right split.' + (u.tries >= 2 ? ' The right numbers are showing.' : '')); return; }
+        G.pot = []; simGood(E, 'Shared out right!'); simDoneTask(E, 'box'); return;
+      }
+      return;
+    }
+    if (t.k === 'store' && a === 'where') {
+      var w = b.getAttribute('data-w'), q = t.q[u.at];
+      if (w !== q.where) { simSlip(E, w === 'cupboard' ? 'It needs to stay cold.' : q.where === 'cupboard' ? 'It keeps fine out of the cold.' : q.where === 'freezer' ? 'It isn’t needed for a while.' : 'It’s needed soon.', 'where:' + w); return; }
+      if (!E.miss) simGood(E, SIM_PLACE[w][0] + ' ' + SIM_PLACE[w][1] + ', yes!');
+      u.at++;
+      if (u.at < t.q.length) { simScore(E, 'store'); return; }
+      simDoneTask(E, 'store'); return;
+    }
+  }
+  function simTake(E, t, y, amt) { // the right thing goes in
+    var u = E.u;
+    var pe = y.x.box ? simEmoji(y.x.box.name || y.x.n) : y.x.e;
+    y.done = 1; y.amt = amt; simPut(pe === '🥄' ? y.x.e : pe); blip('pop');
+    // "ghee or oil": either one will do
+    u.tray.forEach(function (z) { if (z.ok && !z.done && ((z.i === y.i + 1 && z.x.or) || (y.x.or && z.i === y.i - 1))) { z.done = 1; z.gone = 1; } });
+    var left = u.tray.filter(function (z) { return z.ok && !z.done; }).length;
+    if (left) { E.say = ''; E.mood = ''; return; }
+    simDoneTask(E, '');
+  }
+  function simSetOK(t, f, v) {
+    if (f === 'heat') return simHeatOK(t.heat, v);
+    if (f === 'lid') return v === t.lid;
+    if (f === 'temp') return v === t.temp;
+    if (f === 'time') { var q = +v, ov = t.st === 'af' && G.here === 'oven'; return q >= t.t[0] - 1e-6 && q <= t.t[1] + (ov ? 10 : 0) + 1e-6; }
+    if (f === 'mode') return v === 'pc';
+    if (f === 'mins') return +v === t.pc;
+    if (f === 'rel') return simRelOK(t, v);
+    if (f === 'wh') return +v >= t.wh[0] && +v <= t.wh[1];
+    return false;
+  }
+  function simSetSay(t, f) {
+    return { heat: 'Not that heat.', lid: 'Check the lid.', temp: 'Not that temperature.', time: 'Not that long.', mode: 'It’s pressure cooking now.', mins: 'Not that many minutes.', rel: 'Not that release.', wh: 'Not that many whistles.' }[f] || 'Not that one.';
+  }
+  function simNeeds(E, t) { // the settings a cook needs before it starts
+    var k = E.u.kind, n = [];
+    if (k === 'watch') { if (t.heat) n.push('heat'); if (t.lid) n.push('lid'); }
+    if (k === 'set') { if (t.temp) n.push('temp'); if (t.t) n.push('time'); }
+    if (k === 'pressure') { if (G.here === 'ip') n.push('mode'); n.push('mins'); if (t.rel !== '' && t.rel != null) n.push('rel'); }
+    if (k === 'whistle') n.push('wh');
+    return n;
+  }
+  function simReady(E, t) { return simNeeds(E, t).every(function (f) { return E.u.set[f] != null; }); }
+  // ----- cooking: it runs on a fast clock, and you stop it, turn it or wait -----
+  var SIMRAF = 0;
+  function simStart(E, t) {
+    var k = E.u.kind, R = { kind: k, t0: Date.now(), last: 0, m: 0, f: 0, stirs: 0 };
+    if (k === 'watch') {
+      var a = t.t ? t.t[0] : 3, b = t.t ? t.t[1] : 5;
+      R.end = b * 1.5; R.lo = a * 0.85; R.hi = b * 1.15; if (R.hi - R.lo < R.end * 0.15) R.lo = R.hi - R.end * 0.15;
+      R.ms = 7000; R.clock = !!t.t;
+      if (t.turn === 1) { R.flipAt = R.lo * 0.35; R.flipBy = R.lo; }
+    } else if (k === 'set') {
+      R.end = t.t ? +E.u.set.time : 10; R.ms = 4200; R.clock = !!t.t;
+      if (t.turn === 1) { R.flipAt = R.end * 0.35; R.flipBy = R.end * 0.8; }
+    } else if (k === 'pressure') { R.end = +E.u.set.mins; R.ms = 4200; }
+    else if (k === 'whistle') { R.end = +E.u.set.wh; R.ms = 1300 * R.end + 600; }
+    else { R.end = 1; R.ms = k === 'rice' ? 2600 : 1600; }
+    R.ms /= G.speed || 1; // (tests run the clock faster)
+    E.u.run = R; E.say = ''; E.mood = 'think';
+    blip('tick');
+    setTimeout(simLoop, 30);
+  }
+  function simLoop() {
+    cancelAnimationFrame(SIMRAF);
+    var E = G.deck && G.deck[G.i], R = E && E.u && E.u.run, t = E && E.tasks && E.tasks[E.ti];
+    if (!R || R.over || G.at === -1 || !$('smRun')) return;
+    var now = Date.now();
+    if (R.last && now - R.last > 300) R.t0 += now - R.last - 16; // the app was in the background: the clock waits for you
+    R.last = now;
+    R.f = Math.min(1, (now - R.t0) / R.ms); R.m = R.f * R.end;
+    var flip = R.flipAt != null && !R.flipped && R.m >= R.flipAt && R.m < R.flipBy;
+    if (flip !== !!R.flipOn) { R.flipOn = flip; if (flip) { E.say = 'Halfway: turn it!'; E.mood = 'think'; blip('tick'); } renderGame(); return simLoop(); }
+    if (R.flipAt != null && !R.flipped && !R.flipMissed && R.m >= R.flipBy) { R.flipMissed = true; simSlip(E, 'It needed turning halfway.'); renderGame(); return simLoop(); }
+    simPaint(E, t, R);
+    if (R.f >= 1) {
+      R.over = true;
+      if (R.kind === 'watch') simSlip(E, 'Too long: it’s overdone. It needed ' + simNeed(t) + '.');
+      if (R.kind === 'rice') { E.u.riceAsk = 1; E.say = 'It clicked to Warm. What now?'; E.mood = 'think'; renderGame(); return; }
+      if (R.kind !== 'watch' && !E.miss) simGood(E, { set: 'Cooked!', pressure: 'Done, and released.', whistle: 'Whistles done!', quick: 'Done!' }[R.kind]);
+      simCooked(E); renderGame(); if (G.pop) { floatXP(G.pop); G.pop = 0; } return;
+    }
+    SIMRAF = requestAnimationFrame(simLoop);
+  }
+  function simCooked(E) { simDoneTask(E, 'time'); }
+  function simPaint(E, t, R) { // the moving parts, without drawing the whole screen again
+    var c = $('smClock'), n = $('smNeedle'), s = $('smState'), pot = $('smPot');
+    if (n) n.style.left = (R.f * 100) + '%';
+    if (R.kind === 'watch') {
+      if (c) c.textContent = R.clock ? simClock(R.m) : '';
+      var st = R.m < R.lo * 0.6 ? 'Cooking…' : R.m < R.lo ? 'Nearly…' : R.m <= R.hi ? (t.cue ? cap(t.cue) : 'Ready') : 'Overdone!';
+      if (s && (t.cue || !E.hid || E.peek)) { s.textContent = st; s.className = 'sm-state' + (R.m >= R.lo && R.m <= R.hi ? ' ok' : R.m > R.hi ? ' bad' : ''); }
+      if (pot) { var k = Math.min(1, R.m / R.hi); pot.style.filter = R.m > R.hi ? 'sepia(.9) brightness(.55)' : 'sepia(' + (k * 0.55).toFixed(2) + ') saturate(' + (1 + k * 0.6).toFixed(2) + ')'; }
+    } else if (R.kind === 'set' || R.kind === 'pressure') {
+      if (c) c.textContent = R.kind === 'set' && !R.clock ? '' : simClock(Math.max(0, R.end - R.m));
+      if (s && R.kind === 'pressure') s.textContent = R.f < 0.18 ? 'Coming up to pressure…' : R.f < 0.82 ? 'Pressure cooking' : 'Releasing…';
+    } else if (R.kind === 'whistle') {
+      var w = Math.min(R.end, Math.floor((Date.now() - R.t0) / (1300 / (G.speed || 1))));
+      if (c) c.textContent = w + ' of ' + R.end;
+      if (w > (R.w || 0)) { R.w = w; blip('ok'); }
+    }
+  }
+  // hold to run the Ninja, or to rinse at the sink
+  var SIMHOLD = 0;
+  function simHold(on) {
+    var E = G.deck && G.at !== -1 && G.deck[G.i], u = E && E.u, t = E && E.tasks && E.tasks[E.ti];
+    if (!t || t.k !== 'prep' || (u.how !== 'pulse' && u.how !== 'hold') || E.done) return;
+    if (on) { if (u.held) return; u.held = Date.now(); u.p0 = u.p; E.say = ''; holdTick(); }
+    else if (u.held) { u.held = 0; cancelAnimationFrame(SIMHOLD); simHoldEnd(E, t); }
+  }
+  function holdTick() {
+    var E = G.deck[G.i], u = E.u;
+    if (!u || !u.held) return;
+    u.p = u.p0 + (Date.now() - u.held) / (2400 / (G.speed || 1));
+    var bar = $('smFill'); if (bar) bar.style.width = Math.min(100, u.p * 100) + '%';
+    var bx = $('smHold'); if (bx) bx.classList.toggle('in', u.p >= u.z[0] && u.p <= u.z[1]);
+    if (u.p >= 1) { u.held = 0; simHoldEnd(E, E.tasks[E.ti]); return; }
+    SIMHOLD = requestAnimationFrame(holdTick);
+  }
+  function simHoldEnd(E, t) {
+    var u = E.u;
+    if (u.p >= u.z[0] && u.p <= u.z[1]) { simGood(E, u.how === 'hold' ? 'Clean!' : SIM_SMOOTH.test(t.verb) ? 'Smooth!' : 'Just right!'); simDoneTask(E, ''); }
+    else if (u.p > u.z[1]) { u.p = 0; simSlip(E, 'Too far: it’s gone mushy. Let go in the green part.'); }
+    else { E.say = u.how === 'hold' ? 'Keep rinsing…' : 'Not there yet. Keep going.'; E.mood = 'think'; }
+    renderGame(); if (G.pop) { floatXP(G.pop); G.pop = 0; }
+  }
+  // ----- drawing it -----
+  function simAsk(E, t) {
+    var hid = E.hid && !E.peek, k = E.u.kind;
+    if (t.k === 'go') return t.soft ? 'Where do you cook it?' : E.ti && E.tasks.slice(0, E.ti).some(function (x) { return x.k === 'go'; }) ? 'Where now?' : 'Where do you start?';
+    if (t.k === 'mode') return 'Set the Instant Pot';
+    if (t.k === 'heat') return 'How hot?';
+    if (t.k === 'add') {
+      var q = G.here === 'sink' ? 'What do you wash?' : /^(knife|board)$/.test(G.here) ? 'What do you cut?' : /^(disc|blade|pull|dicer|dough)$/.test(G.here) ? 'What goes in the ' + simSt(G.here)[1].replace(/^Ninja · /, 'Ninja ') + '?' : 'What goes in?';
+      return (t.title ? cap(t.title) + ': ' + q.charAt(0).toLowerCase() + q.slice(1) : q) + (hid ? ' From memory.' : '');
+    }
+    if (t.k === 'prep') {
+      var how = E.u.how, v = SIM_DO[t.verb] || cap(t.verb);
+      return how === 'pulse' ? 'Hold to ' + v.toLowerCase() + '. Let go in the green.' : how === 'hold' ? 'Hold to ' + v.toLowerCase() + '.' : how === 'pull' ? 'Pull the cord. How many pulls?' :
+        how === 'push' ? 'Push them down the chute' : how === 'press' ? 'Press down, one firm push each' : v + ' it';
+    }
+    if (t.k === 'cook') {
+      if (E.u.riceAsk) return 'It clicked to Warm';
+      if (E.u.run) return { watch: t.cue && !t.t ? 'Stop when it’s ' + t.cue : 'Stop it at the right time', set: 'Cooking', pressure: 'Pressure cooking', whistle: 'Count the whistles', rice: 'Cooking the rice', quick: 'Cooking' }[k];
+      return { watch: simNeeds(E, t).length ? 'Set it up, then cook' : 'Cook it', set: 'Set the ' + simSt(G.here)[1].toLowerCase(), pressure: 'Set the ' + (G.here === 'ip' ? 'Instant Pot' : 'pressure cooker'),
+        whistle: 'How many whistles?', rice: 'Rice cooker', quick: 'Cook it' }[k];
+    }
+    if (t.k === 'out') return E.u.share ? 'Share them out' : t.to.length > 1 ? 'Which boxes does it go in?' : 'Where does it go?';
+    if (t.k === 'store') return 'Fridge, freezer or cupboard?';
+    return '';
+  }
+  function simNudge(E, t) { // what the pot says while you work
+    var hid = E.hid && !E.peek, k = t.k;
+    if (k === 'go') return hid ? 'Picture the step. Where are you?' : 'The emoji in the step shows where.';
+    if (k === 'add') return hid ? 'What went in, and how much? Think before you tap.' : 'Read the amounts on the step.';
+    if (k === 'prep') return E.u.how === 'pull' ? 'Quick, short pulls.' : 'Your hands learn this one.';
+    if (k === 'cook') return E.u.run ? (E.u.kind === 'watch' ? (hid && t.t ? 'Stop when the clock shows the time you remember.' : t.t ? 'Stop it in the green part.' : 'Stop when it’s ' + t.cue + '.') : 'Wait for it…') : hid ? 'How hot, and how long?' : 'Check the step for the setting.';
+    if (k === 'out') return hid ? 'Which box was it for?' : 'The arrow in the step shows the box.';
+    if (k === 'store') return '🧊 for the next few days, ❄️ for later in the week, 🗄️ for dry things.';
+    if (k === 'heat' || k === 'mode') return hid ? 'What did the step say?' : 'It’s in the step.';
+    return '';
+  }
+  function simFlash(key) { return G.flash === key ? ' no' : ''; }
+  function simPills(f, opts, okFn, E) { // a row of settings; the right one locks in
+    var got = E.u.set[f], hint = E.miss >= 2;
+    return '<div class="sm-pills">' + opts.map(function (o) {
+      var cls = got != null ? (o[0] === got ? ' on' : ' dim') : (hint && okFn(o[0]) ? ' hint' : '') + simFlash('set:' + f + ':' + o[0]);
+      return '<button class="sm-pill' + cls + '" data-gm="set" data-f="' + f + '" data-v="' + esc(o[0]) + '"' + (got != null ? ' disabled' : '') + '>' + esc(o[1]) + '</button>';
+    }).join('') + '</div>';
+  }
+  function simLadderOf(list, extra) { var L = list.slice(); (extra || []).forEach(function (v) { v = String(v); if (L.indexOf(v) < 0) L.push(v); }); return L.sort(function (a, b) { return +a - +b; }); }
+  function simCookHTML(E, t) {
+    var u = E.u, R = u.run, k = u.kind, h = '', show = !E.hid || E.peek;
+    if (!R) {
+      var need = simNeeds(E, t);
+      var row = function (f, label, opts) { return need.indexOf(f) >= 0 ? '<div class="sm-set"><small>' + label + '</small>' + simPills(f, opts, function (v) { return simSetOK(t, f, v); }, E) + '</div>' : ''; };
+      if (k === 'watch') { h += row('heat', '🔥 Heat', SIM_HEATS) + row('lid', '🫕 Lid', SIM_LIDS); }
+      if (k === 'set') {
+        h += row('temp', '🌡️ Temperature', simLadderOf(TEMPS, [t.temp]).map(function (v) { return [v, v + '°F']; }));
+        h += row('time', '⏱️ Time', simLadderOf(SIM_MINS, t.t ? [t.t[0], t.t[1]] : []).map(function (v) { return [v, v + ' min']; }));
+      }
+      if (k === 'pressure') {
+        h += row('mode', '🍲 Button', [['saute', 'Sauté'], ['pc', 'Pressure Cook'], ['slow', 'Slow Cook']]);
+        h += row('mins', '⏱️ Minutes' + (G.here === 'pc' ? ' (on low, once it’s up to pressure)' : ''), simLadderOf(SIM_MINS, [t.pc]).map(function (v) { return [v, v + ' min']; }));
+        h += row('rel', '💨 Then', simRelOpts(t));
+      }
+      if (k === 'whistle') h += row('wh', '🎵 Whistles', simLadderOf('1 2 3 4 5 6 7 8'.split(' '), t.wh).map(function (v) { return [v, v]; }));
+      var ready = simReady(E, t);
+      h += '<button class="sm-go" data-gm="start"' + (ready ? '' : ' disabled') + '>' + { watch: '🔥 Start cooking', set: '▶ Start', pressure: '▶ Start', whistle: '🔥 Start', rice: '🍚 Press Cook', quick: '🔥 Cook it' }[k] + '</button>';
+      if (!ready) h += '<div class="sm-left">Set it up first</div>';
+      return h;
+    }
+    if (u.riceAsk) {
+      return '<div class="sm-pills sm-col"><button class="sm-pill' + (E.miss >= 2 ? ' hint' : '') + '" data-gm="rice" data-v="wait">⏳ Leave it 10 minutes, then fluff</button>' +
+        '<button class="sm-pill' + simFlash('x') + '" data-gm="rice" data-v="open">🥄 Open it and stir straight away</button></div>';
+    }
+    var zone = k === 'watch' && show ? '<span class="sm-zone" style="left:' + (R.lo / R.end * 100) + '%;width:' + ((R.hi - R.lo) / R.end * 100) + '%"></span>' : '';
+    h += '<div id="smRun" class="sm-run ' + k + '"><div class="sm-clock" id="smClock">' + (k === 'watch' || (k === 'set' && !R.clock) ? (R.clock ? simClock(R.m) : '') : k === 'whistle' ? '0 of ' + R.end : simClock(R.end)) + '</div>' +
+      '<div class="sm-state" id="smState">' + (k === 'watch' && !(t.cue || show) ? '' : k === 'watch' ? 'Cooking…' : k === 'pressure' ? 'Coming up to pressure…' : 'Cooking…') + '</div>' +
+      '<div class="sm-meter">' + zone + '<span class="sm-needle" id="smNeedle" style="left:' + (R.f * 100) + '%"></span></div>' +
+      (k === 'watch' && !show && R.clock ? '<div class="sm-left">🧠 Stop when the clock says the time you remember</div>' : '') + '</div>';
+    if (k === 'watch' || R.flipAt != null) {
+      h += '<div class="sm-two">' + (k === 'watch' ? '<button class="sm-go stop" data-gm="stop">✋ Stop</button>' : '') +
+        (t.stir && k === 'watch' ? '<button class="sm-go soft" data-gm="stir">🥄 Stir</button>' : '') +
+        (R.flipAt != null ? '<button class="sm-go soft' + (R.flipOn ? ' hint' : '') + '" data-gm="flip"' + (R.flipOn ? '' : ' disabled') + '>' + (R.flipped ? '✓ Turned' : '↻ Turn') + '</button>' : '') + '</div>';
+    }
+    return h;
+  }
+  function simPrepHTML(E, t) {
+    var u = E.u, v = SIM_DO[t.verb] || cap(t.verb), e = simSt(G.here)[0];
+    if (u.how === 'pulse' || u.how === 'hold') {
+      return '<div class="sm-meter big"><span class="sm-zone" style="left:' + (u.z[0] * 100) + '%;width:' + ((u.z[1] - u.z[0]) * 100) + '%"></span><span class="sm-fill" id="smFill" style="width:' + (u.p * 100) + '%"></span></div>' +
+        '<button class="sm-hold" id="smHold" data-hold="1"><b>' + (u.how === 'hold' ? '🚰' : '🌀') + ' Hold to ' + esc(v.toLowerCase()) + '</b><small>Let go in the green part</small></button>';
+    }
+    if (u.how === 'pull') {
+      return '<div class="sm-count"><b>' + u.c + '</b><small>pull' + (u.c === 1 ? '' : 's') + '</small></div><div class="sm-two"><button class="sm-big" data-gm="pull"><b>✂️ Pull</b></button>' +
+        '<button class="sm-go soft" data-gm="pulldone"' + (u.c ? '' : ' disabled') + '>✓ That’s fine</button></div>';
+    }
+    var lab = u.how === 'push' ? '⬇️ Push' : u.how === 'press' ? '⬇️ Press' : (SIM_VE[t.verb] || (SIM_HEAT[G.here] ? '🥄' : e)) + ' ' + v;
+    return '<button class="sm-big" data-gm="tap" style="--p:' + (u.c / u.n).toFixed(3) + '"><b>' + esc(lab) + '</b><small>' + (u.n - u.c) + ' to go</small></button>';
+  }
+  function simTaskHTML(E, t) {
+    var u = E.u, hint = E.miss >= 2, h = '<div class="sm-q">' + esc(simAsk(E, t)) + '</div>';
+    if (t.k === 'go') {
+      h += simKitchen().map(function (r) {
+        return '<div class="sm-row"><small>' + r[0] + '</small><div class="sm-grid">' + r[1].map(function (s) {
+          var ok = t.soft ? SIM_HEAT[s] : s === t.st, S = simSt(s);
+          return '<button class="sm-tile' + (G.here === s ? ' here' : '') + (hint && ok ? ' hint' : '') + simFlash('go:' + s) + '" data-gm="go" data-s="' + s + '">' + art('st-' + s, S[0], 'sm-te') + '<span>' + esc(S[1]) + '</span></button>';
+        }).join('') + '</div></div>';
+      }).join('');
+    } else if (t.k === 'mode') {
+      h += '<div class="sm-pills">' + [['saute', 'Sauté'], ['pc', 'Pressure Cook'], ['slow', 'Slow Cook'], ['warm', 'Keep Warm']].map(function (o) {
+        return '<button class="sm-pill' + (hint && o[0] === 'saute' ? ' hint' : '') + simFlash('mode:' + o[0]) + '" data-gm="mode" data-v="' + o[0] + '">' + o[1] + '</button>';
+      }).join('') + '</div>';
+    } else if (t.k === 'heat') {
+      h += '<div class="sm-pills">' + SIM_HEATS.map(function (o) {
+        return '<button class="sm-pill' + (hint && simHeatOK(t.v, o[0]) ? ' hint' : '') + simFlash('heat:' + o[0]) + '" data-gm="heat" data-v="' + o[0] + '">🔥 ' + o[1] + '</button>';
+      }).join('') + '</div>';
+    } else if (t.k === 'add') {
+      var P = u.pick != null ? u.tray[u.pick] : null;
+      if (P) {
+        var x = P.x, rows = simLadder(x), hint2 = u.tries >= 2;
+        h += '<div class="sm-pick"><div class="sm-pi"><i>' + x.e + '</i><b>' + esc(simLabel(x)) + '</b><button class="sm-px" data-gm="pickx" aria-label="Back">✕</button></div><small>How much?</small>' +
+          rows.map(function (r) {
+            return '<div class="sm-pills"><span class="sm-u">' + esc(SIM_UNIT[r[0]] || r[0]) + '</span>' + r[1].map(function (v) {
+              return '<button class="sm-pill' + (hint2 && simAmtOK(x, v, r[0]) ? ' hint' : '') + simFlash('amt:' + r[0] + ':' + v) + '" data-gm="amt" data-v="' + esc(v) + '" data-u="' + esc(r[0]) + '">' + esc(v) + '</button>';
+            }).join('') + '</div>';
+          }).join('') + '</div>';
+      } else {
+        h += '<div class="sm-tray">' + u.tray.map(function (y, j) {
+          if (y.gone) return '';
+          var x = y.x, cls = (y.done ? ' done' : y.off ? ' off' : hint && y.ok ? ' hint' : '') + simFlash('it:' + j);
+          return '<button class="sm-it' + cls + (x.box ? ' lb' : '') + '" data-gm="it" data-j="' + j + '"' + (y.done || y.off ? ' disabled' : '') + '><i>' + x.e + '</i><span>' + esc(simLabel(x)) + '</span>' +
+            (y.done ? '<em>' + esc(y.amt || '✓') + '</em>' : '') + '</button>';
+        }).join('') + '</div>';
+        var left = u.tray.filter(function (y) { return y.ok && !y.done; }).length;
+        h += '<div class="sm-left">' + left + ' more to go in</div>';
+      }
+    } else if (t.k === 'prep') h += simPrepHTML(E, t);
+    else if (t.k === 'cook') h += simCookHTML(E, t);
+    else if (t.k === 'out') {
+      if (!u.share) {
+        h += '<div class="sm-boxes">' + u.opts.map(function (o, j) {
+          var cls = (u.got[j] ? ' done' : o.off ? ' off' : hint && o.ok ? ' hint' : '') + simFlash('box:' + j), d = o.ok ? t.to[o.i] : null;
+          return '<button class="sm-bx' + cls + '" data-gm="box" data-j="' + j + '"' + (u.got[j] || o.off ? ' disabled' : '') + '><i>' + simBoxEmo(o.n) + '</i><span>' + esc(o.n) + '</span>' +
+            (u.got[j] && d && d.c && !t.pool ? '<em>' + esc(d.c) + '</em>' : u.got[j] ? '<em>✓</em>' : '') + '</button>';
+        }).join('') + '</div>';
+      } else {
+        var tot = u.vals.reduce(function (x2, y2) { return x2 + y2; }, 0), left2 = t.pool.total - tot, hint3 = (u.tries || 0) >= 2;
+        h += '<div class="sm-share"><div class="sm-tot">' + t.pool.e + ' ' + (qtyText(t.pool.total) || t.pool.total) + ' ' + esc(t.pool.n) + ' · ' + (left2 > 1e-6 ? (qtyText(left2) || left2) + ' left' : 'all shared') + '</div>' +
+          t.to.map(function (d, i) {
+            return '<div class="sm-sh"><span>' + simBoxEmo(d.n) + ' ' + esc(d.n) + '</span><button data-gm="cnt" data-i="' + i + '" data-d="-1" aria-label="Fewer">−</button><b>' + (qtyText(u.vals[i]) || u.vals[i]) +
+              (hint3 ? '<i>' + esc(d.c) + '</i>' : '') + '</b><button data-gm="cnt" data-i="' + i + '" data-d="1" aria-label="More">+</button></div>';
+          }).join('') + '<button class="sm-go" data-gm="share"' + (left2 > 1e-6 ? ' disabled' : '') + '>📦 Fill them</button></div>';
+      }
+    } else if (t.k === 'store') {
+      var q = t.q[u.at];
+      h += '<div class="sm-sto"><i>📦</i><b>' + esc(q.n) + '</b>' + (t.q.length > 1 ? '<small>' + (u.at + 1) + ' of ' + t.q.length + '</small>' : '') + '</div><div class="sm-places">' +
+        ['fridge', 'freezer', 'cupboard'].map(function (w) {
+          return '<button class="sm-pl' + (hint && w === q.where ? ' hint' : '') + simFlash('where:' + w) + '" data-gm="where" data-w="' + w + '">' + (GAME_ART['st-' + w] ? art('st-' + w, '', '') : '<i>' + SIM_PLACE[w][0] + '</i>') + '<span>' + SIM_PLACE[w][1] + '</span></button>';
+        }).join('') + '</div>' +
+        (u.at ? '<div class="sm-put">' + t.q.slice(0, u.at).map(function (x3) { return '<span>' + SIM_PLACE[x3.where][0] + ' ' + esc(x3.n) + '</span>'; }).join('') + '</div>' : '');
+    }
+    return h;
+  }
+  function simStage(E) {
+    var s = G.here, t = E.tasks && E.tasks[E.ti], S = !s && t && t.k === 'store' ? ['🧊', 'Fridge & freezer'] : simSt(s), R = E.u && E.u.run, on = R && !R.over && t && t.k === 'cook', chips = [];
+    if (G.mode === 'saute' && s === 'ip') chips.push('Sauté');
+    if (G.heat && SIM_HEAT[s]) chips.push('🔥 ' + cap(G.heat));
+    if (G.lid && G.lid !== 'off') chips.push(G.lid === 'half' ? 'Lid half on' : 'Lid on');
+    if (t && t.k === 'cook' && E.u.set) { if (E.u.set.temp) chips.push(E.u.set.temp + '°F'); if (E.u.set.mins) chips.push(E.u.set.mins + ' min'); if (E.u.set.time) chips.push(E.u.set.time + ' min'); }
+    var pot = G.pot.map(function (e, i, a) { return '<span' + (G.potNew && i === a.length - 1 ? ' class="new"' : '') + '>' + e + '</span>'; }).join('');
+    return '<div class="sm-stage' + (on ? ' on' : '') + (s ? '' : ' empty') + '"><div class="sm-stn"><div class="sm-sw' + (G.potNew && t && t.k === 'prep' ? ' bump' : '') + '">' + art('st-' + (s || (t && t.k === 'store' ? 'fridge' : 'counter')), S[0], 'sm-se') +
+      (on ? '<span class="sm-steam"><i></i><i></i><i></i></span>' : '') + '</div><b>' + esc(S[1]) + '</b>' + (chips.length ? '<div class="sm-chips">' + chips.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' : '') + '</div>' +
+      '<div class="sm-pot" id="smPot">' + (pot || '<em>' + (s ? 'Empty' : t && t.k === 'store' ? 'Put things away' : 'Pick a station to start') + '</em>') + '</div></div>';
+  }
+  function simTicket(E) {
+    var c = E.c;
+    if (!E.hid || E.peek || E.done) {
+      return '<div class="sm-ticket' + (E.done ? ' done' : '') + '"><div class="gp-tag">' + (E.done ? '✓ The step you just did' : c.mine ? '✏️ Your version' : E.peek ? '🔍 Peeking' : '📋 The step') + '</div><div class="sm-tx">' + c.html + '</div></div>';
+    }
+    return '<div class="sm-ticket hid"><div class="sm-hid"><b>🧠 From memory</b><small>The step is hidden. Do it the way you remember it.</small></div><button class="sm-peek" data-gm="peek">🔍 Peek</button></div>';
+  }
+  function simPlay(D, E) { // a step at the counter
+    var t = E.done ? null : E.tasks[E.ti], mood = E.mood || (E.u && E.u.run && !E.u.run.over ? 'think' : 'hello');
+    var say = E.say || (t ? simNudge(E, t) : 'Step done!');
+    var h = '<div class="sm"><div class="sm-l">' + simTicket(E) + simStage(E) + '</div><div class="sm-r">' +
+      '<div class="sm-coach ' + mood + (E.tip ? ' tip' : '') + '"><div class="gp-face">' + buddy(mood) + '<span class="gp-mood">' + (POSE[mood] || POSE.hello)[1] + '</span></div>' +
+      '<div class="gp-say">' + esc(say) + '</div></div>';
+    if (t) h += '<div class="sm-task" data-k="' + t.k + '">' + simTaskHTML(E, t) + '</div>';
+    else {
+      var clean = !E.slips && !E.peek;
+      h += '<div class="sm-fin' + (clean ? ' good' : '') + '"><b>' + (clean ? (E.hid ? '🧠 From memory, no slips' : '✓ No slips') : '✓ Step done') + '</b><span>+' + E.xp + ' XP</span>' +
+        (E.slips ? '<small>' + E.slips + ' slip' + (E.slips === 1 ? '' : 's') + (E.peek ? ' · peeked' : '') + '</small>' : E.peek ? '<small>peeked</small>' : '') + '</div>';
+    }
+    G.flash = null; G.potNew = 0;
+    return h + '</div></div>';
+  }
+  function buildDeck(lv, memory) { // a go at a level: each step, at the counter
+    var g = state.game;
     if (lv.kit) return kitCards().map(function (c) { return { c: c }; });
-    lv.steps.forEach(function (st, i) {
-      // a step you've seen before starts hidden: you remember it first, then check
-      var known = memory || (g.mem[st.id] || 0) >= 1, qs = stepQs(lv, i, known, salt, memory ? 'warm' : '');
-      if (!qs.length) deck.push({ c: st, lv: lv, i: i });
-      qs.forEach(function (q, j) { deck.push({ c: st, lv: lv, i: i, q: q, read: !known && !j, hid: known && !j }); });
-    });
-    var oc = orderCard(lv, salt); if (oc) deck.push({ ord: oc, lv: lv });
-    return deck;
+    return lv.steps.map(function (st, i) { return simCard(lv, i, memory || (g.mem[st.id] || 0) >= 1); });
   }
   function quickDeck(only, max) { // practice: the steps you know least come first
-    var g = state.game, pool = [], deck = [];
-    G.tools = {};
-    G.levels.forEach(function (lv) { if (!lv.kit && (!only || lv.sec === only)) lv.steps.forEach(function (st, i) { pool.push({ lv: lv, i: i, st: st, m: g.mem[st.id] }); }); });
-    var w = function (x) { return x.m === 0 ? 0 : x.m === 1 ? 1 : x.m === undefined ? 2 : 2 + x.m; };
+    var g = state.game, pool = [];
+    G.levels.forEach(function (lv) { if (!lv.kit && (!only || lv.sec === only)) lv.steps.forEach(function (st, i) { if (simHas(st)) pool.push({ lv: lv, i: i, m: g.mem[st.id], big: G.sim.steps[st.id].phases.length >= 3 }); }); });
+    var w = function (x) { return (x.m === 0 ? 0 : x.m === 1 ? 1 : x.m === undefined ? 2 : 2 + x.m) * 2 + (x.big ? 0 : 1); };
     pool = shuffled(pool, Math.random).sort(function (a, b) { return w(a) - w(b); });
-    for (var j = 0; j < pool.length && deck.length < max; j++) {
-      var x = pool[j], known = x.m >= 1, qs = stepQs(x.lv, x.i, known, 'q' + Math.random(), 'quick');
-      if (qs.length) deck.push({ c: x.st, lv: x.lv, i: x.i, q: qs[0], read: !known, hid: known });
-    }
-    return deck;
+    return pool.slice(0, max).map(function (x) { return simCard(x.lv, x.i, x.m >= 1); });
   }
   // How well you know each step: 0 new or slipped, 1 seen, 2 by heart, 3 solid
-  function testable(lv, i) { var st = lv.steps[i]; if (st._t === undefined) st._t = !!(makeQs(st, G.n).length || (lv.seq && nextQ(lv, i, Math.random))); return st._t; }
+  function testable(lv, i) { return simHas(lv.steps[i]); }
   function heartOf(lv) {
     var g = state.game, k = 0, n = 0;
     (lv.steps || []).forEach(function (st, i) { if (!testable(lv, i)) return; n++; if ((g.mem[st.id] || 0) >= 2) k++; });
     return [k, n];
   }
   function heartWeek() { var k = 0, n = 0; (G.levels || []).forEach(function (lv) { var h = heartOf(lv); k += h[0]; n += h[1]; }); return [k, n]; }
-  function remember(E, right) {
-    var g = state.game, id = E.c.id;
-    if (!right) { g.mem[id] = 0; G.bad[id] = 1; return; }
-    if (G.peek || E.again || G.bad[id] || G.up[id]) return;
-    g.mem[id] = Math.min(3, (g.mem[id] || 0) + 1); G.up[id] = 1;
-  }
   function gameWeek() { return shopWeekAt(G.s != null ? G.s : cur.n ? curSat : nextSat(T), 7); }
   // The levels: your kitchen, each Saturday station (the chopping one tool at a time), then each night
   function gameLevels(n, S) {
@@ -4268,6 +5232,8 @@ details.shopc summary .more{color:var(--muted);font-size:13px;white-space:nowrap
     g.days = g.days || {}; g.st = g.st || {}; g.troph = g.troph || {}; g.mem = g.mem || {}; g.pl = g.pl || {}; g.xp = g.xp || 0; if (g.snd === undefined) g.snd = true;
     if (G.key !== key + JSON.stringify(state.edits['w' + wk.n] || {}) + JSON.stringify(state.prefs.kit || null)) {
       G.levels = gameLevels(wk.n, wk.S); G.key = key + JSON.stringify(state.edits['w' + wk.n] || {}) + JSON.stringify(state.prefs.kit || null);
+      try { G.sim = simCompile(G.levels); } catch (e) { G.sim = { cat: [], steps: {} }; } // a week it can't read: every step becomes one to read
+      G.simUsed = simUsed();
     }
     G.n = wk.n;
     return { wk: wk, g: g };
@@ -4308,31 +5274,23 @@ details.shopc summary .more{color:var(--muted);font-size:13px;white-space:nowrap
   }
   function buddy(mood) { var p = POSE[mood] || POSE.hello; return GAME_ART[p[0]] ? '<img class="art" src="' + GAME_ART[p[0]] + '" alt="" draggable="false">' : pot(mood); }
   var SAY = {
-    read: ['Read this one carefully. A question is coming.', 'Take a good look, then I’ll test you.', 'Read it like you’re at the counter.'],
-    quiz: ['From memory now. Fill the gap.', 'What was it? Peek if you need to.', 'Your turn!'],
-    recall: ['You’ve seen this one. No looking!', 'From memory: picture yourself at the counter.', 'Can you remember it without the step?'],
-    next: ['What comes next?', 'Think of the order you’d do it in.', 'You’ve done that. Now what?'],
-    order: ['Last one: put them in order!', 'Can you do the whole thing in order?'],
-    again: ['Let’s try that one again.', 'One more go at this one.'],
-    yes: ['Spot on!', 'Brilliant!', 'Nailed it!', 'Perfect!', 'Exactly right!', 'You’ve got this!'],
-    no: ['Nearly! It comes back at the end.', 'Good try. You’ll see it again soon.', 'No worries: it comes back once more.'],
-    no2: ['No worries: now you know.', 'That one’s tricky. It’ll stick next time.'],
-    dev: ['A quick tip, then a question.', 'Here’s how to get the best from it.'],
+    yes: ['Spot on!', 'Brilliant!', 'Nailed it!', 'Perfect!', 'Exactly right!', 'You’ve got this!', 'Lovely!', 'Just right!'],
+    dev: ['A quick tip for this one.', 'Here’s how to get the best from it.'],
     miss: ['Not in your kitchen? No problem. Here’s what to do instead.'],
     pick: ['First, tell me what’s in your kitchen.'],
-    info: ['Have a read, then carry on.']
+    info: ['Nothing to do at the counter for this one. Have a read, then carry on.']
   };
   var SECT = { kit: '🧰 Your kitchen', sat: '🛒 Saturday prep', night: '🍽️ The week’s dinners' };
   var TROPHIES = [
     ['kitchen', '🧰', 'Know your kitchen', 'Finish the “Your kitchen” level.'],
-    ['tools', '🌀', 'Right tool', 'Get 10 “which tool” questions right.'],
-    ['boxes', '📦', 'Box boss', 'Get 10 box questions right.'],
-    ['clock', '⏱️', 'On the clock', 'Get 10 time and heat questions right.'],
-    ['cold', '🧊', 'Cool keeper', 'Get 5 fridge-or-freezer questions right.'],
+    ['tools', '📍', 'Right station', 'Go straight to the right station 25 times.'],
+    ['boxes', '📦', 'Box boss', 'Fill the right boxes 15 times without a slip.'],
+    ['clock', '⏱️', 'On the clock', 'Cook 10 things to the right point, or with the right settings.'],
+    ['cold', '🧊', 'Cool keeper', 'Put 15 things in the right place: fridge, freezer or cupboard.'],
     ['heart', '🧠', 'By heart', 'Know 20 of a week’s steps by heart.'],
-    ['order', '🔢', 'In order', 'Put the steps in order 5 times without a slip.'],
-    ['perfect', '💯', 'Perfect level', 'Finish a level with every answer right, without peeking.'],
-    ['roll', '🔥', 'On a roll', 'Get 8 right in a row.'],
+    ['measure', '🥄', 'Spot-on measures', 'Measure 25 things right first time.'],
+    ['perfect', '💯', 'Perfect level', 'Finish a level without a slip, and without peeking.'],
+    ['roll', '🔥', 'On a roll', 'Do 15 things in a row without a slip.'],
     ['streak', '📅', 'Three days running', 'Play a level three days in a row.'],
     ['week', '🏆', 'Week ready', 'Finish every level of a week.'],
     ['mine', '✏️', 'Your way', 'Save your own version of a step.']
@@ -4345,8 +5303,8 @@ details.shopc summary .more{color:var(--muted);font-size:13px;white-space:nowrap
   function trophyCount(g) { return TROPHIES.filter(function (t) { return g.troph[t[0]]; }).length; }
   function checkTrophies(g) { // the trophies just won
     var s = g.st, mine = Object.keys(state.edits).some(function (w) { return Object.keys(state.edits[w] || {}).length; });
-    var e = { kitchen: !!s.kit, tools: (s.tool || 0) >= 10, boxes: (s.box || 0) >= 10, clock: (s.time || 0) >= 10, cold: (s.store || 0) >= 5, heart: heartWeek()[0] >= 20,
-      order: (s.order || 0) >= 5, perfect: (s.perfect || 0) >= 1, roll: (s.combo || 0) >= 8, streak: playStreak(g) >= 3, week: (s.weeks || 0) >= 1, mine: mine };
+    var e = { kitchen: !!s.kit, tools: (s.tool || 0) >= 25, boxes: (s.box || 0) >= 15, clock: (s.time || 0) >= 10, cold: (s.store || 0) >= 15, heart: heartWeek()[0] >= 20,
+      measure: (s.amt || 0) >= 25, perfect: (s.perfect || 0) >= 1, roll: (s.combo || 0) >= 15, streak: playStreak(g) >= 3, week: (s.weeks || 0) >= 1, mine: mine };
     return TROPHIES.filter(function (t) { if (e[t[0]] && !g.troph[t[0]]) { g.troph[t[0]] = isoOf(T); return true; } return false; });
   }
   // Little sound effects, made on the spot (no files, and no tunes); 🔊 at the top turns them off
@@ -4355,7 +5313,7 @@ details.shopc summary .more{color:var(--muted);font-size:13px;white-space:nowrap
     if (!state.game.snd) return;
     try {
       GAC = GAC || new (window.AudioContext || window.webkitAudioContext)();
-      var f = { ok: [520, 880, 0.14], combo: [640, 1180, 0.14], no: [300, 160, 0.2], tick: [900, 1050, 0.06], done: [880, 880, 0.7] }[kind] || [600, 900, 0.1];
+      var f = { ok: [520, 880, 0.14], combo: [640, 1180, 0.14], no: [300, 160, 0.2], tick: [900, 1050, 0.06], pop: [700, 1000, 0.08], done: [880, 880, 0.7] }[kind] || [600, 900, 0.1];
       var t0 = GAC.currentTime, o = GAC.createOscillator(), v = GAC.createGain();
       o.type = kind === 'no' ? 'triangle' : 'sine';
       o.frequency.setValueAtTime(f[0], t0); o.frequency.exponentialRampToValueAtTime(f[1], t0 + Math.min(f[2], 0.15));
@@ -4367,16 +5325,15 @@ details.shopc summary .more{color:var(--muted);font-size:13px;white-space:nowrap
     if (G.sayKey !== key) { var l = SAY[kind]; G.sayKey = key; G.sayLine = l[Math.floor(Math.random() * l.length)]; }
     return G.sayLine;
   }
-  function award(q, right) {
+  function award(k, right, peek) { // one thing done: XP, the combo, and the counts the trophies use
     var g = state.game, s = g.st;
     if (right) {
       G.combo++; G.best = Math.max(G.best, G.combo); s.combo = Math.max(s.combo || 0, G.combo);
-      G.last = G.peek ? 5 : 10 + Math.min(10, (G.combo - 1) * 2);
+      G.last = peek ? 2 : 5 + Math.min(5, G.combo - 1);
       G.right++; G.gained += G.last; g.xp += G.last;
-      var k = { tool: 'tool', many: 'box', box: 'box', time: 'time', temp: 'time', store: 'store', amt: 'amt', cnt: 'amt', next: 'next', order: 'order' }[q.k];
       if (k) s[k] = (s[k] || 0) + 1;
     } else { G.combo = 0; G.last = 0; G.clean = false; }
-    if (G.peek) G.clean = false;
+    if (peek) G.clean = false;
   }
   function finishLevel(g, lv) {
     var perfect = G.clean && G.asked > 0 && G.right === G.asked, sc = G.asked ? G.right / G.asked : 1, st = sc >= 0.9 ? 3 : sc >= 0.6 ? 2 : 1;
@@ -4392,17 +5349,6 @@ details.shopc summary .more{color:var(--muted);font-size:13px;white-space:nowrap
     G.end = { stars: st, bonus: bonus, perfect: perfect, rankUp: r1 !== G.rank0 ? r1 : null, troph: G.won.concat(checkTrophies(g)) };
     save(); blip('done');
     if (st === 3 || G.end.rankUp) setTimeout(celebrate, 250);
-  }
-  function startCard() { // how the card begins: read it first, or answer from memory
-    var E = G.deck[G.i]; G.pick = -1; G.peek = false;
-    if (!E) return;
-    if (E.ord) {
-      var left = shuffled(E.ord.order.map(function (x, i) { return i; }), Math.random);
-      if (left.every(function (x, i) { return x === i; })) left.push(left.shift());
-      G.ord = { left: left, done: [], miss: 0, bad: -1, run: 0 }; G.phase = 'quiz'; return;
-    }
-    var c = E.c || {};
-    G.phase = c.dev ? 'quiz' : E.q && E.read ? 'read' : E.q ? 'quiz' : 'info';
   }
   function renderGame() {
     var el = $('view-game'), D = gameData();
@@ -4437,16 +5383,16 @@ details.shopc summary .more{color:var(--muted);font-size:13px;white-space:nowrap
       if (ti >= 0) {
         var th = heartOf(L[ti]), seen = L[ti].steps.some(function (st) { return g.mem[st.id] !== undefined; });
         h += '<button class="gq-warm" data-gm="' + (seen ? 'warm' : 'play') + '" data-i="' + ti + '"><span class="emo">🍽️</span><span><b>Tonight: ' + esc(L[ti].label) + '</b><small>' +
-          (seen ? 'Warm up from memory before you cook · 🧠 ' + th[0] + '/' + th[1] : 'Learn it before you cook: about 3 minutes') + '</small></span><span class="gq-qa">›</span></button>';
+          (seen ? 'Cook it here from memory first · 🧠 ' + th[0] + '/' + th[1] : 'Cook it here first, step by step') + '</small></span><span class="gq-qa">›</span></button>';
       } else if (dk === 'sat' && T === curSat) {
-        h += '<button class="gq-warm" data-gm="prep"><span class="emo">🛒</span><span><b>Prep day today</b><small>6 questions on today’s prep, the tricky ones first</small></span><span class="gq-qa">›</span></button>';
+        h += '<button class="gq-warm" data-gm="prep"><span class="emo">🛒</span><span><b>Prep day today</b><small>4 of today’s prep steps, the ones you know least</small></span><span class="gq-qa">›</span></button>';
       }
     }
     if (nextI >= 0) h += '<button class="btn gq-go" data-gm="play" data-i="' + nextI + '"><span>▶</span> ' + (done ? 'Carry on' : 'Start') + ': ' + esc(L[nextI].label) + '</button>';
     else if (weak >= 0) h += '<button class="btn gq-go" data-gm="play" data-i="' + weak + '"><span>🧠</span> Practise from memory: ' + esc(L[weak].label) + '</button>';
     else h += '<div class="gq-alldone"><span class="gq-mini">' + buddy('yes') + '</span><b>You know the whole week by heart. You’re ready to cook it!</b></div>';
-    h += '<button class="gq-quick" data-gm="quick"><span class="emo">⚡</span><span><b>Quick round</b><small>5 questions, the tricky ones first · about a minute</small></span><span class="gq-qa">›</span></button>';
-    if (!today && streak) h += '<p class="gq-nudge">Play a level or a quick round today to keep your 🔥 ' + streak + '-day streak.</p>';
+    h += '<button class="gq-quick" data-gm="quick"><span class="emo">⚡</span><span><b>Quick cook</b><small>3 steps you know least, from memory · about 2 minutes</small></span><span class="gq-qa">›</span></button>';
+    if (!today && streak) h += '<p class="gq-nudge">Play a level or a quick cook today to keep your 🔥 ' + streak + '-day streak.</p>';
     // the map: one stop per level, along a winding path
     var rows = [], pts = [], y = 6, X = [50, 76, 50, 24], k = 0, sec = '', now = nextI >= 0 ? nextI : weak;
     L.forEach(function (lv, i) {
@@ -4462,10 +5408,11 @@ details.shopc summary .more{color:var(--muted);font-size:13px;white-space:nowrap
     var path = pts.map(function (p, i) { if (!i) return 'M' + p[0] + ' ' + p[1]; var q = pts[i - 1], m = (q[1] + p[1]) / 2; return 'C' + q[0] + ' ' + m + ' ' + p[0] + ' ' + m + ' ' + p[0] + ' ' + p[1]; }).join(' ');
     h += '<div class="gm" style="height:' + y + 'px"><svg class="gm-path" viewBox="0 0 100 ' + y + '" preserveAspectRatio="none" aria-hidden="true"><path d="' + path + '"/></svg>' + rows.join('') + '</div>';
     h += '<div class="panel gq-how"><h3 style="margin-top:0">🧠 How it gets you cooking without looking</h3><ul class="gl2">' +
-      '<li><span><b>First time:</b> read each step, then answer with it hidden.</span></li>' +
-      '<li><span><b>After that:</b> steps you’ve seen start hidden. Remember first, then check.</span></li>' +
-      '<li><span><b>Mistakes come back</b> before the level ends, and quick rounds pick the steps you know least.</span></li>' +
-      '<li><span><b>On a cooking night,</b> warm up from memory just before you start.</span></li></ul></div>';
+      '<li><span><b>Every step is the real one.</b> Go to the right station, put in the right amounts, chop, cook it to the right point, then box it or put it away.</span></li>' +
+      '<li><span><b>First time:</b> the step is on the ticket, so read it and do it.</span></li>' +
+      '<li><span><b>After that:</b> the ticket is hidden. Do it from memory, and 🔍 peek only if you must.</span></li>' +
+      '<li><span><b>Two slips</b> bring the ticket back next time, and quick cooks pick the steps you know least.</span></li>' +
+      '<li><span><b>On a cooking night,</b> cook it here from memory just before you start.</span></li></ul></div>';
     h += '<div class="panel"><h3 style="margin-top:0">🏆 Trophies <small class="gq-n">' + tro + ' of ' + TROPHIES.length + '</small></h3><div class="gq-tro">' + TROPHIES.map(function (t) {
       return '<button class="gq-t' + (g.troph[t[0]] ? ' got' : '') + '" data-gm="tro" data-t="' + t[0] + '">' + art('trophy-' + t[0], t[1], 'gq-ti') + '<span>' + t[2] + '</span></button>';
     }).join('') + '</div></div>';
@@ -4476,77 +5423,41 @@ details.shopc summary .more{color:var(--muted);font-size:13px;white-space:nowrap
       }).join('') + '</ul>' : '<p class="small" style="margin:0">Found a step you do differently? Tap <b>✏️ Fix this step</b> while you play. Your version shows in the day, cook mode, the voice and the game.</p>') + '</div>';
     return h;
   }
-  function optsHTML(q, answered) {
-    var right = G.pick === q.ok;
-    return '<div class="gp-q">' + esc(q.q) + '</div><div class="gp-opts">' + q.a.map(function (a, i) {
-      var cls = answered ? (i === q.ok ? 'ok' : i === G.pick ? 'no' : 'dim') : '';
-      return '<button class="' + cls + '" data-gm="ans" data-a="' + i + '"' + (answered ? ' disabled' : '') + '><i>' + 'ABC'.charAt(i) + '</i><span>' + esc(a) + '</span>' +
-        (answered && i === q.ok ? '<em>✓</em>' : answered && i === G.pick ? '<em>✗</em>' : '') + '</button>';
-    }).join('') + '</div>' +
-      (answered ? '<div class="gp-why ' + (right ? 'good' : 'bad') + '">' + (right ? '<b>+' + G.last + ' XP' + (G.combo >= 2 ? ' · 🔥 combo ×' + G.combo : '') + '</b>' : '<b>The answer: ' + esc(q.a[q.ok]) + '</b>') +
-        (q.why ? '<div>💡 ' + esc(q.why) + '</div>' : '') + '</div>' : '');
-  }
-  function ctxHTML(q, answered) { // the sentence the question is about; once answered, the gap shows the answer
-    if (!q.ctx) return '';
-    return '<div class="gp-ctx">' + (answered ? q.ctx.replace('<b class="gp-gap">?</b>', '<b class="gp-gap ok">' + esc(q.a[q.ok]) + '</b>') : q.ctx) + '</div>';
-  }
   function gamePlay(D) {
-    var g = D.g, lv = curLv(), E = G.deck[G.i], c = E.c || {}, q = E.q || (c.dev ? gq(c) : null), ph = G.phase, key = G.at + ':' + G.i, n = G.deck.length;
-    var right = E.ord ? ph === 'answered' && !G.ord.miss : !!q && G.pick === q.ok;
-    var mood = ph === 'answered' ? (right ? 'yes' : 'oops') : ph === 'quiz' && !c.dev ? 'think' : 'hello';
-    var say = ph === 'answered' ? (right ? line('yes', 'a' + key) : E.ord ? 'Now you’ve seen the order. It sticks with practice.' : line(E.again ? 'no2' : 'no', 'a' + key))
-      : c.pick ? SAY.pick[0] : c.miss ? SAY.miss[0] : c.dev ? line('dev', 'd' + key) : E.ord ? line('order', 'o' + key) : !q ? SAY.info[0]
-      : ph === 'read' ? line('read', 'r' + key) : E.again ? line('again', 'g' + key) : q.k === 'next' ? line('next', 'n' + key) : E.hid ? line('recall', 'h' + key) : line('quiz', 'q' + key);
-    var from = lv.quick && E.lv ? E.lv : lv;
-    var h = '<div class="gp-top"><button class="gp-x" data-gm="home" aria-label="Back to the map">✕</button><div class="gp-bar"><span style="width:' + Math.round((G.i + (ph === 'answered' ? 1 : 0)) / n * 100) + '%"></span></div>' +
+    var g = D.g, lv = curLv(), E = G.deck[G.i], c = E.c || {}, n = G.deck.length, sim = !!(E.tasks && c.id);
+    var part = E.done ? 1 : sim ? E.ti / E.tasks.length : 0, from = lv.quick && E.lv ? E.lv : lv;
+    var h = '<div class="gp-top"><button class="gp-x" data-gm="home" aria-label="Back to the map">✕</button><div class="gp-bar"><span style="width:' + Math.round((G.i + part) / n * 100) + '%"></span></div>' +
       '<span class="gp-xp" id="gpXp">⭐ ' + g.xp + '</span></div>' +
-      '<div class="gp-meta"><span>' + from.icon + ' ' + esc(from.label) + '</span><span class="gp-c">' + (G.combo >= 2 ? '<b class="gp-combo">🔥 ×' + G.combo + '</b>' : '') + (G.i + 1) + ' of ' + n + '</span></div>' +
-      '<div class="gp-coach ' + mood + '"><div class="gp-face">' + buddy(mood) + '<span class="gp-mood">' + POSE[mood][1] + '</span></div><div class="gp-say">' + esc(say) + '</div></div>' +
-      '<div class="gp-card ' + (ph === 'answered' ? (right ? 'good' : 'bad') : '') + '">';
+      '<div class="gp-meta"><span>' + from.icon + ' ' + esc(from.label) + '</span><span class="gp-c">' + (G.combo >= 2 ? '<b class="gp-combo">🔥 ×' + G.combo + '</b>' : '') +
+      (lv.kit ? '' : 'Step ') + (G.i + 1) + ' of ' + n + '</span></div>';
+    var fix = c.id ? '<button class="linkbtn gp-fix" data-gm="fix">✏️ Fix this step' + (isPlus() ? '' : ' 👑') + '</button>' : '';
+    if (sim) {
+      h += simPlay(D, E);
+      return h + '<div class="gp-act' + (E.done ? '' : ' quiet') + '">' + (E.done ? '<button class="btn gp-good" data-gm="next">' + (G.i + 1 < n ? 'Next step ›' : 'Finish ›') + '</button>' : '') + fix + '</div>';
+    }
+    // a card about your kitchen, or a step with nothing to do at the counter: read it
+    var say = c.pick ? SAY.pick[0] : c.miss ? SAY.miss[0] : c.dev ? line('dev', 'd' + G.at + ':' + G.i) : SAY.info[0];
+    h += '<div class="gp-coach hello"><div class="gp-face">' + buddy('hello') + '<span class="gp-mood">' + POSE.hello[1] + '</span></div><div class="gp-say">' + esc(say) + '</div></div><div class="gp-card">';
     if (c.pick) {
       h += '<h3 class="gp-h">Which of these do you have?</h3><p class="small" style="margin-top:0">The game, and the tips in your days, use only what’s in your kitchen.</p>' +
         '<div class="gkit">' + KIT.map(function (k) { return '<button class="' + (G.kit && G.kit[k[0]] ? 'on' : '') + '" data-gm="kit" data-k="' + k[0] + '">' + k[1] + ' ' + k[2] + '</button>'; }).join('') + '</div>';
     } else if (c.miss || c.dev) {
       var x = c.dev || c.miss;
       h += '<div class="gp-tool">' + art('tool-' + x[0], x[1], 'gp-ti' + (c.miss ? ' off' : '')) + '<div><small>' + (c.miss ? 'Not in your kitchen' : 'Your kitchen') + '</small><b>' + x[2] + '</b></div></div>' +
-        '<p class="gp-tip">' + esc(c.miss ? kitTip(c.miss) : x[3]) + '</p>' + (c.dev ? optsHTML(q, ph === 'answered') : '');
-    } else if (E.ord) {
-      var O = E.ord.order, S = G.ord;
-      h += '<h3 class="gp-h">🔢 ' + esc(E.ord.title) + '</h3><p class="small" style="margin-top:0">' + (ph === 'answered' ? (S.miss ? S.miss + ' slip' + (S.miss === 1 ? '' : 's') + ' on the way. Here’s the order:' : 'All in order, without a slip!') : 'Tap them in the order you do them.') + '</p>' +
-        (S.done.length ? '<ol class="gp-ord">' + S.done.map(function (k) { return '<li>' + esc(O[k]) + '</li>'; }).join('') + '</ol>' : '') +
-        (S.left.length ? '<div class="gp-opts gp-left">' + S.left.map(function (k) {
-          return '<button class="' + (S.bad === k ? 'no' : S.run >= 2 && k === S.done.length ? 'hint' : '') + '" data-gm="ord" data-o="' + k + '"><span>' + esc(O[k]) + '</span></button>';
-        }).join('') + '</div>' : '') +
-        (ph === 'answered' ? '<div class="gp-why ' + (right ? 'good' : 'bad') + '">' + (right ? '<b>+' + G.last + ' XP' + (G.combo >= 2 ? ' · 🔥 combo ×' + G.combo : '') + '</b>' : '<b>In order now. Play again and try it without a slip.</b>') + '</div>' : '');
-    } else {
-      h += c.mine ? '<div class="gp-mine">✏️ Your version</div>' : '';
-      if (!q || ph === 'read') h += '<div class="gp-step">' + c.html + '</div>';
-      else {
-        if (ph === 'quiz' && G.peek) h += '<div class="gp-step small">' + c.html + '</div>';
-        h += (E.hid && ph === 'quiz' ? '<div class="gp-tag">🧠 From memory</div>' : '') + ctxHTML(q, ph === 'answered') + optsHTML(q, ph === 'answered');
-        if (ph === 'answered') h += '<div class="gp-step small"><div class="gp-tag">The step</div>' + c.html + '</div>';
-      }
-    }
+        '<p class="gp-tip">' + esc(c.miss ? kitTip(c.miss) : x[3]) + '</p>';
+    } else h += (c.mine ? '<div class="gp-mine">✏️ Your version</div>' : '') + '<div class="gp-step">' + c.html + '</div>';
     h += '</div>';
-    var act = '';
-    if (c.pick) act = '<button class="btn" data-gm="kitsave">Save my kitchen ›</button>';
-    else if (c.miss || (!q && !E.ord)) act = '<button class="btn" data-gm="next">Got it ›</button>';
-    else if (ph === 'read') act = '<button class="btn" data-gm="quiz">I’m ready ›</button>';
-    else if (ph === 'quiz') act = E.ord ? '<div class="gp-hint">Tap the one that comes next</div>' : c.dev ? '<div class="gp-hint">Tap an answer</div>' :
-      '<button class="btn secondary" data-gm="peek"' + (G.peek ? ' disabled' : '') + '>🔍 ' + (G.peek ? 'Peeking: a right answer is now 5 XP' : 'Peek at the step') + '</button>';
-    else act = '<button class="btn' + (right ? ' gp-good' : '') + '" data-gm="next">' + (G.i + 1 < n ? 'Continue ›' : 'Finish ›') + '</button>';
-    if (c.id && !E.ord) act += '<button class="linkbtn gp-fix" data-gm="fix">✏️ Fix this step' + (isPlus() ? '' : ' 👑') + '</button>';
-    return h + '<div class="gp-act">' + act + '</div>';
+    return h + '<div class="gp-act">' + (c.pick ? '<button class="btn" data-gm="kitsave">Save my kitchen ›</button>' : '<button class="btn" data-gm="next">Got it ›</button>') + fix + '</div>';
   }
   function gameEnd(D) {
     var E = G.end || { stars: 1, troph: [] }, lv = curLv(), warm = G.memMode, nx = lv.quick || warm ? null : G.levels[G.at + 1], hk = lv.quick ? null : heartOf(lv);
     var h = '<div class="ge"><div class="ge-face">' + buddy('yes') + '<span class="gp-mood">🎉</span></div>' +
       '<h2>' + (E.perfect ? 'Perfect!' : ['', 'Level done!', 'Great job!', 'Brilliant!'][E.stars]) + '</h2><div class="ge-lv">' + lv.icon + ' ' + esc(lv.label) + (warm ? ' · warm-up' : '') + '</div>' +
       '<div class="ge-stars">' + [1, 2, 3].map(function (i) { return '<span class="' + (i <= E.stars ? 'on' : '') + '" style="animation-delay:' + (0.15 + i * 0.22) + 's">★</span>'; }).join('') + '</div>' +
-      '<div class="ge-stats"><div><b>' + (G.asked ? G.right + '/' + G.asked : '✓') + '</b><small>right</small></div><div><b>+' + G.gained + '</b><small>XP</small></div><div><b>×' + G.best + '</b><small>best combo</small></div></div>' +
-      (E.perfect ? '<div class="ge-note">💯 No mistakes and no peeking: +10 bonus XP</div>' : '') +
+      '<div class="ge-stats"><div><b>' + (G.asked ? G.right + '/' + G.asked : '✓') + '</b><small>first time</small></div><div><b>+' + G.gained + '</b><small>XP</small></div><div><b>×' + G.best + '</b><small>best combo</small></div></div>' +
+      (E.perfect ? '<div class="ge-note">💯 No slips and no peeking: +10 bonus XP</div>' : '') +
       (hk && hk[1] ? '<div class="ge-heart"><b>🧠 By heart: ' + hk[0] + ' of ' + hk[1] + ' steps</b><small>' + (hk[0] >= hk[1] ? 'Every step! You’re ready to cook this with barely a glance.' :
-        'Play it again later. Steps you’ve seen start hidden, so each go makes you remember them.') + '</small></div>' : '') +
+        'Play it again later. Steps you’ve done start hidden, so each go makes you cook them from memory.') + '</small></div>' : '') +
       (E.rankUp ? '<div class="ge-win">' + art('rank-' + (RANKS.indexOf(E.rankUp) + 1), E.rankUp[1].split(' ')[0], 'ge-wi') + '<div><small>New rank!</small><b>' + rankName(E.rankUp) + '</b></div></div>' : '') +
       E.troph.map(function (t) { return '<div class="ge-win">' + art('trophy-' + t[0], t[1], 'ge-wi') + '<div><small>New trophy</small><b>' + t[2] + '</b></div></div>'; }).join('') + '</div>';
     var again = warm ? 'warm' : 'play';
@@ -4560,18 +5471,6 @@ details.shopc summary .more{color:var(--muted);font-size:13px;white-space:nowrap
     var f = document.createElement('span'); f.className = 'gp-float'; f.textContent = '+' + n; x.appendChild(f);
     setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 1000);
   }
-  function gq(c) { // a kitchen card's question
-    var o = shuffled([0, 1, 2], seeded(c.dev[0]));
-    return { k: 'dev', q: c.dev[4], a: o.map(function (i) { return c.dev[5][i]; }), ok: o.indexOf(0), why: '' };
-  }
-  function afterAnswer(right, sound) { // save, sound, trophies, and keep the answer in view
-    var won = checkTrophies(state.game); G.won = G.won.concat(won);
-    save(); blip(sound);
-    if (navigator.vibrate) navigator.vibrate(right ? 15 : [30, 40, 30]);
-    renderGame(); floatXP(right ? G.last : 0);
-    won.forEach(function (t) { toast('🏆 New trophy: ' + t[2], 3000); });
-    var why = document.querySelector('#view-game .gp-why'); if (why && why.getBoundingClientRect().bottom > innerHeight - 140) why.scrollIntoView({ block: 'center', behavior: 'smooth' });
-  }
   $('view-game').addEventListener('click', function (e) {
     var b = e.target.closest('[data-gm]'); if (!b) return;
     var a = b.getAttribute('data-gm'), D = gameData(); if (!D) return;
@@ -4584,61 +5483,65 @@ details.shopc summary .more{color:var(--muted);font-size:13px;white-space:nowrap
     if (a === 'play' || a === 'quick' || a === 'warm' || a === 'prep') {
       var at = a === 'quick' || a === 'prep' ? 'q' : +b.getAttribute('data-i');
       if (at !== 'q' && !G.levels[at]) return;
-      var deck = at === 'q' ? quickDeck(a === 'prep' ? 'sat' : '', a === 'prep' ? 6 : 5) : buildDeck(G.levels[at], a === 'warm');
+      var deck = at === 'q' ? quickDeck(a === 'prep' ? 'sat' : '', a === 'prep' ? 4 : 3) : buildDeck(G.levels[at], a === 'warm');
       if (!deck.length) { toast('Nothing to practise here yet'); return; }
       G.at = at; G.deck = deck; G.memMode = a === 'warm';
-      if (at === 'q') G.quick = a === 'prep' ? { key: 'prep', icon: '🛒', label: 'Prep day practice', title: 'Prep day practice', quick: true } : { key: 'quick', icon: '⚡', label: 'Quick round', title: 'Quick round', quick: true };
+      if (at === 'q') G.quick = a === 'prep' ? { key: 'prep', icon: '🛒', label: 'Prep day practice', title: 'Prep day practice', quick: true } : { key: 'quick', icon: '⚡', label: 'Quick cook', title: 'Quick cook', quick: true };
       G.i = 0; G.right = 0; G.asked = 0; G.gained = 0; G.combo = 0; G.best = 0; G.clean = true; G.end = null; G.won = []; G.up = {}; G.bad = {};
       G.rank0 = rank(g.xp); G.kit = JSON.parse(JSON.stringify(state.prefs.kit || {}));
-      startCard(); renderGame(); window.scrollTo(0, 0); return;
+      G.here = ''; G.pot = []; G.heat = ''; G.lid = ''; G.mode = ''; G.soft = false; G.tipped = {}; G.flash = null; G.pop = 0; // a clean counter
+      simBegin(); renderGame(); window.scrollTo(0, 0); return;
     }
     if (a === 'kit') { var k = b.getAttribute('data-k'); G.kit[k] = !G.kit[k]; b.classList.toggle('on', G.kit[k]); return; }
     if (a === 'kitsave') {
       state.prefs.kit = {}; KIT.forEach(function (x) { state.prefs.kit[x[0]] = !!G.kit[x[0]]; }); save(); renderToday();
-      G.key = ''; gameData(); G.at = 0; G.deck = buildDeck(G.levels[0]); G.i = 0; startCard(); renderGame(); toast('Saved your kitchen ✓'); return;
+      G.key = ''; gameData(); G.at = 0; G.deck = buildDeck(G.levels[0]); G.i = 0; simBegin(); renderGame(); toast('Saved your kitchen ✓'); return;
     }
     if (!E) return;
-    if (a === 'quiz') { G.phase = 'quiz'; renderGame(); window.scrollTo(0, 0); return; }
-    if (a === 'peek') { G.peek = true; renderGame(); return; }
-    if (a === 'ans' && G.phase !== 'answered') {
-      var q = E.q || gq(c), right = +b.getAttribute('data-a') === q.ok;
-      G.pick = +b.getAttribute('data-a'); G.phase = 'answered'; G.asked++;
-      award(q, right);
-      if (E.q && c && c.id) remember(E, right);
-      // a wrong answer comes back once, near the end: before the order challenge, which stays the finale
-      if (!right && E.q && !E.again) {
-        var back = { c: c, lv: E.lv, i: E.i, q: E.q, again: true }, L = G.deck.length;
-        if (L - 1 > G.i && G.deck[L - 1].ord) G.deck.splice(L - 1, 0, back); else G.deck.push(back);
-      }
-      afterAnswer(right, right ? (G.combo >= 3 ? 'combo' : 'ok') : 'no'); return;
-    }
-    if (a === 'ord' && E.ord && G.phase === 'quiz') {
-      var S = G.ord, o = +b.getAttribute('data-o');
-      if (o === S.done.length) { S.done.push(o); S.left.splice(S.left.indexOf(o), 1); S.bad = -1; S.run = 0; }
-      else { S.miss++; S.bad = o; S.run++; }
-      if (S.left.length) { blip(S.bad < 0 ? 'tick' : 'no'); if (S.bad >= 0 && navigator.vibrate) navigator.vibrate([30, 40, 30]); renderGame(); return; }
-      G.phase = 'answered'; G.asked++; award({ k: 'order' }, !S.miss);
-      afterAnswer(!S.miss, S.miss ? 'tick' : 'ok'); return;
-    }
+    if (a === 'peek') { if (E.tasks && !E.done) { E.peek = true; G.clean = false; E.say = 'Peeking: things you do now score 2 XP.'; E.mood = ''; } renderGame(); return; }
     if (a === 'next') {
-      if (!E.q && !E.ord && c && c.id && !g.mem[c.id]) { g.mem[c.id] = 1; save(); } // read it: next time it starts hidden
-      G.i++; if (G.i >= G.deck.length) finishLevel(g, lv); else startCard();
+      if (c && c.id && !E.tasks && !g.mem[c.id]) { g.mem[c.id] = 1; save(); } // read it: next time it starts hidden
+      cancelAnimationFrame(SIMRAF);
+      G.i++; if (G.i >= G.deck.length) finishLevel(g, lv); else simBegin();
       renderGame(); window.scrollTo(0, 0); return;
     }
     if (a === 'fix' && c && c.id) {
       openEdit(D.wk.n, c.id, function () {
-        var id = c.id, keep = G.i, st2 = null, lv2 = null, i2 = -1;
         G.key = ''; gameData();
-        G.levels.forEach(function (x) { (x.steps || []).forEach(function (s, j) { if (s.id === id) { st2 = s; lv2 = x; i2 = j; } }); });
-        if (!st2) { G.at = -1; renderGame(); return; }
-        // your version shows now, read first, and its questions come from it
-        var qs = stepQs(lv2, i2, false, 'e' + Math.random(), G.at === 'q' ? 'quick' : '');
-        G.deck[keep] = { c: st2, lv: lv2, i: i2, q: qs[0] || null, read: true };
-        G.deck.forEach(function (x, j) { if (j !== keep && x.c && x.c.id === id) { x.c = st2; x.lv = lv2; x.q = qs[1] || qs[0] || null; } });
-        startCard(); G.won = G.won.concat(checkTrophies(state.game)); save(); renderGame();
+        var find = function (sid) { var hit = null; G.levels.forEach(function (x) { (x.steps || []).forEach(function (s2, j) { if (s2.id === sid) hit = [x, j]; }); }); return hit; };
+        if (!find(c.id)) { G.at = -1; renderGame(); return; }
+        // every card now uses the new week; this step starts again, with your version on the ticket
+        G.deck = G.deck.map(function (x, j) {
+          var f = x.c && x.c.id ? find(x.c.id) : null; if (!f) return x;
+          if (j === G.i) return simCard(f[0], f[1], false);
+          x.c = f[0].steps[f[1]]; x.lv = f[0]; x.sim = G.sim.steps[x.c.id] || null; return x;
+        });
+        cancelAnimationFrame(SIMRAF); simBegin(); G.won = G.won.concat(checkTrophies(state.game)); save(); renderGame();
       });
+      return;
+    }
+    if (!E.tasks || E.done) return;
+    var t = E.tasks[E.ti]; if (!t) return;
+    var was = E.ti;
+    if (!(E.u && E.u.run && !E.u.run.over)) { E.say = ''; E.mood = ''; E.tip = 0; }
+    simAct(E, t, a, b);
+    renderGame();
+    if (G.pop) { floatXP(G.pop); G.pop = 0; }
+    // a new thing to do: keep it in view on a phone
+    if (E.ti !== was || E.done) {
+      var tk = document.querySelector('#view-game .sm-task, #view-game .sm-fin'), tic = document.querySelector('#view-game .sm-ticket');
+      if (tk && !WIDE.matches) { var r = tk.getBoundingClientRect(), top = tic ? tic.getBoundingClientRect().bottom + 8 : 8; if (r.top < top || r.top > innerHeight * 0.55) window.scrollBy({ top: r.top - top - 70, behavior: 'smooth' }); }
     }
   });
+  (function () { // hold-to-run buttons: by touch, mouse or keyboard
+    var v = $('view-game');
+    v.addEventListener('pointerdown', function (e) { if (e.target.closest('[data-hold]')) { e.preventDefault(); simHold(true); } });
+    ['pointerup', 'pointercancel'].forEach(function (ev) { window.addEventListener(ev, function () { simHold(false); }); });
+    v.addEventListener('contextmenu', function (e) { if (e.target.closest('[data-hold]')) e.preventDefault(); });
+    v.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && e.target.closest('[data-hold]')) { e.preventDefault(); if (!e.repeat) simHold(true); } });
+    v.addEventListener('keyup', function (e) { if ((e.key === ' ' || e.key === 'Enter') && e.target.closest('[data-hold]')) simHold(false); });
+  })();
+  if (/[?&]simtest\b/.test(location.search)) window.__sim = { G: G, state: state, amtOK: simAmtOK, setOK: simSetOK, heatOK: simHeatOK, HEAT: SIM_HEAT, needs: simNeeds }; // for the automated play-through
   // ---------- Start ----------
   function renderAll() { renderToday(); renderWeeks(); renderBreakfast(); renderGroceries(); renderMore(); }
   var lastDay = T, wasPlus = isPlus();
