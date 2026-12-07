@@ -1,6 +1,6 @@
 # Pictures for the 🎮 Game tab
 
-The game works without these: the app draws its own pot and uses emoji until the pictures are here.
+The game works without these: the app draws its own pot and its whole kitchen, and uses emoji for the rest until the pictures are here.
 Make them with ChatGPT, then upload them into this `game` folder on GitHub (**Add file → Upload files**) and ask Claude to wire them in.
 Claude will crop the sheets, resize everything and add them to the app.
 
@@ -54,15 +54,9 @@ The game's companion is the app's own pot. It has no face: its steam, its lid an
 
 > A wide, cosy illustration of a bright, modern home kitchen counter for the header of a cooking game: a wooden chopping board with a few sliced vegetables (tomato, carrot, bell pepper, onion), a small bunch of fresh herbs, a bowl of lemons, a row of clear food storage boxes with blank labels, an electric pressure cooker, and a cute round tomato-orange cooking pot with a soft-orange lid and a small green leaf on top (no face), steaming gently. Soft daylight from a window. Generic and international: nothing that points to one country, cuisine or religion. Keep the left half simple and light so text can sit on top. Landscape 1536×1024, with a soft peach-and-cream background (not transparent). Style: cute, polished flat vector illustration, soft gradients, gentle shading, rounded friendly shapes, no heavy outlines, warm palette of tomato orange, soft orange, warm cream, sunny yellow and soft pink, with only small touches of leaf green. Rules: nothing has a face, eyes or a mouth; no people, hands or animals; no religious or festive symbols of any faith; no alcohol, wine glasses or pork; no text, letters, numbers, logos or brand names.
 
-## 6. Kitchen stations: two sheets → **stations-1.png** and **stations-2.png**
+## 6. Kitchen stations: nothing to make
 
-In the game you cook each step at a kitchen counter: you pick a station, put things in, set the heat and put the food away. Until these are here, the stations show emoji. The appliances from the tools sheet are used as their stations too.
-
-**stations-1.png**
-> Eight kitchen station icons, each the same size and centred in its own space, with clear space between them, in a grid of 4 columns and 2 rows. Top row, left to right: 1) a two-burner stove top with one small blue-and-orange flame, 2) a stovetop pressure cooker with a whistle weight on its lid, 3) a built-in oven with a warm glowing window, 4) a wooden chopping board with a chef's knife. Bottom row, left to right: 5) a large mixing bowl with a wooden spoon, 6) a kitchen sink with a curved tap and a few water drops, 7) a round wooden rolling board with a rolling pin and a dusting of flour, 8) a serving platter with a serving spoon. Generic designs with no brand names, logos or labels. Landscape 1536×1024. Style: cute, polished flat vector illustration for a premium mobile cooking game: soft gradients, gentle shading, rounded friendly shapes, no heavy outlines, warm palette of tomato orange (#FF6A3D), soft orange (#FF9F43), deep orange-red (#D9461E), warm cream (#FFF8F1), sunny yellow (#FFC233) and soft pink (#FF5C7A), with only small touches of leaf green (#2FB67C). Rules: nothing has a face, eyes or a mouth; no people, hands or animals; no religious or festive symbols of any faith (no crescent moons, lanterns, crosses, domes or eight-pointed stars); no alcohol, wine glasses or pork; no dice or playing cards; no text, letters, numbers, logos or brand names. Transparent background (PNG).
-
-**stations-2.png**
-> Eight kitchen storage icons in the same style, each the same size and centred in its own space, with clear space between them, in a grid of 4 columns and 2 rows. Top row, left to right: 1) a small stack of zip-top freezer bags, 2) three small folded paper spice packets, 3) two glass jars with lids, 4) a muffin tin with paper cups. Bottom row, left to right: 5) a clear food storage box with a lid and a blank label, 6) a tall fridge with its door slightly open, 7) a freezer drawer pulled open with a little frost, 8) a kitchen cupboard with its doors open and jars on the shelves. Generic designs with no brand names, logos or labels. Landscape 1536×1024. Style: cute, polished flat vector illustration for a premium mobile cooking game: soft gradients, gentle shading, rounded friendly shapes, no heavy outlines, warm palette of tomato orange (#FF6A3D), soft orange (#FF9F43), deep orange-red (#D9461E), warm cream (#FFF8F1), sunny yellow (#FFC233) and soft pink (#FF5C7A), with only small touches of leaf green (#2FB67C). Rules: nothing has a face, eyes or a mouth; no people, hands or animals; no religious or festive symbols of any faith (no crescent moons, lanterns, crosses, domes or eight-pointed stars); no alcohol, wine glasses or pork; no dice or playing cards; no text, letters, numbers, logos or brand names. Transparent background (PNG).
+The kitchen draws every station itself: the stove with its knob and flames, the oven, the Instant Pot, the pressure cooker, the air fryer, the rice cooker, the Ninja, the pull-string chopper, the dicer, the knife and board, the bowl, the sink, the boxes, bags, jars and spice packets, the plate, the dishwasher, and the fridge, freezer and cupboard. Drawn in code, they can glow, steam, spin, open and pour, so there are no station pictures to make.
 
 ## Where each picture goes
 
@@ -70,7 +64,6 @@ In the game you cook each step at a kitchen counter: you pick a station, put thi
 |---|---|
 | pot-hello, pot-think, pot-cheer, pot-oops | The pot on the game's home screen and at the counter while you cook: hello when a step starts, thinking while you work, cheering after a right move, encouraging after a slip, and on the end screen |
 | ranks | The rank badge on the home screen and the “New rank!” card: Kitchen helper, Line cook, Sous chef, Head chef, Kitchen legend |
-| tools | The “Your kitchen” level, one card per appliance: Instant Pot, air fryer, Ninja chopper, pull-string chopper, cube dicer, rice cooker, dishwasher. In the kitchen they are also the stations for those appliances |
+| tools | The “Your kitchen” level, one card per appliance: Instant Pot, air fryer, Ninja chopper, pull-string chopper, cube dicer, rice cooker, dishwasher |
 | trophies | The trophy shelf and the “New trophy” card: Know your kitchen, Right station, Box boss, On the clock, Cool keeper, By heart, Spot-on measures, Perfect level, On a roll, Three days running, Week ready, Your way |
-| stations-1, stations-2 | The kitchen counter: the station tiles you pick from, the big station picture while you cook, and the fridge, freezer and cupboard when you put things away |
 | banner | Softly behind the top of the game's home screen |
