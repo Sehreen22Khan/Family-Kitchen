@@ -4,7 +4,8 @@
   1. Never change the storage name: kitchen-data-v1
   2. Only ADD new saved fields. Never rename or remove existing ones
      (anchor, anchorWeek, pauseFrom, pauseTo, ticks, start, done,
-      plus, groceries, notes, favs, theme, timersRun, prefs, menus, voice).
+      plus, groceries, notes, favs, theme, timersRun, prefs, menus, voice,
+      edits, game, imports).
   3. Never reset or overwrite saved data when the page loads.
   4. Never rename the GitHub username or the repo.
 -->
@@ -931,7 +932,6 @@ button.gq-coach:active{transform:scale(.93)}
 @keyframes smBump{50%{transform:scale(.9) rotate(-5deg)}}
 @keyframes smHeat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes smGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,159,67,.0),0 6px 0 var(--line2)}50%{box-shadow:0 0 0 10px rgba(255,159,67,.25),0 6px 0 var(--line2)}}
-.sm{display:flex;flex-direction:column;gap:10px}
 .sm-l,.sm-r{display:flex;flex-direction:column;gap:10px;min-width:0}
 /* the step: on the ticket while you learn it, hidden once you know it */
 .sm-ticket{position:sticky;top:calc(env(safe-area-inset-top) + 6px);z-index:5;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:11px 14px;box-shadow:var(--shadow)}
@@ -1560,6 +1560,58 @@ html.kxon,html.kxon body{overflow:hidden;overscroll-behavior:none}
   #print .sub{border:0;background:none;padding:0 0 0 12px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Your recipes: adding one from a link */
+.mine .mh{display:flex;align-items:flex-start;gap:10px;margin-bottom:4px}
+.mine .mh .btn{flex:none}
+.mine .mrow:nth-child(2){border-top:0}
+details.ingd{margin:10px 0;border:1px solid var(--line);border-radius:16px;background:var(--card2);padding:0 13px}
+details.ingd>summary{list-style:none;padding:11px 0;cursor:pointer;display:flex;gap:8px;align-items:center;font-size:15px}
+details.ingd>summary::-webkit-details-marker{display:none}
+details.ingd>summary .more{margin-left:auto;color:var(--brand-text);font-size:12.5px;font-weight:800;white-space:nowrap}
+details.ingd h4{margin:8px 0 2px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+ul.ingl{margin:0 0 10px;padding-left:20px;font-size:15px;line-height:1.5}
+ul.ingl li{margin:2px 0}
+.imsrc{margin:12px 0 0}
+.imsrc a{color:var(--brand-text);font-weight:800}
+label small{font-weight:600}
+.imhow{margin:8px 0 0;line-height:1.45}
+.imcard{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:9px 10px;margin-top:8px}
+.imcard .imic{flex:none;width:36px;height:36px;border-radius:11px;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:19px}
+.imcard .imct{flex:1;min-width:0;line-height:1.25}
+.imcard .imct small{display:block;color:var(--muted);font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.imcard .btn{flex:none}
+.imframe{display:block;width:100%;height:540px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:8px}
+.imframe.yt{height:auto;aspect-ratio:16/9}
+.warnbox{border-color:rgba(220,80,40,.35);background:rgba(255,106,61,.08)}
+.imhal{margin:4px 0 2px}
+.imhal .hl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border:1px solid rgba(220,80,40,.35);background:rgba(255,106,61,.08);border-radius:14px;padding:9px 11px;margin:6px 0;font-size:14.5px}
+.imhal .hl>span:first-child{flex:1 1 160px}
+.imhal .hb{display:flex;gap:6px;flex-wrap:wrap}
+.imemo{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.imemo::-webkit-scrollbar{display:none}
+.imemo button{flex:none}
+.imemo button{width:40px;height:40px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:20px;line-height:1;cursor:pointer;padding:0}
+.imemo button.on{border-color:var(--brand);background:var(--brand-soft)}
+.imgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.imtog{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-top:16px;cursor:pointer;color:var(--text);font-size:15px}
+.imtog input{width:22px;height:22px;flex:none;margin:1px 0 0;padding:0;accent-color:var(--brand)}
+.imtog small{display:block;font-weight:600;color:var(--muted);font-size:13px;margin-top:2px;line-height:1.4}
+.imprev{font-size:14px;line-height:1.5}
+.imwk{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.imwk .seg button{white-space:nowrap}
+.imdays{display:flex;gap:5px;margin:6px 0 2px}
+.imdays button{flex:1;min-width:0;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:6px 0;font:inherit;color:inherit;cursor:pointer;line-height:1.15}
+.imdays button b{display:block;font-size:11.5px;font-weight:800;color:var(--muted)}
+.imdays button small{display:block;font-size:17px;font-weight:900}
+.imdays button.on{border-color:var(--brand);background:var(--brand-soft)}
+.imdays button.on b{color:var(--brand-text)}
+.imdays button.past{opacity:.55}
+.imacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.imacts .btn{flex:1 1 auto}
+.imdone{text-align:center;padding:4px 0 2px}
+.imdone .big{font-size:48px;line-height:1.1}
+.imdone h3{margin:6px 0 4px}
+.imsw{margin:0 0 10px;line-height:1.45}
 </style>
 </head>
 <body>
@@ -1578,6 +1630,7 @@ html.kxon,html.kxon body{overflow:hidden;overscroll-behavior:none}
 
 <section id="view-weeks" hidden>
   <div id="menuBox"></div>
+  <div id="mineBox"></div>
   <div class="search" style="margin-bottom:14px"><input id="q" type="search" placeholder="Find a dish, e.g. biryani" autocomplete="off"></div>
   <div class="panel" id="hits" hidden></div>
   <div id="favBox"></div>
@@ -1731,7 +1784,7 @@ html.kxon,html.kxon body{overflow:hidden;overscroll-behavior:none}
   // (Sat 6 Feb) until the first Saturday after Eid (Sat 13 Mar), which is Week 4.
   var DEFAULTS = { anchor: '2027-01-16', anchorWeek: 1, pauseFrom: '2027-02-06', pauseTo: '2027-03-13', ticks: {} };
   // Fields added later (only ever added, never renamed)
-  var EXTRA = { plus: {}, groceries: [], notes: {}, favs: {}, theme: { mode: 'auto', accent: 'tomato' }, timersRun: [], prefs: {}, menus: {}, edits: {}, game: {}, voice: { read: true, listen: true, rate: 1, name: '', asked: false, ai: true, lang: 'en' } };
+  var EXTRA = { plus: {}, groceries: [], notes: {}, favs: {}, theme: { mode: 'auto', accent: 'tomato' }, timersRun: [], prefs: {}, menus: {}, edits: {}, game: {}, imports: {}, voice: { read: true, listen: true, rate: 1, name: '', asked: false, ai: true, lang: 'en' } };
 
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -2616,7 +2669,7 @@ html.kxon,html.kxon body{overflow:hidden;overscroll-behavior:none}
   function weekOf(n, S) {
     var W = PLAN.weeks[n - 1], M = S == null ? null : menuFor(n, S);
     if (!M || !DAYS.some(function (d) { return M.picks[d] !== 'plan'; })) return W;
-    var key = n + ':' + DAYS.map(function (d) { return M.picks[d]; }).join(',');
+    var key = n + ':' + DAYS.map(function (d) { return M.picks[d]; }).join(',') + '|' + IMPV + '|' + JSON.stringify(state.prefs.kit || 0);
     return WCACHE[key] || (WCACHE[key] = composeWeek(n, M.picks));
   }
   function composeWeek(n, picks) {
@@ -2635,6 +2688,7 @@ html.kxon,html.kxon body{overflow:hidden;overscroll-behavior:none}
     // Saturday: the week's own prep without the nights that changed, then each new dinner's prep in its stations
     var S0 = W.days.sat, groups = copyGroups(n, S0.groups, off);
     DAYS.forEach(function (d) { if (imp[d]) addPrep(n, groups, imp[d], d); });
+    DAYS.forEach(function (d) { var R = impR(QMAP[picks[d]], d); if (R) addPrep(n, groups, R, d); }); // your recipes' prep
     groups = groups.map(function (g) {
       if (!/Tonight/.test(g.title) || !imp.sat) return g;
       var R = imp.sat, juice = g.blocks.filter(function (b) { return b.t === 'p' && /^🧃/.test(strip(b.h)); });
@@ -2663,7 +2717,8 @@ html.kxon,html.kxon body{overflow:hidden;overscroll-behavior:none}
   // ----- The steps for one day -----
   // Saturday's prep stations, or a night's dinner. With My menu on, a swapped night shows its pick.
   var OATS = '🌙 Tonight: fill 2 jars of overnight oats for breakfast.';
-  function quickHTML(q, ctx) {
+  function quickHTML(q, ctx, d) {
+    if (q.imp) return impHTML(q, ctx, d);
     return (q.note ? '<p class="tip">⏰ ' + q.note + '</p>' : '') + blocksHTML([{ t: 'ol', items: q.steps }], ctx);
   }
   var GRAVY = null;
@@ -2701,7 +2756,7 @@ html.kxon,html.kxon body{overflow:hidden;overscroll-behavior:none}
       });
       return h;
     }
-    if (q) return h + quickHTML(q, ctx) + blocksHTML(d === 'sun' ? D.blocks : D.blocks.filter(function (b) { return b.t === 'tonight'; }), ctx);
+    if (q) return h + quickHTML(q, ctx, d) + blocksHTML(d === 'sun' ? D.blocks : D.blocks.filter(function (b) { return b.t === 'tonight'; }), ctx);
     var ref = nightRef(n, d, S), R = ref && recipe(ref);
     if (ref === 'w4:mon') h += gravyHelp();
     // a dinner that leans on another night's cooking says so when that night isn't there
@@ -2833,6 +2888,819 @@ html.kxon,html.kxon body{overflow:hidden;overscroll-behavior:none}
   });
   QMAP.none = { id: 'none', name: 'No cooking', e: '🍽️', min: 0, p: 'v', s: 1, at: '', needs: [], text: '',
     steps: ['🍽️ No cooking tonight: leftovers, a takeaway or eating out. Enjoy the night off.'] };
+  // ---------- Your recipes: from Instagram, YouTube or any link ----------
+  // state.imports[id] = { id, name, e, p, s, min, serves, src, url, by, ings: [lines], steps: [lines], pre, at }
+  // Each recipe joins QUICK (My menu, the recipe book, the game, search), PLAN.shop.q (the shopping list)
+  // and, with pre on, Saturday's prep stations.
+  var IMP_SRC = { ig: ['Instagram', '📸'], yt: ['YouTube', '▶\uFE0F'], web: ['the web', '🔗'] };
+  // The first link in some text, and where it's from
+  function linkOf(t) {
+    var m = /https?:\/\/[^\s<>"'`]+/i.exec(String(t || '')), u, x;
+    if (!m) return null;
+    u = m[0].replace(/[),.!?;:]+$/, '');
+    x = /^https?:\/\/(?:www\.|m\.)?instagram\.com\/(?:[A-Za-z0-9_.]+\/)?(reels?|p|tv)\/([A-Za-z0-9_-]{5,40})/i.exec(u);
+    if (x) return { src: 'ig', id: x[2], url: 'https://www.instagram.com/' + (x[1].toLowerCase() === 'p' ? 'p' : 'reel') + '/' + x[2] + '/' };
+    x = /^https?:\/\/(?:www\.|m\.|music\.)?youtube\.com\/(?:watch\?(?:[^#\s]*&)?v=|shorts\/|live\/|embed\/)([A-Za-z0-9_-]{11})/i.exec(u) || /^https?:\/\/youtu\.be\/([A-Za-z0-9_-]{11})/i.exec(u);
+    if (x) return { src: 'yt', id: x[1], url: 'https://www.youtube.com/watch?v=' + x[1], short: /\/shorts\//i.test(u) };
+    if (!/^https?:\/\/[a-z0-9.-]+\.[a-z]{2,}(?:[\/?#]|$)/i.test(u)) return null;
+    return { src: 'web', id: '', url: u };
+  }
+  // Emoji, arrows and pictographs: captions are full of them, and some are faces
+  var EMO_RE = /(?:[\u00A9\u00AE\u203C\u2049\u2122\u2139\u2190-\u21FF\u2300-\u23FF\u24C2\u25A0-\u27BF\u2900-\u297F\u2B00-\u2BFF\u3030\u303D\u3297\u3299]|[\uD83C-\uD83E][\uDC00-\uDFFF]|\uDB40[\uDC00-\uDCFF])[\uFE0E\uFE0F\u200D]*|[\uFE0E\uFE0F\u200D\u20E3]/g;
+  var CIRCLED = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';
+  function impClean(t) {
+    return String(t || '').replace(/([0-9])\uFE0F?\u20E3/g, '$1. ').replace(/[①-⑳]/g, function (c) { return (CIRCLED.indexOf(c) + 1) + '. '; })
+      .replace(/https?:\/\/\S+/gi, ' ').replace(EMO_RE, ' ').replace(/(^|\s)[@#][A-Za-z0-9_.]+/g, '$1').replace(/\*\*|__|`+/g, '')
+      .replace(/[ \t\u00A0\u2000-\u200B]+/g, ' ').replace(/\s+([,.;:!?)])/g, '$1').replace(/\(\s+/g, '(').replace(/\(\)/g, '').replace(/ +$/, '').trim();
+  }
+  var IMP_U = 'tsps?|teaspoons?|tbsps?|tablespoons?|tbs|tbl|cups?|g|gm|gms|grams?|kgs?|kilos?|kilograms?|ml|mls|millilit(?:er|re)s?|l|lit(?:er|re)s?|lbs?|pounds?|oz|ounces?|' +
+    'cloves?|sprigs?|pinch(?:es)?|handfuls?|cans?|tins?|bunch(?:es)?|slices?|pieces?|pcs?|inch(?:es)?|cm|sticks?|heads?|bulbs?|stalks?|packets?|packs?|bags?|jars?|bottles?|blocks?|fillets?|dash(?:es)?|drops?|knobs?|glass(?:es)?|scoops?|sachets?|cubes?';
+  var IMP_N = '(?:\\d+\\s+\\d+\\/\\d+|\\d+\\/\\d+|\\d+(?:[.,]\\d+)?(?:\\s*[½¼¾⅓⅔⅛])?|[½¼¾⅓⅔⅛])';
+  var IMP_AMT = new RegExp('^(' + IMP_N + '(?:\\s*(?:-|–|—|to|or)\\s*' + IMP_N + ')?)\\s*(' + IMP_U + ')?(?![a-z])\\.?\\s*(?:of\\s+)?', 'i');
+  var IMP_TAIL = new RegExp('^([^\\d:]*?[A-Za-z)][^\\d:]*?)(?:\\s+[-–—=]\\s+|\\s*:\\s*|\\s+x\\s*)(' + IMP_N + '(?:\\s*(?:-|–|to)\\s*' + IMP_N + ')?\\s*(?:' + IMP_U + ')?(?![a-z]).*)$', 'i');
+  var UNIT1 = { tsp: /^(tsps?|teaspoons?)$/i, tbsp: /^(tbsps?|tablespoons?|tbs|tbl)$/i, cup: /^cups?$/i, g: /^(g|gm|gms|grams?)$/i, kg: /^(kgs?|kilos?|kilograms?)$/i,
+    ml: /^(mls?|millilit(er|re)s?)$/i, l: /^(l|lit(er|re)s?)$/i, lb: /^(lbs?|pounds?)$/i, oz: /^(oz|ounces?)$/i, clove: /^cloves?$/i, sprig: /^sprigs?$/i, pinch: /^pinch(es)?$/i,
+    handful: /^handfuls?$/i, can: /^(cans?|tins?)$/i, bunch: /^bunch(es)?$/i, slice: /^slices?$/i, '': /^(pieces?|pcs?)$/i, inch: /^inch(es)?$/i, cm: /^cm$/i, stick: /^sticks?$/i,
+    head: /^heads?$/i, bulb: /^bulbs?$/i, stalk: /^stalks?$/i, pack: /^(packets?|packs?|sachets?)$/i, bag: /^bags?$/i, jar: /^jars?$/i, bottle: /^bottles?$/i, block: /^blocks?$/i,
+    fillet: /^fillets?$/i, dash: /^dash(es)?$/i, drop: /^drops?$/i, knob: /^knobs?$/i, glass: /^glass(es)?$/i, scoop: /^scoops?$/i, cube: /^cubes?$/i };
+  function unitOf(u) { for (var k in UNIT1) if (UNIT1[k].test(u || '')) return k; return ''; }
+  function numOf(t) { // "1 1/2" → 1.5, "2,5" → 2.5, "1 ½" → 1.5
+    t = String(t).trim().replace(',', '.');
+    var m = /^(\d+)\s+(\d+)\/(\d+)$/.exec(t) || /^()(\d+)\/(\d+)$/.exec(t);
+    if (m) return (+m[1] || 0) + (+m[3] ? +m[2] / +m[3] : 0);
+    m = /^(\d+(?:\.\d+)?)?\s*([½¼¾⅓⅔⅛])?$/.exec(t);
+    return m && (m[1] || m[2]) ? (+m[1] || 0) + (m[2] ? (m[2] === '⅛' ? 0.125 : FRAC[m[2]]) : 0) : null;
+  }
+  // "2.5-3 cups" → { n: 3, u: 'cup' }: the most it could need, in units that add up
+  function amtOf(num, unit) {
+    var parts = String(num || '').split(/\s*(?:-|–|—|to|or)\s*/), n = null;
+    parts.forEach(function (p) { var v = numOf(p); if (v !== null && (n === null || v > n)) n = v; });
+    if (n === null) return null;
+    var u = unitOf(unit);
+    if (u === 'kg') return { n: n * 1000, u: 'g' };
+    if (u === 'l') return { n: n * 1000, u: 'ml' };
+    if (u === 'lb') return { n: Math.round(n * 454), u: 'g' };
+    if (u === 'oz') return { n: Math.round(n * 28), u: 'g' };
+    return { n: n, u: u };
+  }
+  var CUT_RE = /\b((?:very |really )?(?:finely|roughly|thinly|coarsely|thickly|lightly|freshly)\s+)?(chopped|minced|diced|sliced|grated|crushed|cubed|shredded|julienned|halved|quartered|torn|mashed|pur[eé]ed|slit|cut (?:in|into) [^,;()]+|cut|chop|mince|dice|slice|grate|crush)\b/i;
+  var DROP_W = /\b(large|medium|small|big|heaped|heaping|level|generous|scant|cold|warm|softened|melted|chilled|at room temperature|room temperature|about|approx\.?|approximately|roughly|optional|to taste|as needed|as required|for garnish(?:ing)?|for serving|for cooking|for frying|for greasing|or more|or less|plus more|plus extra|divided)\b/gi;
+  // One line of the ingredients: what to buy, how much, and how it's cut
+  function ingOf(line) {
+    if (/:\s*$/.test(line)) return null; // a heading, like "Marinade:"
+    var t = String(line).replace(/^[-–—•*·▪◦●○■□▢✓✔☐☑+>\s]+/, '').replace(/^\d+[.)]\s+(?=\D)/, '').trim(), a = '', u = '', cut = '', note = '', m, tail = '';
+    if (!t) return null;
+    t = t.replace(/(\d)\s*-\s*inch\b/gi, '$1 inch');
+    m = IMP_AMT.exec(t);
+    if (!m && (m = IMP_TAIL.exec(t))) { t = m[2].trim() + ' ' + m[1].trim(); m = IMP_AMT.exec(t); } // "Chicken - 1 kg" → "1 kg Chicken"
+    if (m && m[0].trim()) { a = m[1]; u = m[2] || ''; t = t.slice(m[0].length); }
+    else if ((m = /^(an?|one|some|few|a few|a couple of|a pinch of|a handful of|a dash of|a knob of|a splash of|a drizzle of|a bunch of|a sprig of)\s+/i.exec(t))) {
+      var w = m[1].toLowerCase(); t = t.slice(m[0].length);
+      if (/pinch|handful|dash|knob|bunch|sprig/.test(w)) { a = '1'; u = w.replace(/^a |\s*of$/g, ''); } else if (/^(an?|one)$/.test(w)) a = '1';
+    }
+    t = t.replace(new RegExp('^(?:(?:' + IMP_U + ')\\.?\\s+(?:of\\s+)?)+', 'i'), ''); // "2 tsp tsp paprika"
+    var ci = t.search(/[,;]|\s[-–—]\s/);
+    if (ci > 0) { tail = t.slice(ci).replace(/^[,;\s–—-]+/, ''); t = t.slice(0, ci); }
+    var pm = /\(([^)]*)\)/.exec(t);
+    if (pm) { note = pm[1]; t = t.replace(pm[0], ' '); }
+    var cm = CUT_RE.exec(tail) || CUT_RE.exec(t), inNote = false;
+    if (!cm && note && (cm = CUT_RE.exec(note))) inNote = true;
+    if (cm && (/^(cans?|tins?|jars?|packets?|packs?|bags?|bottles?|sachets?)$/i.test(u) || /\b(canned|tinned|jarred|frozen)\b/i.test(t))) cm = null; // bought that way
+    if (cm && /^minc/i.test(cm[2]) && /\b(beef|lamb|chicken|mutton|turkey|meat|goat|veal|keema)\b/i.test(t + ' ' + tail)) cm = null; // beef mince is a meat
+    if (cm) {
+      if (inNote) note = note.replace(cm[0], '').replace(/^[\s,;]+|[\s,;]+$/g, '');
+      else if (CUT_RE.exec(tail) === null) t = t.replace(cm[0], ' ');
+      cut = cm[0].trim().toLowerCase();
+      var after = tail && tail.indexOf(cm[0]) >= 0 ? tail.slice(tail.indexOf(cm[0]) + cm[0].length) : '';
+      var into = /^\s*(?:in(?:to)? [^,;()]+)/i.exec(after);
+      if (into && !/\b(in|into)\b/.test(cut)) cut += ' ' + into[0].trim();
+    }
+    var name = t.replace(DROP_W, ' ').replace(/\s+/g, ' ').replace(/^(?:of|and|the)\s+/i, '').replace(/[\s,.;:*-]+$/, '').trim();
+    if (!name || name.length > 60 || !/[a-z]/i.test(name)) return null;
+    return { raw: String(line).trim(), a: a, u: u, amt: a ? amtOf(a, u) : null, name: name, cut: cut, note: note + (tail && !cm ? (note ? '; ' : '') + tail : '') };
+  }
+  // Where it goes in the shopping list
+  var IMP_CAT = [
+    ['skip', /^(?:(?:hot|cold|warm|boiling|ice|iced|tap|filtered|plain|lukewarm)\s+)?water$|^ice(?: cubes?)?$|^salt and (?:black )?pepper$/i],
+    ['dry', /\b(broth|stock|coconut (?:milk|cream)|peanut butter|evaporated milk|condensed milk|bouillon)\b/i],
+    ['dry', /\b(canned|tinned)\b/i],
+    ['veg', /\bgarlic\b(?!\s+(?:powder|paste|granules|salt|sauce|oil|flakes|butter|bread|pur[eé]e))|\bginger\b(?!\s+(?:powder|paste|garlic|ale|beer|biscuits?))|^(?!.*\b(?:sun[- ]dried|dried)\b).*\btomato(?:es)?\b(?!\s+(?:paste|pur[eé]e|sauce|ketchup|powder|soup))|\b(?:bell|sweet|red|green|yellow|orange|mixed)\s+(?:bell\s+)?peppers?\b(?!\s+(?:powder|flakes))|\bcapsicums?\b|\bgreen chill?i(?:es|s)?\b|\bfresh (?:thyme|rosemary|basil|oregano|dill|parsley|mint|coriander|cilantro|sage|chives)\b/i],
+    ['pan', /\b(powder|flakes|seeds|masala|seasoning|blend|rub|spices?|salt|peppercorns?|black pepper|white pepper|pepper|paprika|cumin|zeera|jeera|turmeric|haldi|cinnamon|cardamom|elaichi|nutmeg|oregano|bay lea(?:f|ves)|dried|dry red chill|kasuri methi|saffron|vanilla|extract|essence|sauce|ketchup|mayo(?:nnaise)?|mustard|vinegar|oil|spray|paste|pur[eé]e|honey|syrup|sugar|jaggery|corn ?flour|cornstarch|baking (?:soda|powder)|bicarb|yeast|cocoa|food colou?r|sesame|tahini|soy|sriracha|chutney|pickle|achar|jam|cloves?(?! (?:of )?garlic)|star anise|fennel|ajwain|asafoetida|hing|sumac|za'?atar|allspice|ground (?:cumin|coriander|cinnamon|ginger|turmeric|cardamom|nutmeg|cloves|pepper|allspice))\b/i],
+    ['dry', /\b(rice|flour|atta|maida|besan|pasta|spaghetti|penne|macaroni|fusilli|noodles?|vermicelli|oats|lentils?|dal|daal|dhal|chickpeas?|chana|beans|rajma|nuts?|almonds?|cashews?|kaju|peanuts?|walnuts?|pistachios?|raisins|dates|breadcrumbs|panko|semolina|sooji|suji|rava|quinoa|couscous|bulgur|tinned|canned|poha)\b/i],
+    ['meat', /\b(bacon|sausages?|pepperoni|salami|hot dogs?|ham|chorizo|chicken|beef|mutton|lamb|goat|steak|mince|minced meat|keema|qeema|kheema|chuck|brisket|veal|turkey|fish|salmon|cod|tuna|tilapia|basa|haddock|hake|mackerel|sardines?|prawns?|shrimps?|seafood|eggs?|drumsticks?|thighs?|wings?)\b/i],
+    ['dairy', /\b(milk|cream|yog(?:h)?urt|curd|dahi|butter|ghee|cheese|paneer|feta|mozzarella|parmesan|cheddar|ricotta|halloumi|labneh|buttermilk|malai|khoya|mawa)\b/i],
+    ['bake', /\b(bread|naan|tortillas?|wraps?|pitas?|buns?|rolls|pastry|puff|phyllo|filo|croissants?|bagels?|frozen|pizza base|parathas?|chapatis?|rotis?)\b/i],
+    ['fruit', /\b(apples?|bananas?|lemons?|limes?|oranges?|mangoe?s?|berries|strawberr(?:y|ies)|blueberr(?:y|ies)|raspberr(?:y|ies)|grapes?|pears?|pineapples?|pomegranates?|kiwis?|peach(?:es)?|plums?|melons?|watermelons?|cherr(?:y|ies)|avocados?|figs?|apricots?|coconuts?)\b/i],
+    ['veg', /./]
+  ];
+  function catOf(name) { for (var i = 0; i < IMP_CAT.length; i++) if (IMP_CAT[i][1].test(name)) return IMP_CAT[i][0]; return 'veg'; }
+  // The plan's own names for things, so "2 onions" adds to the week's onions
+  var PNAMES = null;
+  function nameKey(s) {
+    return String(s).toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/\b(?:fresh|whole)\b/g, ' ').replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim()
+      .replace(/(?:ies)$/, 'y').replace(/(?:oes)$/, 'o').replace(/(?:ches|shes)$/, function (x) { return x.slice(0, -2); }).replace(/([^s])s$/, '$1');
+  }
+  var IMP_ALIAS = { cilantro: 'coriander', 'coriander leaf': 'coriander', 'coriander leave': 'coriander', yogurt: 'yogurt', yoghurt: 'yogurt', curd: 'yogurt', dahi: 'yogurt', 'plain yogurt': 'yogurt',
+    'green chili': 'green chilli', 'green chile': 'green chilli', 'chili': 'green chilli', 'garlic clove': 'garlic', 'clove garlic': 'garlic', 'clove of garlic': 'garlic', 'ginger root': 'ginger',
+    'spring onion': 'spring onion', scallion: 'spring onion', 'green onion': 'spring onion', 'all purpose flour': 'maida', 'plain flour': 'maida', cornstarch: 'cornflour', 'corn starch': 'cornflour',
+    'red onion': 'red onion', 'yellow onion': 'onion', 'brown onion': 'onion', 'white onion': 'onion', 'roma tomato': 'tomato', 'plum tomato': 'tomato', 'vegetable oil': 'cooking oil', 'oil': 'cooking oil', 'canola oil': 'cooking oil', 'sunflower oil': 'cooking oil' };
+  function planName(name) {
+    if (!PNAMES) {
+      PNAMES = {};
+      var add = function (l) { if (!l || !l[1]) return; var nm = l[1], ks = [nameKey(nm)], pm = /\(([^)]*)\)/.exec(nm); if (pm) ks.push(nameKey(pm[1])); ks.forEach(function (k) { if (k && !PNAMES[k]) PNAMES[k] = [l[0], nm]; }); };
+      PLAN.weeks.forEach(function (W) { (W.shop || []).forEach(add); });
+      for (var k in PLAN.shop) if (PLAN.shop[k] && k !== 'q') (PLAN.shop[k] || []).forEach(add);
+      for (k in PLAN.shop.q) if (!/^imp-/.test(k)) PLAN.shop.q[k].forEach(add);
+    }
+    var key = nameKey(name);
+    key = IMP_ALIAS[key] || key;
+    return PNAMES[key] || null;
+  }
+  // The shopping list's lines for a recipe: [category, name, amount]
+  function impShop(r) {
+    var out = [], at = {};
+    r.ings.forEach(function (l) {
+      var x = ingOf(l);
+      if (!x) return;
+      var names = /^salt and (?:black )?pepper$/i.test(x.name) || /^salt (?:&|and) pepper$/i.test(x.name) ? ['Salt', 'Black pepper'] : [x.name];
+      names.forEach(function (nm) {
+        var c = catOf(nm), pn = planName(nm), a = '';
+        if (c === 'skip') return;
+        if (pn) { c = pn[0]; nm = pn[1]; }
+        else { nm = cap(nm.replace(/\s+/g, ' ')); if (x.amt && /^(can|jar)$/.test(x.amt.u) && c !== 'pan') c = 'dry'; }
+        var k = nm.toLowerCase(), was = at[k], amt = x.amt ? { n: x.amt.n, u: x.amt.u } : null;
+        if (was) { // "1 tbsp butter" twice → 2 tbsp
+          if (was.amt && amt && was.amt.u === amt.u) { was.amt.n += amt.n; amt = was.amt; } else { if (!was.amt) was.amt = amt; amt = was.amt; }
+        }
+        if (c !== 'pan' && amt) a = amtText(amt.n, amt.u).replace(/^(\S+ )(sprig|stick|head|fillet|drop|knob|scoop|cube|bottle|dash|pinch|inch)$/, function (z, n, u) { return n + (amt.n > 1 ? u + (/(ch|sh)$/.test(u) ? 'es' : 's') : u); });
+        if (was) { was.l[2] = a; return; }
+        at[k] = { amt: amt, l: [c, nm, a] };
+        out.push(at[k].l);
+      });
+    });
+    return out;
+  }
+  // What a recipe is mostly made of: c chicken · m mutton · b beef · k keema · f fish · e eggs · v veggie
+  function proteinOf(ings) {
+    var best = 'v', at = 1e9, t = ings.join('\n').toLowerCase().replace(/\b(?:chicken|beef|lamb|mutton|fish|vegetable|veg|bone)\s+(?:stock|broth|bouillon|cubes?|powder|sauce|masala)\b/g, ' ');
+    [['b', /\b(beef|steak|chuck|brisket|veal|sirloin|ribeye)\b/], ['m', /\b(mutton|lamb|goat)\b/], ['k', /\b(keema|qeema|kheema|mince|minced meat|ground (?:beef|lamb|meat|mutton))\b/],
+      ['c', /\b(chicken|turkey)\b/], ['f', /\b(fish|salmon|cod|tuna|tilapia|basa|haddock|hake|mackerel|sardines?|prawns?|shrimps?|seafood)\b/]].forEach(function (x) {
+      var m = x[1].exec(t);
+      if (m && m.index < at) { at = m.index; best = x[0]; }
+    });
+    if (best === 'v' && /\beggs?\b/.test(t) && !/\b(flour|maida|atta|baking|cake|muffin|pancake|batter)\b/.test(t)) best = 'e';
+    return best;
+  }
+  function spiceOf(all) {
+    var t = all.toLowerCase(), n = (t.match(/\b(green chill?i(?:es|s)?|red chill?i(?:es|s)?(?! powder)|chill?i (?:powder|flakes)|cayenne|jalape[nñ]os?|habaneros?|bird'?s eye|scotch bonnet|sriracha|hot sauce|chilli oil|chili oil|gochujang|harissa)\b/g) || []).length;
+    if (/\b(very|extra|super) (spicy|hot)\b|\bfiery\b/.test(t)) return 4;
+    return n >= 4 ? 3 : n >= 1 ? 2 : 1;
+  }
+  // How long it takes: the times in its steps, plus a little for the rest
+  function minutesOf(steps, all) {
+    var t = String(all), m = /\b(?:total(?: time)?|ready in|takes)\s*:?\s*(?:about\s*)?(\d+)\s*(h|hr|hrs|hours?|m|mins?|minutes)\b(?:\s*(?:and\s*)?(\d+)\s*(?:m|mins?|minutes))?/i.exec(t);
+    if (m) return Math.round((/^h/i.test(m[2]) ? +m[1] * 60 + (+m[3] || 0) : +m[1]));
+    var pc = 0;
+    [/\bprep(?:aration)?(?:\s+time\s*:?|\s*:)\s*(\d+)\s*(h|hr|hrs|hours?|m|mins?|minutes)\b/i, /\bcook(?:ing)?(?:\s+time\s*:?|\s*:)\s*(\d+)\s*(h|hr|hrs|hours?|m|mins?|minutes)\b/i].forEach(function (re) {
+      var x = re.exec(t); if (x) pc += /^h/i.test(x[2]) ? +x[1] * 60 : +x[1];
+    });
+    if (pc) return pc;
+    var sum = 0, re = /(\d+(?:[.,]\d+)?|[½¼¾])(?:\s*(?:-|–|—|to)\s*(\d+(?:[.,]\d+)?))?\s*(h|hr|hrs|hours?|m|mins?|minutes)\b/gi, x;
+    steps.forEach(function (s) {
+      if (/\b(marinat\w*|overnight|refrigerat\w*|soak\w*|chill(?:ed|ing)?|proof\w*|leave (?:it |them |the \w+ )?(?:for|to)|let (?:it |them |the \w+ )?(?:rest|rise|sit|marinate|cool))\b/i.test(s)) return;
+      re.lastIndex = 0;
+      while ((x = re.exec(s))) { var v = numOf(x[2] || x[1]) || 0; sum += /^h/i.test(x[3]) ? v * 60 : v; }
+    });
+    var tot = Math.round((sum + 10) / 5) * 5;
+    return Math.max(10, Math.min(600, tot));
+  }
+  var VERB_RE = /^(?:then |now |next |finally |first |meanwhile |once |when |after |while |in a |in the |into |on a |using |to serve|add|arrange|assemble|bake|baste|beat|blend|blitz|boil|braise|bring|broil|brown|brush|char|chill|chop|coat|combine|cook|cool|cover|crack|cut|deglaze|dice|dip|dissolve|divide|drain|drizzle|dry|dust|fill|finish|flip|fold|form|fry|garnish|grate|grease|grill|grind|heat|keep|knead|layer|leave|let|line|lower|make|marinate|mash|massage|measure|melt|microwave|mince|mix|pan[- ]fry|pat|peel|place|plate|pour|preheat|prep|press|pressure|process|pulse|put|reduce|refrigerate|remove|repeat|rest|return|rinse|roast|roll|rub|saut[eé]|scoop|scrape|sear|season|separate|serve|set|shake|shape|shred|sieve|sift|simmer|skewer|slice|smash|soak|spoon|spray|spread|sprinkle|squeeze|steam|stir|strain|stuff|swirl|take|taste|temper|thicken|thread|toast|top|toss|transfer|turn|wash|whisk|wipe|wrap)\b/i;
+  var H_ING = /^(?:the\s+)?(?:ingredients?(?: list| needed| required)?|you(?:'ll| will)? need|what you(?:'ll| will)? need|shopping list|for (?:the )?[a-z][a-z ,&'-]{1,40})\s*:?\s*$/i;
+  var H_STEP = /^(?:the\s+)?(?:method|directions?|instructions?|steps?|how to(?: make| cook)?(?: it)?|preparation|procedure|process|recipe(?: steps| method)?|to make|cooking(?: steps| method)?|let'?s cook|make it)\s*:?\s*$/i;
+  var JUNK_RE = /^(?:#\S+\s*)+$|^\.+$|^(?:prep(?:aration)?|cook(?:ing)?|total|rest(?:ing)?|active)\s*time\b|\b(?:prep(?:aration)?|cook(?:ing)?|total)\s+time\s*:|^(?:serves|servings|yields?|makes|portions)\s*:?\s*\d+\b|\b(?:follow (?:me|us|for|along)|subscribe|link in (?:my |the )?bio|share (?:this|it) with|tag (?:a|your|someone)\b|comment (?:below|["“']?[a-z]+["”']? (?:for|and|to)\b)|turn on (?:post )?notifications|don'?t forget to|coming soon|full recipe (?:on|at|in|below|is)|recipe (?:below|on my|in (?:my|the) (?:bio|blog|website))|\d+ comments\b|\bsave (?:this |it )?for later\b|\bshare (?:this |it )?with (?:a |your )?(?:friends?|someone|family|bestie)\b|\bsend (?:this|it) to\b|more videos|watch (?:more|next|my)|music by|song:|#ad\b|paid partnership|partner(?:ed|ing)? with|in partnership|use (?:my )?code|discount code|affiliate|shop my|get my (?:cookbook|ebook|book)|macros?\b|calories|kcal|instagram|tiktok|facebook|twitter|pinterest|patreon|merch\b|business (?:inquiries|enquiries)|email me|contact me|sponsored|my website|my blog|my channel|this channel|in this video|today'?s video)/i;
+  var BYE_RE = /^(?:enjoy|enjoy it|yum+|yummy|so good|delicious|bon app[eé]tit|happy cooking|voil[aà]|thank you|thanks for watching|let me know)\W*$/i;
+  var BULLET_RE = /^[-–—•*·▪◦●○■□▢✓✔☐☑+>]+\s*/;
+  // A line's sentences (no lookbehind, for older iPhones)
+  function sentences(s) {
+    var out = [], re = /[.!?]+(?=\s+["“(]?[A-Z0-9])/g, last = 0, m;
+    while ((m = re.exec(s))) { out.push(s.slice(last, m.index + m[0].length).trim()); last = m.index + m[0].length; }
+    out.push(s.slice(last).trim());
+    return out.filter(Boolean);
+  }
+  // An amount at the start of a line, and not a time ("10 minutes later…") or a heat ("350°F")
+  function amtStart(s) {
+    var m = IMP_AMT.exec(s);
+    if (!m || !m[0].trim()) return false;
+    var rest = s.slice(m[0].length);
+    return !!m[2] || (!/^(?:min|mins|minutes|hours?|hrs?|h|sec|secs|seconds|°|degrees?|times|days?|x)\b/i.test(rest) && /^[a-z(]/i.test(rest));
+  }
+  // A caption or description → { name, serves, min, ings, steps, p, s }
+  function parseRecipe(text, hint) {
+    var raw = String(text || '').replace(/\r\n?/g, '\n'), rows = [], ings = [], steps = [], name = '', ctx = '', serves = 0, m;
+    m = /(?:\bserves|\bservings?|\bfeeds|\bmakes|\byields?|\bportions?)\s*:?\s*(?:about\s*)?(\d{1,2})\b|\(?\bx\s*(\d{1,2})\s*servings\b|\b(\d{1,2})\s*(?:servings|portions|people|persons)\b/i.exec(raw);
+    if (m) serves = +(m[1] || m[2] || m[3]);
+    raw.split('\n').forEach(function (l) {
+      if (/^\s*\(?\d{1,2}:\d{2}(?::\d{2})?\)?\s/.test(l)) return; // a video's chapters
+      var c = impClean(l);
+      c = c.replace(/\bsave (?:this|it)(?: (?:for later|recipe|post|one))?\b[\s!.:,]*/gi, ' ').replace(/\s+/g, ' ').trim();
+      var bul = BULLET_RE.test(c);
+      c = c.replace(BULLET_RE, '');
+      var dots = c.split(/\s+[•·]\s+/); // "200 g noodles • 6 garlic cloves • …" is a list on one line
+      if (dots.length >= 3) { dots.forEach(function (x) { if (x.trim()) rows.push({ t: x.trim(), b: true }); }); return; }
+      // "Ingredients: 500 g chicken, 2 onions" → a heading, then its lines
+      var hm = /^(ingredients?|you(?:'ll| will)? need|method|instructions?|directions?|steps?)\s*[:\-–]\s*(\S.*)$/i.exec(c);
+      if (hm) {
+        rows.push({ t: hm[1] + ':', b: false });
+        var rest = hm[2], parts = rest.split(/\s*,\s*/);
+        if (/^(ingredients?|you)/i.test(hm[1]) && parts.length >= 3 && parts.every(function (x) { return x.length < 45; })) parts.forEach(function (x) { rows.push({ t: x, b: true }); });
+        else rows.push({ t: rest, b: bul });
+        return;
+      }
+      var keep = sentences(c).filter(function (s) { return !JUNK_RE.test(s) && !BYE_RE.test(s); }).join(' ').trim();
+      if (keep && /[a-z]/i.test(keep) && !/^[a-z0-9_]+[._][a-z0-9_.]+$/i.test(keep)) rows.push({ t: keep, b: bul });
+    });
+    rows.forEach(function (row) {
+      var l = row.t, num = /^(?:step\s*)?\d{1,2}\s*[.):–-]\s*(?=\D)/i.exec(l), body = num ? l.slice(num[0].length) : l;
+      if (H_STEP.test(l)) { ctx = 'step'; return; }
+      if (H_ING.test(l)) {
+        var sub = /^(?:for\s+(?:the\s+)?|to\s+)(.+?)\s*:?\s*$/i.exec(l);
+        if (sub) ings.push(cap((/^to\s/i.test(l) ? 'to ' : '') + sub[1]) + ':'); // "For the marinade:" → "Marinade:"
+        ctx = 'ing'; return;
+      }
+      if (l.length <= 40 && /:\s*$/.test(l) && !/\d/.test(l) && l.split(' ').length <= 6) { // "Marinade:", "To serve:"
+        if (ctx !== 'step') { ings.push(cap(l.replace(/\s*:\s*$/, '')) + ':'); ctx = 'ing'; }
+        return;
+      }
+      var verb = VERB_RE.test(body), amt = amtStart(body), tail = IMP_TAIL.test(body) && body.length < 70;
+      if (!name && !ctx && !ings.length && !steps.length && !num && !amt && !tail && !/[.:]$/.test(body) && body.length <= 110) { name = l; return; } // the dish's name comes first
+      var long = body.length > 95 || (/[.!?]\s+\S/.test(body) && body.length > 60);
+      var ingLike = ((amt || tail) && body.length < 90 && !(body.length > 40 && /\b(then|until|add|fry|cook|stir|simmer|bake|boil)\b/i.test(body.slice(6)))) ||
+        (/\b(to taste|as needed|as required|for garnish(?:ing)?|for frying|for cooking|for serving|optional)\W*$/i.test(body) && body.length < 70 && !verb) || (row.b && body.length < 60 && !verb && ctx !== 'step');
+      if (num && !ingLike) { steps.push(body); ctx = 'step'; return; }
+      if (verb && !(ctx === 'ing' && amt)) { if (ctx || ings.length || body.length > 25) { steps.push(body); ctx = 'step'; } else if (!name) name = l; return; }
+      if (ingLike) { ings.push(body); if (!ctx) ctx = 'ing'; return; }
+      if (ctx === 'ing') { if (long) { steps.push(body); ctx = 'step'; } else ings.push(body); return; }
+      if (ctx === 'step') { steps.push(body); return; }
+      if (!name && body.length <= 120) name = l; // the dish's name, or an intro, before the recipe starts
+    });
+    // a step split over lines joins back up; a wall of text is split into steps of a sentence or two
+    var st = [];
+    steps.forEach(function (s) {
+      s = s.trim();
+      if (!s) return;
+      var prev = st[st.length - 1];
+      if (prev && !/[.!?:)]$/.test(prev) && /^[a-z]/.test(s)) st[st.length - 1] = prev + ' ' + s; else st.push(s);
+    });
+    var out = [];
+    st.forEach(function (s) {
+      if (s.length <= 180) { out.push(s); return; }
+      var cur = '';
+      sentences(s).forEach(function (p) { if (cur && (cur + ' ' + p).length > 160) { out.push(cur); cur = p; } else cur = cur ? cur + ' ' + p : p; });
+      if (cur) out.push(cur);
+    });
+    out = out.map(function (s) { s = s.replace(/\s*:\s*$/, '.').trim(); if (!/[.!?)]$/.test(s)) s += '.'; return cap(s); }).slice(0, 30);
+    var seen = {}, head = '';
+    ings = ings.map(function (l) { return /:$/.test(l) ? l : l.replace(BULLET_RE, '').replace(/\b(tsps?|tbsps?|cups?|g|kg|ml|oz|lbs?)\.?\s+\1\b\.?/gi, '$1').replace(/\s*[,;.]\s*$/, '').trim(); })
+      .filter(function (l, i, a) {
+        if (/:$/.test(l)) { head = l; return i + 1 < a.length && !/:$/.test(a[i + 1]); } // a heading with nothing under it goes
+        var k = head + '|' + l.toLowerCase(); if (!l || seen[k]) return false; seen[k] = 1; return true;
+      }).slice(0, 60);
+    var all = ings.concat(out).join('\n');
+    return { name: nameOf(hint || name || ''), serves: serves, min: out.length ? minutesOf(out, raw) : 30, ings: ings, steps: out, p: proteinOf(ings.length ? ings : out), s: spiceOf(all) };
+  }
+  // A short, tidy dish name from a caption's first line or a video's title
+  function nameOf(t) {
+    t = impClean(t).replace(/\(\s*(?:full\s+)?recipe[^)]*\)/gi, ' ').replace(/\b(?:save (?:this|it)(?: for later)?|full recipe|recipe below|recipe|the best|best ever|ultimate|must[- ]try|you (?:need|have) to (?:try|make)(?: this| it)?|easy|quick and easy|super easy|simple|homemade|restaurant[- ]style)\b/gi, ' ').replace(/\s+/g, ' ');
+    t = t.split(/\s[|•·—–-]\s|[|•!?]|\.\s|\s(?=(?:The|This|These|My|So|It|Only|Perfect|With|For|You|Your|I|We|Our)\s[a-z])/)[0];
+    t = t.replace(/^\s*\d+[- ]?(?:min(?:ute)?s?|hours?)\b[- ]*/i, '');
+    t = t.replace(/[\s,.:;!?'"“”‘’()-]+$/, '').replace(/^[\s,.:;!?'"“”‘’()-]+/, '').replace(/\s+/g, ' ').trim();
+    if (t === t.toUpperCase()) t = t.toLowerCase();
+    if (t.length > 48) t = t.slice(0, 48).replace(/\s+\S*$/, '');
+    return cap(t.replace(/[<>&"]/g, ''));
+  }
+  // Is it halal? The plan is halal, so a recipe that isn't gets a swap.
+  var HALAL = [
+    [/\bpork\b/gi, 'Pork', 'lamb', 1], [/\bbacon\b/gi, 'Bacon', 'beef bacon', 1], [/\b(?:ham|prosciutto|pancetta|guanciale|speck)\b/gi, 'Ham', 'smoked turkey', 1],
+    [/\blard\b/gi, 'Lard', 'ghee', 1], [/\b(chorizo|salami|pepperoni)\b/gi, 'Pork sausage', 'beef $1', 1],
+    [/\b(hot dogs?|frankfurters?)\b/gi, 'Hot dogs', 'chicken $1', 1],
+    [/\b(?:dry )?red wine\b(?! vinegar)/gi, 'Red wine', 'beef stock'], [/\b(?:dry )?(?:white|cooking) wine\b(?! vinegar)/gi, 'White wine', 'chicken stock with a squeeze of lemon'],
+    [/\b(?:rice wine|shaoxing(?: wine)?)\b(?! vinegar)/gi, 'Rice wine', 'chicken stock'], [/\bmirin\b/gi, 'Mirin', 'rice vinegar with a pinch of sugar'],
+    [/\bwine\b(?! vinegar)/gi, 'Wine', 'grape juice'], [/\b(?:beer|ale|lager|stout)\b/gi, 'Beer', 'beef stock'],
+    [/\b(?:rum|brandy|cognac|whiske?y|bourbon|vodka|tequila|sherry|vermouth|liqueur|amaretto|kahlua|champagne|prosecco|marsala|cointreau|grand marnier)\b(?! vinegar| extract)/gi, 'Alcohol', 'apple juice'],
+    [/\bgelatine?\b/gi, 'Gelatine', 'agar-agar', 1]
+  ];
+  // Words that make a pork-type word halal when they come straight before it: "turkey bacon", "beef pepperoni"
+  var HALAL_PRE = /\b(?:beef|turkey|chicken|lamb|mutton|veal|fish|halal|vegan|vegetarian|veggie|plant[- ]based|meat[- ]?free|mushroom|coconut|tempeh|tofu|soy|seitan)[\s-]*$/i;
+  var MEAT_OK = /\b(?:beef|chicken|veg|vegetable|vegetables|lamb|mutton|fish|mushroom|halal|turkey|prawn|shrimp|seafood|miso|dashi)\b/i;
+  function halalCheck(r) {
+    var out = [], all = r.ings.concat(r.steps).join('\n'), rest = all.replace(/\b(?:ginger ale|ginger beer|root beer|non[- ]?alcoholic \w+(?: \w+)?|alcohol[- ]free \w+(?: \w+)?)\b/gi, ' ');
+    HALAL.forEach(function (h) {
+      var f = new RegExp(h[0].source, 'i').exec(rest), o;
+      if (!f) return;
+      o = { re: h[0], what: h[1], to: h[2], no: true, found: f[0].toLowerCase(), meat: !!h[3] };
+      if (hasBare(rest, o)) out.push(o);
+      rest = rest.replace(new RegExp(h[0].source, 'gi'), ' ');
+    });
+    r.ings.some(function (l) { var x = ingOf(l); if (x && /^(?:cooking |japanese )?sake$/i.test(x.name)) { out.push({ re: /\bsake\b/gi, what: 'Rice wine', to: 'chicken stock', no: true, found: 'sake' }); return true; } return false; });
+    r.ings.forEach(function (l) { // a stock or a sausage could be either
+      var f = /\b(bone broth|broth|stock)\b/i.exec(l);
+      if (f && !MEAT_OK.test(l) && !out.some(function (o) { return o.what === 'Stock'; })) out.push({ re: /\b(bone broth|broth|stock)\b/gi, what: 'Stock', to: 'beef $1', no: false, found: f[1].toLowerCase() });
+      f = /\b(sausages?)\b/i.exec(l);
+      if (f && !/\b(?:chicken|beef|lamb|turkey|halal)\b/i.test(l) && !out.some(function (o) { return o.what === 'Sausages'; })) out.push({ re: /\b(sausages?)\b/gi, what: 'Sausages', to: 'chicken $1', no: false, found: f[1].toLowerCase() });
+    });
+    return out;
+  }
+  function hasBare(all, o) { // "bacon" that isn't "beef bacon" or "turkey bacon"
+    var re = new RegExp(o.re.source, 'gi'), m, pre = o.to.replace(/\s*\S+$/, ''), before;
+    while ((m = re.exec(all))) {
+      before = all.slice(Math.max(0, m.index - 30), m.index);
+      if (o.meat ? !HALAL_PRE.test(before) : !pre || before.toLowerCase().indexOf(pre.toLowerCase()) < 0) return true;
+    }
+    return false;
+  }
+  function halalSwap(r, o) {
+    function sw(l, title) {
+      return l.replace(new RegExp(o.re.source, 'gi'), function (x, g1) {
+        var to = o.to.replace('$1', typeof g1 === 'string' ? g1 : x);
+        return !/^[A-Z]/.test(x) ? to : title ? to.replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); }) : cap(to);
+      });
+    }
+    var w = r.name.split(' '), title = w.filter(function (x) { return /^[A-Z]/.test(x); }).length * 2 >= w.length; // "One Pot Bacon Pasta" → "One Pot Beef Bacon Pasta"
+    r.ings = r.ings.map(function (l) { return sw(l); }); r.steps = r.steps.map(function (l) { return sw(l); }); r.name = sw(r.name, title);
+  }
+
+  // ----- Saturday's share of a recipe: its cut vegetables and its spice packets -----
+  var PREP_CUT = /\b(slit|chop|chopped|mince|minced|dice|diced|cube|cubed|slice|sliced|grate|grated|shred|shredded|julienned?|crush|crushed|halve|halved|quarter|quartered|cut)\b/i;
+  var PREP_NO = /\b(bacon|ham|sausages?|pepperoni|salami|avocados?|apples?|bananas?|pears?|potato(?:es)?|aubergines?|eggplants?|brinjals?|baingan|mushrooms?|okra|bhendi|basil|mint|lettuce|rocket|arugula|spinach|meat|chicken|beef|lamb|mutton|fish|prawns?|shrimps?|eggs?|cheese|paneer|bread|nuts?|almonds?|cashews?|fruit|lemons?|limes?)\b/i;
+  var HERB_RE = /\b(coriander|cilantro|kothimir|parsley|dill|chives|spring onions?|scallions?|green onions?|curry leaves)\b/i;
+  var SMALL_RE = /\b(garlic|ginger|chill?i(?:es|s)?|chiles?|jalape[nñ]os?|shallots?)\b/i;
+  var SPICE_RE = /\b(powder|ground|masala|seasoning|blend|rub|paprika|cumin|zeera|jeera|turmeric|haldi|cinnamon|cardamom|elaichi|cloves?|nutmeg|oregano|thyme|bay lea(?:f|ves)|dried|flakes|seeds|kasuri methi|saffron|star anise|fennel|ajwain|sumac|za'?atar|allspice|peppercorns?|black pepper|chill?i powder|salt|sugar)\b/i;
+  var NOT_SPICE = /\b(oil|sauce|paste|vinegar|honey|syrup|stock|broth|cube|flour|cornflour|cornstarch|baking|yeast|garlic(?! powder)|ginger(?! powder)|fresh)\b/i;
+  function shortOf(name) { // "Melt-in-your-mouth pot roast + mash" → "pot roast"
+    var w = String(name).split(/\s\+\s|\swith\s|,/)[0].toLowerCase().replace(/[^a-z0-9 '-]/g, ' ').replace(/\s+/g, ' ').trim().split(' ');
+    var s = w.slice(-2).join(' ');
+    return s.length > 20 ? w.slice(-1)[0] : s;
+  }
+  function stepOf(steps, word) { // the first step that names it (not as "garlic paste" or "ginger garlic paste")
+    var re = new RegExp('\\b' + word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/(?:es|s)$/, '') + '(?:e?s)?\\b', 'gi'), m;
+    for (var i = 0; i < steps.length; i++) {
+      re.lastIndex = 0;
+      while ((m = re.exec(steps[i]))) if (!/^\s+(?:garlic\s+)?(?:paste|powder|granules|salt|oil|flakes|pur[eé]e|stock|broth)\b/i.test(steps[i].slice(m.index + m[0].length))) return i;
+    }
+    return -1;
+  }
+  function stepOfNth(steps, word, k) {
+    var re = new RegExp('\\b' + word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i'), last = -1, n = 0;
+    for (var i = 0; i < steps.length; i++) if (re.test(steps[i])) { if (n++ === k) return i; last = i; }
+    return last;
+  }
+  function headWord(name) { // "boneless chuck roast" → "roast", "garlic cloves" → "garlic"
+    var w = name.toLowerCase().replace(/\b(cloves?|sprigs?|stalks?|heads?|bunch(?:es)?|leaves)\b/g, ' ').replace(/[^a-z ]/g, ' ').trim().split(/\s+/);
+    return w[w.length - 1] || name;
+  }
+  // [station, text] pieces like the plan's own (see PREP), and the boxes they fill. kit: the family's appliances.
+  var PROPER = /^(greek|italian|kashmiri|thai|worcestershire|dijon|parmesan|cajun|mexican|chinese|japanese|korean|indian|french|spanish|turkish|lebanese|moroccan|persian|arabic|english|swiss|mediterranean|caribbean|jamaican|sichuan|szechuan|cheddar|gouda|brie|camembert|mozzarella)$/i;
+  function impLow(name) { return String(name).split(' ').map(function (w) { return PROPER.test(w) ? cap(w.toLowerCase()) : w.toLowerCase(); }).join(' '); }
+  function listAnd(a) { return a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0] || ''; }
+  function amtWords(x) { // "3 grated garlic cloves", "1 kg chicken thighs"
+    var n = x.amt ? x.amt.n : 0, u = x.amt ? x.amt.u : '', what = impLow(x.name);
+    if (u === 'clove' && !/clove/.test(what)) what += n > 1 ? ' cloves' : ' clove';
+    var q = !x.amt ? '' : u === '' || u === 'clove' ? (qtyText(n) || String(n)) : amtText(n, u);
+    var cut = /^(?:(?:finely|roughly|coarsely|freshly) )?(minced|grated|crushed|chopped|diced|sliced)$/.test(x.cut) ? x.cut + ' ' : '';
+    return (q ? q + ' ' : '') + cut + what;
+  }
+  function impPrep(r, kit) {
+    var veg = [], spice = [], boxes = [], pieces = [], ninja = !kit || kit.ninja !== false, dicer = !kit || kit.dicer !== false, grp = '', mar = [], times = {};
+    r.ings.forEach(function (l) {
+      if (/:\s*$/.test(l)) { grp = l.replace(/\s*:\s*$/, ''); return; }
+      var x = ingOf(l);
+      if (!x) return;
+      var c = catOf(x.name), key = x.name.toLowerCase();
+      x.nth = times[key] || 0; times[key] = x.nth + 1; x.grp = grp;
+      if (/\b(marinade|marinate|rub)\b/i.test(grp)) { mar.push(x); return; } // the marinade is mixed whole, on Saturday
+      if (x.cut && PREP_CUT.test(x.cut) && c === 'veg' && !PREP_NO.test(x.name)) veg.push(x);
+      else if (c === 'pan' && x.amt && SPICE_RE.test(x.name) && !NOT_SPICE.test(x.name) && /^(tsp|tbsp|pinch|)$/.test(x.amt.u)) spice.push(x);
+    });
+    // the marinade: the meat goes in with everything else under its heading, then into the freezer
+    var main = mar.filter(function (x) { return catOf(x.name) === 'meat' || /\b(paneer|tofu|halloumi)\b/i.test(x.name); });
+    if (mar.length >= 2 && main.length) {
+      var others = mar.filter(function (x) { return main.indexOf(x) < 0; }).map(amtWords), at = -1;
+      r.steps.some(function (st, i) { if (/\bmarina(?:de|te)/i.test(st)) { at = i; return true; } return false; });
+      pieces.push(['m', '{D} marinade: ' + listAnd(main.map(function (x) { return amtWords(x) + (/^cut /.test(x.cut) ? ' (' + x.cut + ')' : ''); })) + (others.length ? ' with ' + listAnd(others) : '') + '.']);
+      boxes.push({ name: 'marinade', icon: '\u2744\uFE0F', note: '', step: at });
+    } else mar.forEach(function (x) { // no meat to marinate: its vegetables are cut like the rest
+      if (x.cut && PREP_CUT.test(x.cut) && catOf(x.name) === 'veg' && !PREP_NO.test(x.name)) veg.push(x);
+    });
+    // vegetables: one box for each step that uses them
+    var groups = [], byStep = {};
+    veg.forEach(function (x) {
+      var at = stepOf(r.steps, headWord(x.name)), k = at < 0 && x.grp ? 'h:' + x.grp : at, g = byStep[k];
+      if (!g) { g = byStep[k] = { at: at, xs: [], grp: at < 0 ? x.grp : '' }; groups.push(g); }
+      g.xs.push(x);
+    });
+    groups.sort(function (a, b) { return (a.at < 0 ? 99 : a.at) - (b.at < 0 ? 99 : b.at); });
+    var nVeg = 0;
+    groups.forEach(function (g) {
+      var names = [];
+      g.xs.forEach(function (x) { var w = x.name.toLowerCase().replace(/\b(fresh|large|small|medium|cloves?|sprigs?|stalks?)\b/g, '').replace(/\s+/g, ' ').trim(); if (names.indexOf(w) < 0) names.push(w); });
+      var hg = /serv|garnish|topping/i.test(g.grp) ? 'toppings' : /salad|slaw/i.test(g.grp) ? 'salad' : '';
+      var box = names.length <= 2 && names.join(' and ').length <= 24 ? names.join(' and ') : hg && !boxes.some(function (b) { return b.name === hg; }) ? hg : 'veg' + (++nVeg > 1 ? ' ' + nVeg : '');
+      boxes.push({ name: box, icon: '🧊', note: '', step: g.at });
+      g.xs.forEach(function (x) {
+        var what = x.name.toLowerCase().replace(/\b(fresh|large|small|medium)\b/g, '').replace(/\s+/g, ' ').trim(), n = x.amt ? x.amt.n : 0, u = x.amt ? x.amt.u : '';
+        if (u === 'clove' && !/clove/.test(what)) what += n > 1 ? ' cloves' : ' clove';
+        var q = !x.amt ? '' : u === '' || u === 'clove' ? (qtyText(n) || String(n)) : amtText(n, u), qn = u === '' && qtyText(n) ? ' ' + qtyText(n) : '';
+        var cut = x.cut.replace(/^(cut|chop|mince|dice|slice|grate|crush)$/, '$1'), adv = /^(finely|roughly|thinly|coarsely|thickly) /.exec(cut), base = cut.replace(/^\S+ (?=chopped|minced|diced|sliced|grated)/, '');
+        var verb = /^slit/.test(base) ? 'Slit' : /^cut/.test(base) ? 'Cut' : /chop/.test(base) ? 'Chop' : /minc/.test(base) ? 'Mince' : /dic|cub/.test(base) ? 'Dice' : /slic/.test(base) ? 'Slice' : /grat|shred/.test(base) ? 'Grate' : /crush/.test(base) ? 'Crush' : /halv/.test(base) ? 'Halve' : /quarter/.test(base) ? 'Quarter' : /julien/.test(base) ? 'Cut' : 'Cut';
+        var into = (/\b(in(?:to)? .+)$/.exec(base) || [])[1] || (/julien/.test(base) ? 'into matchsticks' : '');
+        var line, st;
+        if (HERB_RE.test(what)) { st = 'h'; line = '🌿 ' + (verb === 'Slice' || verb === 'Chop' ? verb : 'Chop') + ' ' + (q ? q + ' ' : '') + what + ' → {D} ' + box + '.'; }
+        else if (SMALL_RE.test(what) || verb === 'Cut' || verb === 'Slit' || verb === 'Halve' || verb === 'Quarter' || verb === 'Crush') { st = 'k'; line = '🔪 ' + (adv ? cap(adv[1]) + ' ' + verb.toLowerCase() : verb) + ' ' + (q ? q + ' ' : '') + what + (into ? ' ' + into : '') + ' → {D} ' + box + '.'; }
+        else if (verb === 'Slice' && ninja) { st = 'd'; line = '🌀 Disc ' + (q ? q + ' ' : '') + what + ' → {D} ' + box + qn; }
+        else if (verb === 'Grate' && ninja) { st = 'd'; line = '🌀 Disc: grate ' + (q ? q + ' ' : '') + what + ' → {D} ' + box + '.'; }
+        else if ((verb === 'Chop' || verb === 'Mince') && ninja) { st = 'b'; line = '🌀 Chop ' + (q ? q + ' ' : '') + what + ' → {D} ' + box + qn; }
+        else if (verb === 'Dice' && dicer) { st = 'c'; line = '🟧 Dice ' + (q ? q + ' ' : '') + what + ' → {D} ' + box + qn; }
+        else { st = 'k'; line = '🔪 ' + (adv ? cap(adv[1]) + ' ' + verb.toLowerCase() : verb) + ' ' + (q ? q + ' ' : '') + what + (into ? ' ' + into : '') + ' → {D} ' + box + '.'; }
+        pieces.push([st, line]);
+      });
+    });
+    // spices: a packet for each step that adds two or more of them together
+    var sg = [], sBy = {}, anyAt = -1;
+    r.steps.some(function (s, i) { if (/\b(spices|masalas?|seasonings?|spice mix|dry rub|the rub)\b|\bseason(?!\s+(?:with|to)\s+(?:salt|taste))/i.test(s)) { anyAt = i; return true; } return false; });
+    spice.forEach(function (x) {
+      var nm = x.name.toLowerCase().replace(/\b(ground|dried|whole|kashmiri|smoked|sweet|hot)\b/g, ' ').replace(/\s+/g, ' ').trim(), w = nm.split(' '), at = -1;
+      [nm, w.slice(-2).join(' '), w.length === 1 || /^(paprika|cumin|turmeric|haldi|cinnamon|cardamom|cloves|nutmeg|oregano|thyme|saffron|sumac|salt|sugar)$/.test(w[0]) ? w[0] : ''].some(function (k) {
+        if (!k || /^(onion|garlic|ginger|chilli|chili|lemon|tomato)s?$/.test(k)) return false;
+        at = x.nth ? stepOfNth(r.steps, k, x.nth) : stepOf(r.steps, k); return at >= 0;
+      });
+      if (at < 0 && /\b(bay lea(?:f|ves)|sticks?|star anise|whole|pods?|sprigs?)\b/i.test(x.name + ' ' + x.u)) return;
+      if (at < 0) at = anyAt;
+      if (at < 0) return;
+      var g = sBy[at];
+      if (!g) { g = sBy[at] = { at: at, xs: [] }; sg.push(g); }
+      g.xs.push(x);
+    });
+    sg.sort(function (a, b) { return a.at - b.at; });
+    var nP = 0;
+    sg.forEach(function (g) {
+      if (g.xs.length < 2) return;
+      var box = 'masala pudi' + (++nP > 1 ? ' ' + nP : ''), list = g.xs.map(function (x) { return amtText(x.amt.n, x.amt.u) + ' ' + impLow(x.name); });
+      pieces.push(['p', '{D} ' + box + ': ' + listAnd(list) + '.']);
+      boxes.push({ name: box, icon: '🗄\uFE0F', note: '', step: g.at });
+    });
+    return { pieces: pieces, boxes: boxes };
+  }
+
+  // ----- Your recipes in the app: they join the quick picks, so My menu, search, the book and the game have them -----
+  var IMPV = 0;
+  function impList() {
+    var out = [], k, r;
+    for (k in state.imports) { r = state.imports[k]; if (r && r.id === k && r.name && Array.isArray(r.ings) && Array.isArray(r.steps)) out.push(r); }
+    return out.sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+  }
+  function impQ(r) {
+    var t = r.steps.join(' '), min = r.min || 30;
+    return { id: r.id, imp: r, name: r.name, e: r.e || PE[r.p] || '🍽️', min: min, p: PE[r.p] ? r.p : 'v', s: r.s || 1,
+      at: min <= 45 ? 'mon tue wed thu fri sun' : 'sat sun', steps: r.steps.map(esc),
+      text: (r.name + ' ' + r.ings.join(' ') + ' ' + t).toLowerCase(),
+      needs: ['ip', 'af'].filter(function (k) { return k === 'ip' ? /\b(?:instant pot|pressure[- ]cook)/i.test(t) : /\bair[- ]?fr(?:y|ier|ied|ying)\b/i.test(t); }) };
+  }
+  function impSync() {
+    QUICK = QUICK.filter(function (q) { if (!q.imp) return true; delete QMAP[q.id]; delete PLAN.shop.q[q.id]; return false; });
+    impList().forEach(function (r) { var q = impQ(r); QUICK.push(q); QMAP[q.id] = q; PLAN.shop.q[q.id] = impShop(r); });
+    IMPV++; MCACHE = {}; WCACHE = {}; INDEX = null; BKMAP = null;
+    if (BOOK) { BOOK.all = null; BOOK.one = {}; }
+  }
+  // (impSync runs at the end of boot: the shopping helpers it uses are set up further down)
+  // A recipe's Saturday share for night d, in the shape addPrep takes (none on Saturday: it's cooked that night)
+  function impR(q, d) {
+    if (!q || !q.imp || !q.imp.pre || !d || d === 'sat') return null;
+    var pr = impPrep(q.imp, prefsFull().kit);
+    return pr.pieces.length ? { pieces: pr.pieces, boxes: pr.boxes, d: d, grp: '' } : null;
+  }
+  function impIngHTML(r) {
+    var h = '', open = false, n = 0;
+    r.ings.forEach(function (l) {
+      if (/:\s*$/.test(l)) { if (open) h += '</ul>'; h += '<h4>' + esc(l.replace(/\s*:\s*$/, '')) + '</h4><ul class="plain ingl">'; open = true; return; }
+      if (!open) { h += '<ul class="plain ingl">'; open = true; }
+      h += '<li>' + esc(l) + '</li>'; n++;
+    });
+    if (!n) return '';
+    return '<details class="ingd" open><summary><span>🧺 <b>Ingredients</b>' + (r.serves ? ' · serves ' + r.serves : '') + '</span><span class="more">' + n + ' ▾</span></summary>' + h + (open ? '</ul>' : '') + '</details>';
+  }
+  function impHost(u) { var m = /^https?:\/\/([^\/?#:]+)/i.exec(u || ''); return m ? m[1].replace(/^www\.|^m\./, '') : ''; }
+  function impSrcHTML(r) {
+    var u = /^https?:\/\/[^\s<>"']+$/i.test(r.url || '') ? r.url : '', s = IMP_SRC[r.src];
+    if (!u) return '';
+    var where = r.src === 'ig' || r.src === 'yt' ? s[0] : impHost(u);
+    return '<p class="small imsrc">' + (s ? s[1] : '🔗') + ' From <a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc((r.by ? r.by + ' on ' : '') + where) + '</a></p>';
+  }
+  // The recipe as a night shows it: what to buy, Saturday's boxes in the steps that use them, and where it's from
+  function impHTML(q, ctx, d) {
+    var r = q.imp, pr = impR(q, d), items = q.steps.slice(), loose = [], h = '';
+    if (pr) pr.boxes.forEach(function (b) {
+      var chip = '<span class="chip">📦 ' + esc(fillD('{D} ' + b.name, d)) + '</span>';
+      if (b.step >= 0 && b.step < items.length) {
+        var it = items[b.step];
+        items[b.step] = { o: typeof it === 'string' ? it : it.o, h: (typeof it === 'string' ? it : it.h) + ' ' + chip };
+      } else loose.push(chip);
+    });
+    if (pr) h += '<div class="note">📦 Saturday\'s boxes are in the steps' + (loose.length ? ', and ' + loose.join(' ') + ' goes in at the end' : '') + '. No prep this week? Cut as you go.</div>';
+    return h + impIngHTML(r) + blocksHTML([{ t: 'ol', items: items }], ctx) + impSrcHTML(r);
+  }
+  function impMeta(r) {
+    var s = IMP_SRC[r.src];
+    return (s ? s[1] + ' ' + (r.src === 'web' ? impHost(r.url) || s[0] : s[0]) : '✍️ Your own') + ' · ' + minTxt(r.min || 30) + (r.pre ? ' · prep on Saturday' : '');
+  }
+
+  // ----- The Menu tab's list of your recipes -----
+  function renderMine() {
+    if (!$('mineBox')) return;
+    var L = impList(), t = menuTarget(menuWeek), M = t.n && t.S != null && !paused(t.S) ? menuFor(t.n, t.S) : null;
+    var h = '<div class="panel mine"><div class="mh"><div style="flex:1;min-width:0"><div class="kicker">🔗 Your recipes</div>' +
+      '<h3 style="margin:2px 0 0">' + (L.length ? L.length + ' saved' : 'Add a recipe from a link') + '</h3></div><button class="btn sm" data-im="add">＋ Add</button></div>';
+    if (!L.length) h += '<p class="small" style="margin:6px 0 0">Saw a recipe on Instagram or YouTube? Paste the link and the recipe. It joins your menu, the shopping list, Saturday\'s prep and the game.</p>';
+    else h += L.map(function (r) {
+      var on = M ? DAYS.filter(function (d) { return M.picks[d] === r.id; }).map(function (d) { return DAY_SHORT[d]; }) : [];
+      return '<button class="mrow" data-im="open" data-id="' + esc(r.id) + '"><span class="mi">' + esc(r.e || PE[r.p] || '🍽️') + '</span><span class="mn">' + esc(r.name) +
+        (on.length ? '<span class="tag">' + on.join(' · ') + '</span>' : '') + '<small>' + esc(impMeta(r)) + '</small></span><span class="mc">Open</span></button>';
+    }).join('');
+    $('mineBox').innerHTML = h + '</div>';
+  }
+  $('mineBox').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-im]'); if (!b) return;
+    if (b.getAttribute('data-im') === 'add') openImport('');
+    else showMine(b.getAttribute('data-id'));
+  });
+  // Put a dinner on a night (tap the night it's on to give the night back to the plan)
+  function putPick(n, S, d, id) {
+    var key = isoOf(S), rec = state.menus[key] || (state.menus[key] = {});
+    rec.picks = rec.picks || {};
+    rec.picks[d] = id;
+    save(); renderAll();
+  }
+  var IMW = 0; // the week the day buttons are for: 0 this week, 1 next
+  function impDaysHTML(id) {
+    var t = menuTarget(IMW), ok = t.n && t.S != null && !paused(t.S), M = ok ? menuFor(t.n, t.S) : null, r = QMAP[id] && QMAP[id].imp;
+    var h = '<div class="pmh imwk"><span>🍽️ Cook it</span><div class="seg sm"><button data-iw="0" class="' + (IMW ? '' : 'on') + '">This week</button><button data-iw="1" class="' + (IMW ? 'on' : '') + '">Next week</button></div></div>';
+    if (!ok) return h + '<p class="small">' + (t.S != null && paused(t.S) ? '🌙 The weeks are paused for Ramadan.' : 'There\'s no plan week to put it in yet.') + '</p>';
+    h += '<div class="imdays">' + DAYS.map(function (d, i) {
+      var on = M && M.picks[d] === id;
+      return '<button class="' + (on ? 'on' : '') + (t.S + i < T ? ' past' : '') + '" data-day="' + d + '" aria-pressed="' + !!on + '"><b>' + DAY_SHORT[d] + '</b><small>' + new Date((t.S + i) * 864e5).getUTCDate() + '</small></button>';
+    }).join('') + '</div>';
+    if (r && r.pre && t.S < T) h += '<p class="small" style="margin:4px 0 0">This week\'s prep day has passed, so you\'ll cut as you go.</p>';
+    return h;
+  }
+  function impDaysWire(id, after) {
+    var box = $('imDays'); if (!box) return;
+    box.innerHTML = impDaysHTML(id);
+    each(box.querySelectorAll('[data-iw]'), function (b) { b.addEventListener('click', function () { IMW = +b.getAttribute('data-iw'); impDaysWire(id, after); }); });
+    each(box.querySelectorAll('[data-day]'), function (b) {
+      b.addEventListener('click', function () {
+        if (PLUS.PICK_MEALS && !isPlus()) { openPaywall('menu'); return; }
+        var t = menuTarget(IMW), d = b.getAttribute('data-day'), M = menuFor(t.n, t.S), q = QMAP[id], was = M && M.picks[d] === id;
+        putPick(t.n, t.S, d, was ? 'plan' : id);
+        toast(was ? DAY_LONG[d] + ' is back to the plan\'s dinner' : DAY_LONG[d] + ': ' + q.name + ' ✓' + (q.imp.pre && d !== 'sat' ? ' Saturday\'s prep and the shopping list are updated.' : ' It\'s on the shopping list.'), 4000);
+        if (after) after(); else impDaysWire(id);
+      });
+    });
+  }
+  function showMine(id) {
+    var q = QMAP[id], r = q && q.imp;
+    if (!r) return;
+    IMW = menuWeek;
+    openModal('<h3>' + esc(q.e) + ' ' + esc(r.name) + '</h3><div class="small" style="margin-bottom:6px">' + esc(impMeta(r)) + (r.serves ? ' · serves ' + r.serves : '') + '</div>' +
+      '<div id="imDays"></div>' + impHTML(q, null, null) +
+      '<div class="imacts"><button class="btn secondary sm" data-mi="edit">✏️ Edit</button><button class="btn secondary sm" data-mi="game">🎮 Cook it in the game</button><button class="btn secondary sm" data-mi="del">🗑️ Delete</button></div>');
+    impDaysWire(id);
+    each($('modal').querySelectorAll('[data-mi]'), function (b) {
+      b.addEventListener('click', function () {
+        var a = b.getAttribute('data-mi');
+        if (a === 'edit') openImport('', r);
+        else if (a === 'game') {
+          closeModal(); showTab('game');
+          if (!gameData()) return;
+          G.page = 'book'; G.bk = G.bk || { tab: 'mine', q: '' }; G.bk.tab = 'mine'; G.bk.q = '';
+          bookPlay('q:' + id, false);
+        } else confirmBox('Delete ' + r.name + '? Nights it\'s on go back to the plan\'s dinners.', 'Delete', function () {
+          delete state.imports[id];
+          for (var k in state.menus) { var pk = state.menus[k] && state.menus[k].picks; if (pk) for (var d in pk) if (pk[d] === id) pk[d] = 'plan'; }
+          save(); impSync(); renderAll(); toast('Deleted');
+        });
+      });
+    });
+  }
+
+  // ----- Add a recipe: the link and the recipe text, then check it, then pick a night -----
+  var EMOS = ['🍲', '🍛', '🍝', '🍜', '🥘', '🍗', '🍖', '🥩', '🍤', '🍳', '🥗', '🌯', '🥙', '🍔', '🍕', '🥪', '🍚', '🥟', '🥬', '🫘', '🥞', '🥧', '🧁', '🍪'];
+  function emoOf(name, p) {
+    var t = String(name).toLowerCase(), m = [[/soup|stew|broth|chowder|haleem|nihari|pot roast/, '🍲'], [/curry|karahi|masala|korma|tikka|qorma|salan|\bdal\b|daal|dhal|butter chicken|handi/, '🍛'],
+      [/pasta|spaghetti|penne|lasagn|macaroni|mac and|fettuccine|linguine|rigatoni|tortellini/, '🍝'], [/noodle|ramen|chow mein|lo mein|pad thai|udon|soba/, '🍜'], [/salad|slaw/, '🥗'],
+      [/wrap|shawarma|burrito|taco|fajita|kathi|frankie/, '🌯'], [/pita|falafel|gyro|doner/, '🥙'], [/burger/, '🍔'], [/pizza/, '🍕'], [/sandwich|toastie|panini/, '🥪'],
+      [/rice|biryani|pulao|pilaf|risotto|paella|khichdi/, '🍚'], [/dumpling|momo|gyoza|samosa/, '🥟'], [/\begg|omelet|shakshuka|frittata/, '🍳'], [/pancake|waffle|crepe/, '🥞'],
+      [/pie\b|quiche/, '🥧'], [/muffin|cupcake|cake|brownie/, '🧁'], [/cookie|biscuit/, '🍪'], [/bean|chickpea|chana|rajma|lentil/, '🫘'], [/roast|steak|brisket|ribs/, '🥩']];
+    for (var i = 0; i < m.length; i++) if (m[i][0].test(t)) return m[i][1];
+    return PE[p] || '🍽️';
+  }
+  var IM = null;
+  // text: a shared or pasted link and maybe a caption · edit: a saved recipe to change · night: { n, S, d } to put it on once it's saved
+  function openImport(text, edit, night) {
+    if (edit) { IM = { id: edit.id, r: JSON.parse(JSON.stringify(edit)), link: edit.url ? linkOf(edit.url) : null, night: null }; impReview(); return; }
+    var t = String(text || ''), lk = linkOf(t), rest = lk ? t.replace(/https?:\/\/[^\s<>"'`]+/i, ' ').trim() : t.trim();
+    IM = { link: lk, hint: rest.length < 90 ? rest : '', text: rest.length >= 90 ? rest : '', night: night || null };
+    impStart();
+  }
+  function impHow(L) {
+    if (L && L.src === 'ig') return '<b>From Instagram:</b> tap ⋯ then <b>Copy link</b>, and paste it above. For the recipe, tap <b>Show the post</b> and press and hold its caption to copy it. ' +
+      'If it won\'t copy, take a screenshot and copy the text from it (Live Text on iPhone, Google Lens on Android).';
+    if (L && L.src === 'yt') return '<b>From YouTube:</b> tap <b>Share</b> then <b>Copy link</b>. For the recipe, open the video in your browser, tap the description (<b>…more</b>), then press and hold to copy it.';
+    return 'Copy the ingredients and steps from the post, video description or page, and paste them here. A recipe someone sent you works too.';
+  }
+  function impStart() {
+    var L = IM.link;
+    openModal('<h3>🔗 Add a recipe</h3><p class="small" style="margin-top:0">From Instagram, YouTube, a recipe page or a message.</p>' +
+      '<label for="imUrl">1. The link <small>(optional)</small></label><div class="gadd"><input id="imUrl" type="url" inputmode="url" placeholder="instagram.com/reel/…  or  youtu.be/…" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(L ? L.url : '') + '">' +
+      (navigator.clipboard && navigator.clipboard.readText ? '<button class="btn secondary" id="imPaste" type="button" aria-label="Paste the link">📋</button>' : '') + '</div>' +
+      '<div id="imSrc"></div>' +
+      '<label for="imText">2. The recipe</label><textarea id="imText" rows="8" placeholder="Paste the caption or the description: the ingredients and the steps.">' + esc(IM.text || '') + '</textarea>' +
+      '<p class="small imhow" id="imHow"></p><div id="imErr"></div>' +
+      '<button class="btn wide" id="imRead" style="margin-top:10px">Read the recipe ›</button>');
+    function paintSrc() {
+      var lk = IM.link, ai = aiOn() && lk && (lk.src === 'ig' || lk.src === 'yt'), h = '';
+      if (lk && lk.src !== 'web') {
+        h = '<div class="imcard"><span class="imic">' + IMP_SRC[lk.src][1] + '</span><span class="imct"><b>' + (lk.src === 'ig' ? 'Instagram post' : lk.short ? 'YouTube Short' : 'YouTube video') + '</b><small>' + esc(lk.id) + '</small></span>' +
+          '<button class="btn secondary sm" id="imShow" type="button">' + (lk.src === 'ig' ? 'Show the post' : 'Watch it here') + '</button></div><div id="imEmb"></div>';
+      } else if (lk) h = '<div class="imcard"><span class="imic">🔗</span><span class="imct"><b>' + esc(impHost(lk.url)) + '</b><small>A recipe page</small></span></div>';
+      if (ai) h += '<button class="btn secondary wide" id="imAI" type="button" style="margin-top:8px">✨ Fetch the recipe for me</button>';
+      $('imSrc').innerHTML = h;
+      $('imHow').innerHTML = impHow(lk);
+      if ($('imShow')) $('imShow').addEventListener('click', function () {
+        // the post loads from Instagram or YouTube only when asked
+        var src = lk.src === 'ig' ? 'https://www.instagram.com/p/' + encodeURIComponent(lk.id) + '/embed/captioned/' : 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(lk.id);
+        $('imEmb').innerHTML = '<iframe class="imframe' + (lk.src === 'yt' ? ' yt' : '') + '" src="' + esc(src) + '" title="The post" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>' +
+          (lk.src === 'yt' ? '<p class="small" style="margin:6px 0 0">The recipe is usually in the description: <a href="' + esc(lk.url) + '" target="_blank" rel="noopener noreferrer">open it on YouTube</a> to copy it.</p>' : '');
+        this.hidden = true;
+      });
+      if ($('imAI')) $('imAI').addEventListener('click', function () { impFetchAI(this); });
+    }
+    paintSrc();
+    $('imUrl').addEventListener('input', function () {
+      var lk = linkOf(this.value);
+      if ((lk && (!IM.link || lk.url !== IM.link.url)) || (!lk && IM.link)) { IM.link = lk; paintSrc(); }
+    });
+    if ($('imPaste')) $('imPaste').addEventListener('click', function () {
+      navigator.clipboard.readText().then(function (t) {
+        var lk = linkOf(t);
+        if (!lk) { toast('There\'s no link on your clipboard'); return; }
+        $('imUrl').value = lk.url; IM.link = lk; paintSrc();
+        var rest = String(t).replace(/https?:\/\/[^\s<>"'`]+/i, ' ').trim();
+        if (rest.length >= 90 && !$('imText').value.trim()) $('imText').value = rest; else if (rest && !IM.hint) IM.hint = rest.slice(0, 90);
+      }, function () { toast('Press and hold the box, then Paste'); $('imUrl').focus(); });
+    });
+    $('imRead').addEventListener('click', function () {
+      var txt = $('imText').value, lk = linkOf($('imUrl').value) || (!$('imUrl').value.trim() ? linkOf(txt) : null);
+      IM.link = lk; IM.text = txt;
+      if (!txt.trim()) { impErr('Paste the recipe into box 2 first. ' + (lk && lk.src === 'ig' ? 'Tap Show the post to copy its caption.' : '')); $('imText').focus(); return; }
+      var r = parseRecipe(txt, IM.hint && !/https?:/i.test(IM.hint) ? IM.hint : '');
+      if (!r.ings.length && !r.steps.length) { impErr('I couldn\'t find a recipe in that text. Is the whole recipe in the caption? Some posts only say “recipe on my blog” or in the video. Copy it from there, or type it in.'); return; }
+      var by = lk && lk.src === 'ig' ? /^\s*([A-Za-z0-9_.]{3,30})\s*\n/.exec(txt) : null;
+      IM.r = impRec(r, lk, by && /[._]/.test(by[1]) ? '@' + by[1] : ''); IM.sw = null;
+      impReview();
+    });
+  }
+  function impErr(msg) { var e = $('imErr'); if (e) e.innerHTML = msg ? '<div class="note warnbox">' + esc(msg) + '</div>' : ''; }
+  function impRec(r, lk, by) {
+    var name = r.name || 'My new recipe';
+    return { name: name, e: emoOf(name + ' ' + r.ings.slice(0, 3).join(' '), r.p), p: r.p, s: r.s, min: r.min, serves: r.serves || 0, ings: r.ings, steps: r.steps,
+      src: lk ? lk.src : '', url: lk ? lk.url : '', by: by || '', pre: true };
+  }
+  // ✨ With the AI helper on, it fetches the caption or description and tidies the recipe
+  function impFetchAI(btn) {
+    var lk = IM.link; if (!lk) return;
+    btn.disabled = true; btn.textContent = '✨ Fetching the recipe…'; impErr('');
+    aiToken(function (tok, why) {
+      if (!tok) {
+        btn.disabled = false; btn.textContent = '✨ Fetch the recipe for me';
+        if (why === 'rekey') askKeyAgain(); else impErr(why === 'network' ? 'Couldn\'t reach the AI helper. Check your internet.' : 'The AI helper is part of Kitchen Plus.');
+        return;
+      }
+      fetch(aiBase() + '/import', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: JSON.stringify({ url: lk.url, text: ($('imText') ? $('imText').value : '').slice(0, 8000) }) })
+        .then(function (r) { return r.json().then(function (j) { return { st: r.status, j: j || {} }; }, function () { return { st: r.status, j: {} }; }); })
+        .then(function (x) {
+          if (!$('imAI')) return;
+          btn.disabled = false; btn.textContent = '✨ Fetch the recipe for me';
+          if (x.st === 401) { state.plus.ai = null; save(); impErr('Your AI pass ran out. Tap again to renew it.'); return; }
+          if (x.st === 429) { impErr('That\'s all the AI help for today. You can still paste the recipe.'); return; }
+          var rc = x.j.recipe;
+          if (x.st === 200 && rc && Array.isArray(rc.ings) && Array.isArray(rc.steps) && (rc.ings.length || rc.steps.length)) {
+            var r = { name: nameOf(String(rc.name || '')), serves: +rc.serves || 0, min: Math.max(5, Math.min(600, Math.round(+rc.min || 30))), p: PE[rc.p] ? rc.p : 'v', s: Math.max(1, Math.min(4, +rc.s || 1)),
+              ings: rc.ings.map(function (l) { return String(l).replace(/\s+/g, ' ').trim().slice(0, 160); }).filter(Boolean).slice(0, 60),
+              steps: rc.steps.map(function (l) { return String(l).replace(/\s+/g, ' ').trim().slice(0, 600); }).filter(Boolean).slice(0, 40) };
+            IM.r = impRec(r, lk, String(rc.by || '').replace(/[<>&"]/g, '').slice(0, 40));
+            IM.sw = (Array.isArray(rc.swaps) ? rc.swaps : []).map(function (x) { return String(x).replace(/\s+/g, ' ').trim().slice(0, 120); }).filter(Boolean).slice(0, 8);
+            impReview(); return;
+          }
+          if (x.st === 200 && x.j.text && $('imText')) { $('imText').value = String(x.j.text).slice(0, 12000); impErr('Here\'s the text from the post. Tap Read the recipe.'); return; }
+          impErr(x.j.error === 'no_recipe' ? 'There\'s no recipe in that post\'s caption. It may be in the video, or on a website.' : 'I couldn\'t fetch that one. Copy the recipe and paste it instead.');
+        })
+        .catch(function () { if ($('imAI')) { btn.disabled = false; btn.textContent = '✨ Fetch the recipe for me'; impErr('Couldn\'t reach the AI helper. Check your internet.'); } });
+    });
+  }
+  var IMP_P = [['c', '🍗 Chicken'], ['m', '🍖 Mutton or lamb'], ['b', '🥩 Beef'], ['k', '🥘 Keema (mince)'], ['f', '🍤 Fish or seafood'], ['e', '🥚 Eggs'], ['v', '🥬 Veggie']];
+  var IMP_S = [[1, '🫑 Mild'], [2, '🌶️ Medium'], [3, '🔥 Hot'], [4, '🔥🔥 Very hot']];
+  function impLines(t, max, len) { return String(t).split('\n').map(function (l) { return l.replace(/\s+/g, ' ').trim().slice(0, len); }).filter(Boolean).slice(0, max); }
+  function impReview() {
+    var r = IM.r, okd = IM.okd || (IM.okd = {});
+    openModal('<h3>' + (IM.id ? '✏️ Edit the recipe' : '✅ Check the recipe') + '</h3>' + (IM.id ? '' : '<p class="small" style="margin-top:0">I read it as best I could. Fix anything that looks wrong, then save.</p>') +
+      (IM.sw && IM.sw.length && !IM.id ? '<div class="note small imsw">✅ <b>Made halal:</b> ' + esc(IM.sw.join(' · ')) + '</div>' : '') +
+      '<div id="imHal"></div>' +
+      '<label for="imName">Name</label><input id="imName" maxlength="60" value="' + esc(r.name) + '" autocomplete="off">' +
+      '<label>Picture</label><div class="imemo" id="imEmo">' + EMOS.map(function (e) { return '<button type="button" data-e="' + e + '" class="' + (e === r.e ? 'on' : '') + '">' + e + '</button>'; }).join('') + '</div>' +
+      '<div class="imgrid"><div><label for="imP">Main</label><select id="imP">' + IMP_P.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === r.p ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></div>' +
+      '<div><label for="imS">Spice</label><select id="imS">' + IMP_S.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === r.s ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></div>' +
+      '<div><label for="imMin">Minutes</label><input id="imMin" type="number" inputmode="numeric" min="5" max="600" value="' + (r.min || 30) + '"></div>' +
+      '<div><label for="imSv">Serves</label><input id="imSv" type="number" inputmode="numeric" min="0" max="30" value="' + (r.serves || '') + '" placeholder="?"></div></div>' +
+      '<label for="imIngs">Ingredients <small>· one a line · end a line with : for a heading</small></label><textarea id="imIngs" rows="9">' + esc(r.ings.join('\n')) + '</textarea>' +
+      '<label for="imSteps">Steps <small>· one a line</small></label><textarea id="imSteps" rows="9">' + esc(r.steps.join('\n')) + '</textarea>' +
+      '<label class="imtog"><input type="checkbox" id="imPre"' + (r.pre !== false ? ' checked' : '') + '><span><b>🔪 Prep it on Saturday</b><small>When it\'s on your menu, its chopping, spice pudis and marinade join Saturday\'s prep, in boxes for its night.</small></span></label>' +
+      '<div id="imPrev"></div><div id="imErr"></div>' +
+      '<div class="row" style="margin-top:14px">' + (IM.id ? '<button class="btn secondary" data-close="1">Cancel</button>' : '<button class="btn secondary" id="imBack">‹ Back</button>') + '<button class="btn" id="imSave">' + (IM.id ? 'Save changes' : 'Save recipe') + '</button></div>');
+    function read() {
+      r.name = String($('imName').value).replace(/[<>&"]/g, '').replace(/\s+/g, ' ').trim().slice(0, 60);
+      r.p = $('imP').value; r.s = +$('imS').value || 1;
+      r.min = Math.max(5, Math.min(600, Math.round(+$('imMin').value || 30))); r.serves = Math.max(0, Math.min(30, Math.round(+$('imSv').value || 0)));
+      r.ings = impLines($('imIngs').value, 60, 160); r.steps = impLines($('imSteps').value, 40, 600); r.pre = $('imPre').checked;
+    }
+    function paint() {
+      read();
+      var fl = halalCheck(r).filter(function (f) { return f.no || !okd[f.what]; });
+      $('imHal').innerHTML = fl.length ? '<div class="imhal">' + fl.map(function (f, i) {
+        var to = f.to.replace('$1', f.found);
+        return '<div class="hl"><span>' + (f.no ? '🚫 <b>' + esc(cap(f.found)) + '</b> isn\'t halal.' : '❓ <b>' + esc(cap(f.found)) + '</b>: check it\'s halal.') + '</span>' +
+          '<span class="hb"><button class="btn sm" data-sw="' + i + '">Use ' + esc(to) + '</button>' + (f.no ? '' : '<button class="btn secondary sm" data-ok="' + i + '">It\'s halal ✓</button>') + '</span></div>';
+      }).join('') + '</div>' : '';
+      each($('imHal').querySelectorAll('[data-sw]'), function (b) { b.addEventListener('click', function () { halalSwap(r, fl[+b.getAttribute('data-sw')]); refill(); paint(); }); });
+      each($('imHal').querySelectorAll('[data-ok]'), function (b) { b.addEventListener('click', function () { okd[fl[+b.getAttribute('data-ok')].what] = 1; paint(); }); });
+      var sh = impShop(r).filter(function (l) { return l[0] !== 'pan'; }).length, pr = impPrep(r, prefsFull().kit), cut = 0, pudi = 0, mar = 0;
+      pr.pieces.forEach(function (p) { if (p[0] === 'p') pudi++; else if (p[0] === 'm') mar++; else cut++; });
+      var bits = [];
+      if (cut) bits.push(cut + ' thing' + (cut > 1 ? 's' : '') + ' to cut');
+      if (pudi) bits.push(pudi + ' masala pudi' + (pudi > 1 ? 's' : ''));
+      if (mar) bits.push('the marinade');
+      $('imPrev').innerHTML = '<div class="note small imprev">🛒 <b>' + sh + ' thing' + (sh === 1 ? '' : 's') + ' to buy</b> join the week\'s shopping list.' +
+        (r.pre ? '<br>🔪 ' + (bits.length ? '<b>On Saturday:</b> ' + listAnd(bits) + ', in ' + pr.boxes.length + ' box' + (pr.boxes.length > 1 ? 'es' : '') + ': ' + esc(pr.boxes.map(function (b) { return b.name + ' ' + b.icon; }).join(' · ')) + '.' : 'Nothing to prep ahead: it\'s all cooked on the night.') : '') + '</div>';
+    }
+    function refill() { $('imName').value = r.name; $('imIngs').value = r.ings.join('\n'); $('imSteps').value = r.steps.join('\n'); }
+    var tm = null;
+    each($('modal').querySelectorAll('#imName,#imIngs,#imSteps,#imMin,#imSv'), function (el) { el.addEventListener('input', function () { clearTimeout(tm); tm = setTimeout(paint, 350); }); });
+    each($('modal').querySelectorAll('#imP,#imS,#imPre'), function (el) { el.addEventListener('change', paint); });
+    each($('imEmo').querySelectorAll('[data-e]'), function (b) {
+      b.addEventListener('click', function () { r.e = b.getAttribute('data-e'); each($('imEmo').querySelectorAll('[data-e]'), function (x) { x.classList.toggle('on', x === b); }); });
+    });
+    if ($('imBack')) $('imBack').addEventListener('click', function () { read(); impStart(); });
+    $('imSave').addEventListener('click', function () {
+      read();
+      if (!r.name) { impErr('Give it a name.'); $('imName').focus(); return; }
+      if (!r.ings.length && !r.steps.length) { impErr('Add the ingredients and the steps.'); return; }
+      if (!r.steps.length) { impErr('Add at least one step.'); $('imSteps').focus(); return; }
+      // what isn't halal is swapped before it's saved; the plan is halal
+      var sw = halalCheck(r).filter(function (f) { return f.no; });
+      sw.forEach(function (f) { halalSwap(r, f); });
+      var old = null, k;
+      if (IM.id) old = state.imports[IM.id];
+      else if (r.url) for (k in state.imports) if (state.imports[k] && state.imports[k].url === r.url) old = state.imports[k];
+      var id = old ? old.id : 'imp-' + hash(r.name + '|' + (r.url || '') + '|' + Date.now());
+      state.imports[id] = { id: id, name: r.name, e: EMOS.indexOf(r.e) >= 0 ? r.e : emoOf(r.name, r.p), p: r.p, s: r.s, min: r.min, serves: r.serves, src: IMP_SRC[r.src] ? r.src : '', url: r.url || '',
+        by: r.by || '', ings: r.ings, steps: r.steps, pre: !!r.pre, at: old && old.at ? old.at : Date.now() };
+      save(); impSync();
+      var nt = IM.night, msg = sw.length ? ' Halal swaps: ' + sw.map(function (f) { return f.found + ' → ' + f.to.replace('$1', f.found); }).join(', ') + '.' : '';
+      if (nt) { putPick(nt.n, nt.S, nt.d, id); closeModal(); toast(DAY_LONG[nt.d] + ': ' + r.name + ' ✓' + msg, 5000); IM = null; return; }
+      renderAll();
+      if (IM.id) { closeModal(); toast('Saved ✓' + msg, msg ? 5000 : 2500); IM = null; showMine(id); return; }
+      IM = null; impSaved(id, msg);
+    });
+    paint();
+  }
+  function impSaved(id, msg) {
+    var q = QMAP[id];
+    IMW = menuWeek;
+    openModal('<div class="imdone"><div class="big">' + esc(q.e) + '</div><h3>Saved!</h3><p class="small"><b>' + esc(q.name) + '</b> is in your recipes, the recipe book and the game.' + esc(msg || '') + '</p></div>' +
+      '<div id="imDays"></div><div class="row" style="margin-top:14px"><button class="btn secondary" data-close="1">Not now</button><button class="btn" id="imOpen">See the recipe</button></div>');
+    impDaysWire(id, function () { closeModal(); });
+    $('imOpen').addEventListener('click', function () { showMine(id); });
+  }
+  // Shared to the app from Instagram or YouTube (Android): the link, and any text, open in Add a recipe
+  function sharedIn() {
+    if (!/[?&]share_(?:url|text|title)=/.test(location.search)) return '';
+    var got = {}, keep = [];
+    location.search.replace(/^\?/, '').split('&').forEach(function (x) {
+      var m = /^share_(url|text|title)=(.*)$/.exec(x);
+      if (!m) { if (x) keep.push(x); return; }
+      try { got[m[1]] = decodeURIComponent(m[2].replace(/\+/g, ' ')); } catch (e) { got[m[1]] = ''; }
+    });
+    try { history.replaceState(null, '', location.pathname + (keep.length ? '?' + keep.join('&') : '') + location.hash); } catch (e) { /* the address stays */ }
+    return [got.title, got.text, got.url].filter(function (x, i, a) { return x && a.indexOf(x) === i; }).join('\n').slice(0, 12000);
+  }
   var PD = {};
   function planDish(n, d) {
     var k = n + ':' + d;
@@ -2895,7 +3763,7 @@ html.kxon,html.kxon body{overflow:hidden;overscroll-behavior:none}
     // Each night rolls its own dice, so changing one night leaves the others alone
     var rnd = rng(hash(seed + ':' + d)), best = null, top = -1;
     QUICK.forEach(function (q) {
-      if (used[q.id] || whyNot(q, d, P) || (veg && !meatFree(q))) return;
+      if (q.imp || used[q.id] || whyNot(q, d, P) || (veg && !meatFree(q))) return;
       var sc = (q.at.indexOf(d) >= 0 ? 3 : 0) + rnd() * 2.5 + (P.spice === 3 && q.s >= 3 ? 1 : 0) + (P.spice === 1 && q.s === 1 ? 1 : 0) - (P.kit ? q.needs.filter(function (k) { return P.kit[k] === false; }).length * 2 : 0);
       if (sc > top) { top = sc; best = q; }
     });
@@ -3059,7 +3927,7 @@ html.kxon,html.kxon body{overflow:hidden;overscroll-behavior:none}
     } else if (q && q.id === 'none') {
       add('🍽️', 'No cooking tonight'); add('🧃', g.juice);
     } else if (q) {
-      add('⏱', minTxt(q.min)); add('✨', 'Quick pick, no prep'); add('🧃', g.juice);
+      add('⏱', minTxt(q.min)); if (q.imp) add('🔗', impR(q, d) ? 'Your recipe, prepped Saturday' : 'Your recipe'); else add('✨', 'Quick pick, no prep'); add('🧃', g.juice);
     } else if (d === 'sun' && !ref) {
       add('🧃', g.juice);
     } else {
@@ -3850,6 +4718,7 @@ html.kxon,html.kxon body{overflow:hidden;overscroll-behavior:none}
     if (x.w.before) return 'Your plan starts on ' + fmt(satOf(dayNum(state.anchor)), true) + '.';
     var n = x.w.n, W = weekOf(n, x.S), q = nightPick(n, x.d, x.S).q, ref = nightRef(n, x.d, x.S), t = ref && x.d !== 'sat' ? recipe(ref).time.split(',')[0] : '';
     if (q && q.id === 'none') return night + ' is a night off: no cooking.';
+    if (q && q.imp) return night + ' is ' + q.name + ', your own recipe. It takes about ' + (q.min >= 120 ? Math.round(q.min / 30) / 2 + ' hours' : q.min + ' minutes') + '.' + (impR(q, x.d) ? ' Ask “which boxes” to hear what to take out.' : '');
     if (q) return night + ' is ' + q.name + ', a quick pick that takes about ' + (q.min >= 120 ? q.min / 60 + ' hours' : q.min + ' minutes') + '. No boxes needed.';
     if (x.d === 'sun' && !ref) return day + ' is a night off: ' + strip(W.days.sun.title.split(' · ').slice(1).join(' ')) + '.';
     if (x.d === 'sat') return day + ' is prep day, and dinner is ' + strip(W.glance.sat.dinner) + '.';
@@ -3859,7 +4728,8 @@ html.kxon,html.kxon body{overflow:hidden;overscroll-behavior:none}
     var x = nightAt(0);
     if (!x.w.n) return 'There are no boxes this week.';
     if (x.d === 'sat') return 'Today is prep day. You fill ' + boxList(x.w.n, x.S).length + ' boxes and pudis. Tap 📦 Boxes on today\'s card to see them all.';
-    if (nightPick(x.w.n, x.d, x.S).q) return 'Tonight is a quick pick, so there are no boxes to take out.';
+    var q0 = nightPick(x.w.n, x.d, x.S).q;
+    if (q0 && !impR(q0, x.d)) return q0.imp ? 'Tonight is your own recipe, with nothing prepped, so there are no boxes to take out.' : 'Tonight is a quick pick, so there are no boxes to take out.';
     var list = boxesFor(x.w.n, x.d, x.S);
     if (!list.length) return 'There are no boxes for today.';
     return 'Take out: ' + list.map(function (b) { return b.name + ' from the ' + WHERE[b.where].toLowerCase(); }).join(', ') + '.';
@@ -4065,7 +4935,7 @@ html.kxon,html.kxon body{overflow:hidden;overscroll-behavior:none}
     else if (view.w) {
       var n = view.w, d = view.d, S = instanceStart(n), W = weekOf(n, S), q = nightPick(n, d, S).q, g = W.glance[d] || {};
       L.push('On screen: Week ' + n + ', ' + DAY_LONG[d] + (S != null ? ' ' + fmt(S + DAYS.indexOf(d)) : '') + '. ' +
-        (d === 'sat' ? 'Saturday is prep day; dinner tonight is ' + (q ? q.name : strip(g.dinner || '')) : 'Dinner: ' + (q && q.id === 'none' ? 'none, no cooking tonight' : q ? q.name + ' (a quick pick with no Saturday prep)' : strip(g.dinner || W.days[d].title))) + '.');
+        (d === 'sat' ? 'Saturday is prep day; dinner tonight is ' + (q ? q.name : strip(g.dinner || '')) : 'Dinner: ' + (q && q.id === 'none' ? 'none, no cooking tonight' : q ? q.name + (q.imp ? ' (a recipe the family added' + (impR(q, d) ? ', with boxes from Saturday' : '') + ')' : ' (a quick pick with no Saturday prep)') : strip(g.dinner || W.days[d].title))) + '.');
       var steps = cookOpen() ? cook.list : Array.prototype.slice.call(document.querySelectorAll('#daycard .tk'));
       if (steps.length) {
         L.push('Steps:');
@@ -4260,7 +5130,7 @@ html.kxon,html.kxon body{overflow:hidden;overscroll-behavior:none}
     var favs = Object.keys(state.favs).filter(function (k) { return /^w[1-8]:(sat|sun|mon|tue|wed|thu|fri)$/.test(k) || (k.indexOf('q:') === 0 && QMAP[k.slice(2)]); });
     $('favBox').innerHTML = favs.length ? '<div class="panel" style="padding:12px 14px"><div class="kicker" style="margin-bottom:8px">❤️ Your favourites</div><div class="favs">' +
       favs.map(function (k) {
-        if (k.indexOf('q:') === 0) { var q = QMAP[k.slice(2)]; return '<button class="fv" data-fq="' + q.id + '"><div class="w">✨ Quick pick</div><div class="l">' + q.e + ' ' + esc(q.name) + '</div></button>'; }
+        if (k.indexOf('q:') === 0) { var q = QMAP[k.slice(2)]; return '<button class="fv" data-fq="' + q.id + '"><div class="w">' + (q.imp ? '🔗 Your recipe' : '✨ Quick pick') + '</div><div class="l">' + q.e + ' ' + esc(q.name) + '</div></button>'; }
         var n = +k.charAt(1), d = k.split(':')[1], g = PLAN.weeks[n - 1].glance[d] || {};
         return '<button class="fv" data-fw="' + n + '" data-fd="' + d + '"><div class="w">Week ' + n + ' · ' + DAY_SHORT[d] + '</div><div class="l">' + strip(g.dinner || PLAN.weeks[n - 1].days[d].title) + '</div></button>';
       }).join('') + '</div></div>' : '';
@@ -4278,6 +5148,7 @@ html.kxon,html.kxon body{overflow:hidden;overscroll-behavior:none}
     showTab('today'); openWeek(+b.getAttribute('data-fw'), b.getAttribute('data-fd')); window.scrollTo(0, 0);
   });
   function showQuick(q) {
+    if (q.imp) { showMine(q.id); return; }
     openModal('<h3>' + q.e + ' ' + esc(q.name) + '</h3><div class="small" style="margin-bottom:6px">✨ Quick pick · ' + minTxt(q.min) + ' · no Saturday prep</div>' + quickHTML(q, null));
   }
 
@@ -4292,7 +5163,7 @@ html.kxon,html.kxon body{overflow:hidden;overscroll-behavior:none}
   }
   function nightInfo(n, d, pick) {
     if (pick === 'none') return { e: '🍽️', name: 'No cooking', meta: 'Leftovers, a takeaway or eating out' };
-    if (pick && pick !== 'plan' && QMAP[pick]) { var q = QMAP[pick]; return { e: q.e, name: q.name, meta: '✨ Quick pick · ' + minTxt(q.min) + '' }; }
+    if (pick && pick !== 'plan' && QMAP[pick]) { var q = QMAP[pick]; return { e: q.e, name: q.name, meta: (q.imp ? '🔗 Your recipe · ' : '✨ Quick pick · ') + minTxt(q.min) + (q.imp && q.imp.pre && d !== 'sat' ? ' · prep on Saturday' : '') }; }
     if (isRef(pick)) { var R = recipe(pick); return { e: R.e, name: dishName(R), meta: 'From Week ' + R.n + ' · ' + DAY_LONG[R.d] + (R.time ? ' · ' + R.time.split(',')[0] : '') + ' · prep on Saturday' }; }
     var D = PLAN.weeks[n - 1].days[d];
     if (d === 'sun') return { e: '🥡', name: D.title.split(' · ').slice(1).join(' · ').replace(/^[^A-Za-z]+/, ''), meta: 'Takeaway night' };
@@ -4332,6 +5203,7 @@ html.kxon,html.kxon body{overflow:hidden;overscroll-behavior:none}
     }
     if (on) h += '<div class="foot" style="gap:6px;flex-wrap:wrap"><button class="linkbtn small" data-m="quiz">✏️ Change my answers</button><button class="linkbtn small" data-m="off" style="color:var(--muted)">Exit my menu</button></div>';
     $('menuBox').innerHTML = h + '</div>';
+    renderMine();
   }
   $('menuBox').addEventListener('click', function (e) {
     var w = e.target.closest('[data-mw]');
@@ -4359,7 +5231,7 @@ html.kxon,html.kxon body{overflow:hidden;overscroll-behavior:none}
     DAYS.forEach(function (x) { if (x !== d && picks[x] !== 'plan') used[picks[x]] = DAY_LONG[x]; });
     var pi = nightInfo(n, d, 'plan'), pw = d === 'sun' ? '' : whyNot(planDish(n, d), d, P);
     var plan = { id: 'plan', e: pi.e, name: pi.name, meta: d === 'sun' ? 'Takeaway, the plan\'s idea' : 'The plan\'s dinner' + (d === 'sat' ? '' : ' · ' + timeTxt(n, d)), why: pw };
-    var opts = QUICK.map(function (q) {
+    var opts = QUICK.filter(function (q) { return !q.imp; }).map(function (q) {
       var w = whyNot(q, d, P);
       return { id: q.id, e: q.e, name: q.name, meta: '✨ Quick pick · ' + minTxt(q.min) + ' · ' + PN[q.p] + (used[q.id] ? ' · also on ' + used[q.id] : '') + (P.kit ? q.needs.filter(function (k) { return P.kit[k] === false; }).map(function (k) { return ' · uses ' + (k === 'ip' ? 'a pressure cooker' : 'an air fryer'); }).join('') : ''), why: w,
         sc: (w ? 0 : 100) + (state.favs['q:' + q.id] ? 10 : 0) + (q.at.indexOf(d) >= 0 ? 5 : 0) - (used[q.id] ? 3 : 0) };
@@ -4369,6 +5241,9 @@ html.kxon,html.kxon body{overflow:hidden;overscroll-behavior:none}
         (state.favs['q:' + o.id] || state.favs[o.id] ? ' ❤️' : '') + '<small>' + esc(o.meta) + (o.why ? ' · <span class="warn">⚠️ ' + esc(o.why) + '</span>' : '') + '</small></span>' + (o.id === now ? '<span class="ok">✓</span>' : '') + '</button>';
     }
     var fit = opts.filter(function (o) { return !o.why; }), rest = opts.filter(function (o) { return o.why; });
+    var mine = QUICK.filter(function (q) { return q.imp; }).map(function (q) {
+      return { id: q.id, e: q.e, name: q.name, meta: impMeta(q.imp) + ' · ' + PN[q.p] + (used[q.id] ? ' · also on ' + used[q.id] : ''), why: whyNot(q, d, P) };
+    });
     // every dinner in the 8 weeks, the ones for this night first
     var dishes = [];
     PLAN.weeks.forEach(function (W) {
@@ -4391,11 +5266,13 @@ html.kxon,html.kxon body{overflow:hidden;overscroll-behavior:none}
     openModal('<h3>' + DAY_LONG[d] + '\'s dinner</h3><p class="small">Pick any dinner. Saturday\'s prep, the boxes and the shopping list change to match' + (d === 'sat' ? ' (you still do the Saturday prep; this is tonight\'s dinner)' : '') + '.</p>' +
       row(plan) +
       '<div class="pmh">⇄ Swap with another night</div><div class="swaps">' + swaps + '</div>' +
-      '<div class="seg pmtabs"><button data-pt="plan" class="' + (tab === 'plan' ? 'on' : '') + '">📖 From the plan</button><button data-pt="quick" class="' + (tab === 'quick' ? 'on' : '') + '">✨ Quick picks</button></div>' +
+      '<div class="seg pmtabs"><button data-pt="plan" class="' + (tab === 'plan' ? 'on' : '') + '">📖 The plan</button><button data-pt="quick" class="' + (tab === 'quick' ? 'on' : '') + '">✨ Quick picks</button><button data-pt="mine" class="' + (tab === 'mine' ? 'on' : '') + '">🔗 Yours</button></div>' +
       '<div id="pmPlan"' + (tab === 'plan' ? '' : ' hidden') + '><input id="pmFind" type="search" placeholder="Search: chicken, dal, kabab…" autocomplete="off">' + dishes.map(dRow).join('') +
       '<p class="small" id="pmNone" hidden>No dinner matches that.</p></div>' +
       '<div id="pmQuick"' + (tab === 'quick' ? '' : ' hidden') + '><p class="small" style="margin-top:0">Quick picks need no Saturday prep.</p>' + fit.map(row).join('') +
       (rest.length ? '<details class="more"><summary class="linkbtn">Show ' + rest.length + ' more that don\'t match your answers</summary>' + rest.map(row).join('') + '</details>' : '') + '</div>' +
+      '<div id="pmMine"' + (tab === 'mine' ? '' : ' hidden') + '><p class="small" style="margin-top:0">' + (mine.length ? 'Recipes you added from a link.' : 'Add a recipe from Instagram, YouTube or any link, and it shows up here.') + '</p>' + mine.map(row).join('') +
+      '<button class="btn secondary wide" id="pmAdd" type="button">＋ Add a recipe from a link</button></div>' +
       (d === 'sun' ? '' : '<div class="pmh">Or</div>' + row({ id: 'none', e: '🍽️', name: 'No cooking tonight', meta: 'Leftovers, a takeaway or eating out', why: '' })));
     function save1(set, msg) {
       var key = isoOf(S), rec = state.menus[key] || (state.menus[key] = {});
@@ -4424,9 +5301,10 @@ html.kxon,html.kxon body{overflow:hidden;overscroll-behavior:none}
       b.addEventListener('click', function () {
         pickTab = b.getAttribute('data-pt');
         each($('modal').querySelectorAll('[data-pt]'), function (y) { y.classList.toggle('on', y === b); });
-        $('pmPlan').hidden = pickTab !== 'plan'; $('pmQuick').hidden = pickTab !== 'quick';
+        $('pmPlan').hidden = pickTab !== 'plan'; $('pmQuick').hidden = pickTab !== 'quick'; $('pmMine').hidden = pickTab !== 'mine';
       });
     });
+    $('pmAdd').addEventListener('click', function () { openImport('', null, { n: n, S: S, d: d }); });
     $('pmFind').addEventListener('input', function () {
       var q = this.value.toLowerCase().trim().split(/\s+/), any = false;
       each($('pmPlan').querySelectorAll('[data-find]'), function (r) {
@@ -4639,7 +5517,7 @@ html.kxon,html.kxon body{overflow:hidden;overscroll-behavior:none}
     QUICK.forEach(function (q) {
       if (q.src) return;
       var html = '<ol class="plain">' + q.steps.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>', t = q.name + ' ' + q.steps.map(strip).join(' ');
-      INDEX.push({ kind: 'recipe', where: '✨ Quick picks', label: q.name, html: html, text: t, body: t });
+      INDEX.push({ kind: 'recipe', where: q.imp ? '🔗 Your recipes' : '✨ Quick picks', label: q.name, html: html, text: q.imp ? t + ' ' + q.imp.ings.join(' ') : t, body: t, imp: q.imp ? q.id : '' });
     });
   }
   var qTimer = null;
@@ -4665,6 +5543,7 @@ html.kxon,html.kxon body{overflow:hidden;overscroll-behavior:none}
     var b = e.target.closest('.hit'); if (!b) return;
     var x = INDEX[+b.getAttribute('data-i')];
     if (x.kind === 'day') { showTab('today'); openWeek(x.n, x.d); window.scrollTo(0, 0); }
+    else if (x.imp && QMAP[x.imp]) showMine(x.imp);
     else openModal('<h3>' + esc(x.label) + '</h3><div class="small" style="margin-bottom:6px">' + esc(x.where) + '</div>' + x.html);
   });
 
@@ -6771,7 +7650,7 @@ html.kxon,html.kxon body{overflow:hidden;overscroll-behavior:none}
         out.push({ k: 'w' + W.n + ':' + d, kind: 'night', n: W.n, d: d, name: nm.replace(/^[^A-Za-z]+/, ''), e: PE[code.charAt(0)] || '🍽️', sub: 'Week ' + W.n + ' · ' + DAY_LONG[d] });
       });
     });
-    QUICK.forEach(function (q) { out.push({ k: 'q:' + q.id, kind: 'quick', q: q, name: q.name, e: q.e, sub: 'Quick pick · ' + minTxt(q.min) }); });
+    QUICK.forEach(function (q) { out.push({ k: 'q:' + q.id, kind: q.imp ? 'mine' : 'quick', q: q, name: q.name, e: q.e, sub: (q.imp ? 'Your recipe · ' : 'Quick pick · ') + minTxt(q.min) }); });
     PLAN.bf.recipes.forEach(function (r, i) {
       if (/^Backups/i.test(r.name)) return;
       var pre = strip(r.h.split('<b>')[0]).replace(/✨/g, '').replace(/\s+/g, '');
@@ -6806,8 +7685,8 @@ html.kxon,html.kxon body{overflow:hidden;overscroll-behavior:none}
     } else {
       var one = BOOK.one[k];
       if (!one) {
-        var ctx = { day: (b.kind === 'quick' ? 'q-' + b.q.id : 'bf-' + b.i), seen: {}, done: {}, ed: null }, box = document.createElement('div'), items;
-        if (b.kind === 'quick') items = b.q.steps;
+        var ctx = { day: (b.q ? 'q-' + b.q.id : 'bf-' + b.i), seen: {}, done: {}, ed: null }, box = document.createElement('div'), items;
+        if (b.q) items = b.q.steps;
         else {
           var body = b.r.h.replace(/^[\s\S]*?<\/b>\s*(?:\([^)]*\))?\s*:?\s*/, '');
           items = body.split(/\.\s+(?=[^a-z])/).map(function (x, i, a) { return x + (i < a.length - 1 ? '.' : ''); });
@@ -6835,7 +7714,7 @@ html.kxon,html.kxon body{overflow:hidden;overscroll-behavior:none}
   }
   function bookTabs() {
     var B = G.bk;
-    return [['week', 'This week'], ['all', 'All weeks'], ['quick', 'Quick picks'], ['bf', 'Breakfasts']].map(function (x) {
+    return [['week', 'This week'], ['all', 'All weeks'], ['quick', 'Quick picks'], ['bf', 'Breakfasts']].concat(impList().length ? [['mine', 'Yours']] : []).map(function (x) {
       return '<button data-gm="bktab" data-t="' + x[0] + '" class="' + (B.tab === x[0] && !B.q.trim() ? 'on' : '') + '">' + x[1] + '</button>';
     }).join('');
   }
@@ -6845,9 +7724,9 @@ html.kxon,html.kxon body{overflow:hidden;overscroll-behavior:none}
     else if (B.tab === 'week') list = all.filter(function (b) { return b.kind === 'night' && b.n === D.wk.n; });
     else if (B.tab === 'all') list = all.filter(function (b) { return b.kind === 'night'; });
     else list = all.filter(function (b) { return b.kind === B.tab; });
-    if (!list.length) return '<div class="bk-none">No recipes match “' + esc(B.q) + '”.</div>';
+    if (!list.length) return '<div class="bk-none">' + (q ? 'No recipes match “' + esc(B.q) + '”.' : 'Nothing here yet. Add a recipe from a link in 🍽️ Menu.') + '</div>';
     list.forEach(function (b) {
-      var head = b.kind === 'night' ? 'Week ' + b.n + (b.n === D.wk.n ? ' · this week' : '') : b.kind === 'quick' ? 'Quick picks · no prep day needed' : 'Breakfasts';
+      var head = b.kind === 'night' ? 'Week ' + b.n + (b.n === D.wk.n ? ' · this week' : '') : b.kind === 'quick' ? 'Quick picks · no prep day needed' : b.kind === 'mine' ? 'Your recipes · from links' : 'Breakfasts';
       if (!cur || cur[0] !== head) { cur = [head, []]; groups.push(cur); }
       cur[1].push(b);
     });
@@ -7215,7 +8094,7 @@ html.kxon,html.kxon body{overflow:hidden;overscroll-behavior:none}
     h += '<div class="sh-top al-top"><div class="sh-bar">' + (sel ? stickerHTML(sel, s0, 'sm') + '<div>' + esc(sel.name) + '<small>' + esc(sel.sub) + ' · ' +
       (s0 === 2 ? 'gold ✨' : s0 ? 'collected. Three stars make it gold' : 'cook it to collect it') + '</small></div><button class="btn" data-gm="bk" data-k="' + sel.k + '">▶ Cook</button>' :
       '<div>Tap a sticker to see it<small>Then cook it right here in the kitchen.</small></div>') + '</div></div>';
-    h += '<div class="bk-tabs">' + [['night', 'Dinners'], ['quick', 'Quick picks'], ['bf', 'Breakfasts']].map(function (t) {
+    h += '<div class="bk-tabs">' + [['night', 'Dinners'], ['quick', 'Quick picks'], ['bf', 'Breakfasts']].concat(impList().length ? [['mine', 'Yours']] : []).map(function (t) {
       var L = all.filter(function (b) { return b.kind === t[0]; }), n = L.filter(function (b) { return g.stk[b.k]; }).length;
       return '<button data-gm="altab" data-t="' + t[0] + '" class="' + (tab === t[0] ? 'on' : '') + '">' + t[1] + ' · ' + n + '/' + L.length + '</button>';
     }).join('') + '</div>';
@@ -7617,7 +8496,8 @@ html.kxon,html.kxon body{overflow:hidden;overscroll-behavior:none}
   if (/[?&]simtest\b/.test(location.search)) window.__sim = { G: G, state: state, amtOK: simAmtOK, setOK: simSetOK, heatOK: simHeatOK, HEAT: SIM_HEAT, needs: simNeeds,
     kx: { KX: KX, range: kxRange, fam: kxFam, tools: kxTools, ladder: kxLadder, measOK: kxMeasOK, total: kxTotal, bookAll: bookAll, bookLevel: bookLevel, snap: kxSnap },
     menu: { PLAN: PLAN, weekOf: weekOf, compose: composeWeek, recipe: recipe, stepsHTML: stepsHTML, boxesOf: boxesOf, boxesIn: boxesIn, shopList: shopList, menuFor: menuFor,
-      dayStats: dayStats, instanceStart: instanceStart, strip: strip, shownOf: shownOf, origOf: origOf, gameLevels: gameLevels, nightInfo: nightInfo, save: save } }; // for the automated tests
+      dayStats: dayStats, instanceStart: instanceStart, strip: strip, shownOf: shownOf, origOf: origOf, gameLevels: gameLevels, nightInfo: nightInfo, save: save },
+    imp: { parse: parseRecipe, sync: impSync, list: impList, prep: impPrep, shop: impShop, halal: halalCheck, open: openImport, show: showMine, QMAP: QMAP, QUICK: function () { return QUICK; } } }; // for the automated tests
   // ---------- Updates ----------
   // Phones keep their copy of the page. Now and then the app reads the live copy, and when its code, look or recipes
   // have changed it offers "Update now". Nothing is saved for this, so ticks, menus and the game stay as they are.
@@ -7720,12 +8600,15 @@ html.kxon,html.kxon body{overflow:hidden;overscroll-behavior:none}
     refreshToday(); recheck();
     if (T !== lastDay || wasPlus !== isPlus()) { lastDay = T; wasPlus = isPlus(); resetView(); renderAll(); }
   });
+  impSync();
+  var sharedT = sharedIn();
   resetView();
   renderAll();
   paintTimers();
   paintAwake(); syncAwake();
   recheck();
   if (/[?&]license=/.test(location.search) && !licensed()) openPaywall();
+  else if (sharedT) { showTab('weeks'); openImport(sharedT); }
   else if (!hadData && !state.prefs.done) openQuiz(); // first visit: ask the questions
   }
 })();

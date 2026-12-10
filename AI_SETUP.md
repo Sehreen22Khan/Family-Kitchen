@@ -10,6 +10,12 @@ The **AI helper** adds a real conversation. People can ask anything while they c
 
 It answers from tonight's recipe, the step on screen, the labelled boxes, the family's food answers and the appliances they don't have.
 It can also set and stop timers, move between steps, add to the shopping list and start cook mode.
+
+It also adds a **✨ Fetch the recipe for me** button when someone adds a recipe from an Instagram or YouTube link.
+The server reads the post's public caption, or the video's title and description, and Claude tidies the recipe into ingredient lines and steps.
+It swaps anything that isn't halal (pork, wine, beer and so on) and says what it changed.
+The person still checks the recipe before saving it. Without the AI helper, they paste the caption themselves and the app reads it on the phone.
+
 It's part of **Kitchen Plus**, and testers and people on the free trial can use it too.
 
 ## How it works, and why there's a small server
@@ -29,6 +35,8 @@ Until you set it up, the app works exactly as before, just without the AI helper
 Each question costs about **1.3 cents** with the default model, Claude Opus 5.5, which gives the best answers.
 A busy Saturday question with the full prep list costs about **3 cents**.
 Claude Haiku 5.5 costs about **0.03 cents** a question, around 40 times less. It's faster too, and its answers are simpler.
+
+Fetching a recipe from a link costs about **4 cents** on Opus, or about **0.1 cents** on Haiku.
 
 For example, a Plus member who asks 2 questions a day costs about **$0.80 a month on Opus**, or **$0.02 on Haiku**.
 Yearly Plus is about $1.67 a month, so with heavy use Opus can eat a large share of it. Haiku costs almost nothing.
@@ -89,6 +97,8 @@ You can also check the server on its own: open its address in a browser, and it 
 | `EFFORT` | How hard Claude thinks before answering. `low` suits quick spoken answers. |
 | `DAILY_LIMIT` | Questions per person per day (default 25). |
 | `TRIAL_AI`, `TRIAL_DAILY_LIMIT` | Whether people on the 7-day free trial can use the AI helper, and how much (default: yes, 10 a day). |
+| `IMPORT_DAILY_LIMIT`, `TRIAL_IMPORT_LIMIT` | Recipes fetched from links per person per day, counted apart from questions (default 10, and 3 on the trial). |
+| `IMPORT_MODEL`, `IMPORT_EFFORT` | Optional. A different model or effort just for reading recipes. Without them it uses `MODEL` and `low`. |
 | `STORE_ID` | Your Lemon Squeezy store ID, so only your customers' licence keys work. |
 | `TESTER_KEYS`, `TESTER_UNTIL` | The same tester fingerprints and end date as in `index.html`. Keep the two files in step: removing a fingerprint in both ends that tester's AI access too. |
 
@@ -107,6 +117,8 @@ When someone asks the AI helper a question, the server sends Anthropic:
 - the family's food answers (what they eat, spice, foods to avoid, missing appliances)
 - running timers and the shopping list
 
+When someone taps **✨ Fetch the recipe for me**, the server fetches the public Instagram post or YouTube video (only from instagram.com and youtube.com, never from any other address) and sends Anthropic its caption, or its title and description, and any text the person pasted.
+
 The server doesn't log or store any of it. Anthropic handles it under its commercial terms.
 Add a sentence about this to your privacy policy. The Voice settings in the app tell people too.
 
@@ -124,3 +136,5 @@ Anyone who entered the key before the AI helper existed is asked for it **once m
 | Server address shows `"ai":false` | One of the two secrets is missing. |
 | "That's all the AI questions for today" | The person reached `DAILY_LIMIT`. |
 | Nothing happens in cook mode | In cook mode, questions must start with "Kitchen…". |
+| "I couldn't fetch that one" | Instagram or YouTube didn't share the post with the server (a private post, or a page that changed). Copying the caption and pasting it still works. |
+| "There's no recipe in that post's caption" | The recipe is only in the video, a comment or a website. Copy it from there and paste it. |

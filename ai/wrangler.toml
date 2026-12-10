@@ -15,6 +15,10 @@ DAILY_LIMIT = "25"
 # Let people on the 7-day free trial use the AI helper too ("on" or "off"), and how much
 TRIAL_AI = "on"
 TRIAL_DAILY_LIMIT = "10"
+# Recipes read from Instagram and YouTube links, per person per day (each costs about 4 cents on Opus),
+# and for people on the free trial
+IMPORT_DAILY_LIMIT = "10"
+TRIAL_IMPORT_LIMIT = "3"
 # Your Lemon Squeezy store ID, so licence keys from other stores don't work
 STORE_ID = ""
 # Tester key fingerprints, separated by commas: the same ones as TESTER_KEYS in index.html

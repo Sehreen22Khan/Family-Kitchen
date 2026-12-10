@@ -8,7 +8,7 @@ The meal plan stays **free for everyone**. That keeps people sharing the app on 
 | ⏱ One-tap timers: tap any "10 min" in a step | Useful at the stove every night |
 | 👩‍🍳 Cook mode: one big step at a time, screen stays on | Hands-free cooking |
 | 🎙️ Hands-free voice: steps read out loud; say “next”, “repeat”, “timer 10 minutes”, “what’s for dinner”, “add milk to the list” | The feature people show their friends. Set `VOICE_FREE: true` to give it to everyone |
-| ✨ AI helper: ask anything while cooking (“Kitchen, can I use thighs instead?”), in English, Hindi or Urdu | The strongest reason to pay. Each question costs you about 1.3 cents (Opus) or 0.03 cents (Haiku), so it stays Plus-only. Setup and costs: `AI_SETUP.md` |
+| ✨ AI helper: ask anything while cooking (“Kitchen, can I use thighs instead?”), in English, Hindi or Urdu, and fetch a recipe from an Instagram or YouTube link in one tap | The strongest reason to pay. Each question costs you about 1.3 cents (Opus) or 0.03 cents (Haiku), and each fetched recipe about 4 cents (Opus), so it stays Plus-only. Setup and costs: `AI_SETUP.md` |
 | 🛒 Grocery list: tick items off, share on WhatsApp | Used every week, so people keep paying. Set `GROCERIES_FREE: true` to give it to everyone |
 | 🗓️ The week's shopping in one tap: pick what you need from everything Saturday's prep, the dinners, breakfasts and juices need, or add it all | Saves writing the list every week. Anyone can see the list; adding it is part of the grocery list |
 | ✏️ Your version of any step: change a step's words to how you cook it, and it shows in the day, cook mode and the voice | Their own cooking, so they don't want to leave |
@@ -18,6 +18,8 @@ The meal plan stays **free for everyone**. That keeps people sharing the app on 
 | 🖨 Print the week | For the fridge |
 
 **The 🎮 Game tab** is free: it trains you to cook the week from memory. Each level is a day's real steps, including your own versions, played in a full-screen animated kitchen. You pick the station, measure with real spoons, cups, a scale and a jug, drag things in, turn the knob, put the lid on, set the oven or the Instant Pot, cook it to the right point, fill the right boxes and put them away. A 📖 recipe book lets you cook any recipe in the plan the same way: every dinner (as it is, or from scratch), every quick pick and every breakfast. You see the step the first time; after that it's hidden and you can peek. Slips bring a step back, quick cooks pick the steps you know least, there's a warm-up before each cooking night, and a 🧠 count shows how many steps you know by heart. Around that sit a level map, stars, combos, ranks, trophies and a daily streak. People who come back every day to keep a streak keep using the app, and keep paying. Its pictures are in `game/README.md`.
+
+**🔗 Your recipes** are free: paste an Instagram or YouTube link and the caption, and the app reads the recipe on the phone, checks it's halal and adds it to the menu, Saturday's prep, the shopping list, the recipe book and the game. On Android, people can share a post straight to the installed app. Plus adds the AI's one-tap fetch.
 
 **My menu** (the questions, the suggested menu and changing meals) is free. It is the reason people come back every week, and that is what sells Plus.
 If you'd rather make *changing meals* a Plus feature, set `PICK_MEALS: true` in the `KITCHEN PLUS` settings. The questions and the suggested menu stay free.
